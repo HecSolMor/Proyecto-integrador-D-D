@@ -1,0 +1,6 @@
+# Credenciales locales (la plantilla es APP/config.example.php)
+APP/config.php
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store
