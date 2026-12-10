@@ -1,5 +1,5 @@
-# Credenciales locales (la plantilla es APP/config.example.php)
-APP/config.php
+# Credenciales locales (la plantilla es codigo/APP/config.example.php)
+codigo/APP/config.php
 
 # Archivos del sistema
 Thumbs.db
