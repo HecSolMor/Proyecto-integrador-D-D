@@ -1,0 +1,44 @@
+[
+  {
+    "id_campaign": 1,
+    "dm_id": 1,
+    "title": "La sombra del dragón",
+    "theme": "Fantasía",
+    "system": "D&D 5e",
+    "setting": "Reino de Eldoria",
+    "status": "recruiting",
+    "visibility": "public",
+    "modality": "online",
+    "level": "Nivel 1-5",
+    "usual_schedule": "Viernes 18:00",
+    "available_slots": 3
+  },
+  {
+    "id_campaign": 2,
+    "dm_id": 1,
+    "title": "Misterios de Ravenwood",
+    "theme": "Terror y misterio",
+    "system": "D&D 5e",
+    "setting": "Pueblo de Ravenwood",
+    "status": "active",
+    "visibility": "private",
+    "modality": "hybrid",
+    "level": "Nivel 5-10",
+    "usual_schedule": "Sábados 17:00",
+    "available_slots": 0
+  },
+  {
+    "id_campaign": 3,
+    "dm_id": 1,
+    "title": "Los reinos olvidados",
+    "theme": "Aventura",
+    "system": "Pathfinder",
+    "setting": "Tierras antiguas",
+    "status": "recruiting",
+    "visibility": "public",
+    "modality": "in_person",
+    "level": "Nivel 1-10",
+    "usual_schedule": "Domingos 16:00",
+    "available_slots": 2
+  }
+]
