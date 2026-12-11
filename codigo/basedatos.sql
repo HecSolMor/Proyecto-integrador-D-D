@@ -168,9 +168,19 @@ CREATE TABLE notifications (
 -- =====================================================================
 -- 2. DATOS DE PRUEBA
 -- Contraseña de los dos usuarios: rpg12345 (guardada con password_hash).
--- El resto de datos se añadirá igual que los mocks de JSON_MOCKS/.
+-- Campañas e invitaciones: iguales a los mocks (mismos id y datos).
+-- Personajes y participaciones: se añadirán con el mock de personajes.
 -- =====================================================================
 
 INSERT INTO users (id_user, name, email, password_hash, role) VALUES
   (1, 'Máster de prueba',  'dm@rpg.test',      '$2y$10$ZOkQX1jW5ys.LYxpoY2dIOb6WdFIePh0sRznBHHtvcfKNQs79UgO.', 'dm'),
   (2, 'Jugador de prueba', 'jugador@rpg.test', '$2y$10$Yt3Ne3sI9e58qyqhTNWbXOwCR42BpM6RGp7Pw7UOzj3XfN787PLui', 'player');
+
+INSERT INTO campaigns (id_campaign, dm_id, title, theme, system, setting, status, visibility, modality, level, usual_schedule, available_slots) VALUES
+  (1, 1, 'La sombra del dragón',   'Fantasía',          'D&D 5e',     'Reino de Eldoria',    'recruiting', 'public',  'online',    'Nivel 1-5',  'Viernes 18:00',  3),
+  (2, 1, 'Misterios de Ravenwood', 'Terror y misterio', 'D&D 5e',     'Pueblo de Ravenwood', 'active',     'private', 'hybrid',    'Nivel 5-10', 'Sábados 17:00',  0),
+  (3, 1, 'Los reinos olvidados',   'Aventura',          'Pathfinder', 'Tierras antiguas',    'recruiting', 'public',  'in_person', 'Nivel 1-10', 'Domingos 16:00', 2);
+
+INSERT INTO invitations (id_invitation, campaign_id, user_id, status, created_at, responded_at) VALUES
+  (1, 1, 2, 'pending', '2026-12-11 09:00:00', NULL),
+  (2, 3, 2, 'pending', '2026-12-11 09:15:00', NULL);
