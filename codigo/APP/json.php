@@ -22,6 +22,16 @@ function jsonResponse(array $data, int $status = 200): void
     exit;
 }
 
+// Corta la petición con un 405 si no llega con el método indicado.
+// Ejemplo: requireMethod('POST');
+function requireMethod(string $method): void
+{
+    if ($_SERVER['REQUEST_METHOD'] !== $method) {
+        header('Allow: ' . $method);
+        jsonResponse(['error' => 'Método no permitido'], 405);
+    }
+}
+
 // Lee el JSON que envía fetch en el cuerpo de la petición y lo devuelve como array.
 // Si no es un JSON válido, responde 422 y corta la petición.
 function readJsonBody(): array
