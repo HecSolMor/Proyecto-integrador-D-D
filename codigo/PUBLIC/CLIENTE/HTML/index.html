@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> D&D Web - Pagina de Inicio</title>
+  <meta name="description" content="Fichas de personaje, partidas, calendario y avisos para el DM y su grupo, en un solo lugar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 32 32">
+      <path d="M16 3 5 7v8c0 7 4.6 12 11 14 6.4-2 11-7 11-14V7L16 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M16 9v13M11 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-d20" viewBox="0 0 100 100">
+      <path d="M50 4 90 27v46L50 96 10 73V27z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M50 4 30 62h40zM10 27l20 35M90 27 70 62M30 62 50 96 70 62M10 73l20-11M90 73 70 62M10 27l40-0M90 27H10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <text x="50" y="52" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="17" fill="currentColor">20</text>
+    </symbol>
+    <symbol id="i-quill" viewBox="0 0 64 64">
+      <path d="M52 8C34 10 20 22 16 42l-4 12 12-4c20-4 32-18 28-42z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M12 54 38 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-party" viewBox="0 0 64 64">
+      <circle cx="32" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="13" cy="28" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="51" cy="28" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M18 54c0-9 6-16 14-16s14 7 14 16zM2 50c0-6 4-11 11-11M62 50c0-6-4-11-11-11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-sword" viewBox="0 0 64 64">
+      <path d="M50 6 58 6 58 14 26 46 18 38z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M14 34l16 16M20 44 8 56M6 58l4-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-scroll" viewBox="0 0 64 64">
+      <path d="M18 8h30a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6v-4h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M18 8a6 6 0 0 0-6 6v36M24 22h22M24 32h22M24 42h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 64 64">
+      <rect x="8" y="12" width="48" height="44" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M8 24h48M20 6v12M44 6v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M32 31l3 6 6 1-4.5 4.5 1 6.500L32 46l-5.500 3 1-6.500L23 38l6-1z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-map" viewBox="0 0 64 64">
+      <path d="M6 14l16-6 20 6 16-6v42l-16 6-20-6-16 6z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M22 8v42M42 14v42" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M28 28l8 8M36 28l-8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-horn" viewBox="0 0 64 64">
+      <path d="M8 26v12l8 2 30 14V10L16 24z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M54 24c4 3 4 13 0 16M20 40l4 14h8l-3-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 20 20">
+      <path d="M10 1.500 18.500 10 10 18.500 1.500 10z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- NAVEGACIÓN -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#">
+        <svg class="brand__icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span>RPG Manager</span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#dms">Para DMs</a>
+        <a href="#jugadores">Para jugadores</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost btn--sm" href="#">Iniciar sesión</a>
+        <a class="btn btn--gold btn--sm" href="#">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="hero-dragon" class="hero-dragon" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Para Dungeon Masters y jugadores</p>
+          <h1>Organiza tus campañas de rol</h1>
+          <p class="hero__lead">Fichas de personaje, partidas, calendario y avisos para el DM y su grupo, en un solo lugar.</p>
+          <div class="hero__cta">
+            <a class="btn btn--gold" href="#">Crear cuenta</a>
+            <a class="btn btn--ghost" href="#">Ya tengo cuenta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="section section--parchment" id="como-funciona">
+      <div class="wrap">
+        <h2 class="section__title">Cómo funciona</h2>
+        <div class="steps">
+          <article class="step">
+            <div class="step__art" aria-hidden="true"><svg><use href="#i-quill"/></svg></div>
+            <h3><span class="num">1</span> Crea tu cuenta</h3>
+            <p>Elige si eres Dungeon Master o jugador.</p>
+          </article>
+          <article class="step">
+            <div class="step__art" aria-hidden="true"><svg><use href="#i-party"/></svg></div>
+            <h3><span class="num">2</span> Forma el grupo</h3>
+            <p>El DM crea la campaña e invita a los jugadores.</p>
+          </article>
+          <article class="step">
+            <div class="step__art" aria-hidden="true"><svg><use href="#i-d20"/></svg></div>
+            <h3><span class="num">3</span> A jugar</h3>
+            <p>Agendad las partidas y usa tu ficha en la mesa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARA DMS -->
+    <section class="section section--alt" id="dms">
+      <div class="wrap feature">
+        <div class="feature__art" aria-hidden="true">
+          <svg class="feature__icon"><use href="#i-map"/></svg>
+        </div>
+        <div class="feature__text">
+          <p class="eyebrow eyebrow--dark">Para Dungeon Masters</p>
+          <h2>Dirige sin papeleo</h2>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Crea campañas y PNJ</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Agenda las partidas en el calendario</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Invita jugadores y envía comunicados</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARA JUGADORES -->
+    <section class="section section--alt section--flush" id="jugadores">
+      <div class="wrap feature feature--reverse">
+        <div class="feature__text">
+          <p class="eyebrow eyebrow--dark">Para jugadores</p>
+          <h2>Tu ficha, siempre a mano</h2>
+          <ul class="checks">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Crea tu ficha y descárgala en PDF</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Modo partida para usar en la mesa</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Avisos y calendario de tus partidas</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Crea sus personajes</li>
+          </ul>
+        </div>
+        <div class="feature__art" aria-hidden="true">
+          <svg class="feature__icon"><use href="#i-scroll"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="wrap cta__inner">
+        <div>
+          <h2>¿Nunca has jugado a rol?</h2>
+          <p>Al crear tu cuenta tendrás una guía con lo básico para tu primera partida.</p>
+        </div>
+        <a class="btn btn--gold" href="#">Crear cuenta</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="brand" href="#">
+        <svg class="brand__icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span>RPG Manager</span>
+      </a>
+      <nav class="footer__col" aria-label="RPG Manager">
+        <h4>RPG Manager</h4>
+        <a href="#">Sobre el proyecto</a>
+        <a href="#">Novedades</a>
+        <a href="#">Contacto</a>
+      </nav>
+      <nav class="footer__col" aria-label="Ayuda">
+        <h4>Ayuda</h4>
+        <a href="#">Primeros pasos</a>
+        <a href="#">Preguntas frecuentes</a>
+        <a href="#">Guía para nuevos jugadores</a>
+      </nav>
+      <nav class="footer__col" aria-label="Legal">
+        <h4>Legal</h4>
+        <a href="#">Aviso legal</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Cookies</a>
+      </nav>
+      <p class="footer__copy">© 2026 RPG Manager · Proyecto DAW</p>
+    </div>
+  </footer>
+
+  <script src="hero-dragon.js"></script>
+</body>
+</html>
