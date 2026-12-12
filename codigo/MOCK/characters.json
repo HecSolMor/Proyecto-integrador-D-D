@@ -1,0 +1,235 @@
+[
+  {
+    "id_character": 1,
+    "user_id": 2,
+    "name": "Thalor Vane",
+    "race": "Alto elfo",
+    "class": "Mago",
+    "level": 4,
+    "image": "../IMG/characters/thalor.png",
+    "strength": 9,
+    "dexterity": 15,
+    "constitution": 13,
+    "intelligence": 18,
+    "wisdom": 14,
+    "charisma": 11,
+    "hp_max": 24,
+    "hp_current": 19,
+    "resistance": 13,
+    "skills": [
+      "Arcana",
+      "Investigación",
+      "Perspicacia"
+    ],
+    "inventory": [
+      "Bastón rúnico",
+      "Grimorio de viaje",
+      "Poción de curación menor"
+    ],
+    "modifiers": [
+      {
+        "name": "Armadura de mago",
+        "stat": "resistance",
+        "value": 3
+      },
+      {
+        "name": "Foco arcano",
+        "stat": "intelligence",
+        "value": 1
+      }
+    ],
+    "campaign": {
+      "id": 1,
+      "title": "La sombra del dragón"
+    }
+  },
+  {
+    "id_character": 2,
+    "user_id": 2,
+    "name": "Bram Stonehelm",
+    "race": "Enano de las colinas",
+    "class": "Guerrero",
+    "level": 5,
+    "image": "../IMG/characters/bram.png",
+    "strength": 18,
+    "dexterity": 12,
+    "constitution": 17,
+    "intelligence": 10,
+    "wisdom": 13,
+    "charisma": 9,
+    "hp_max": 49,
+    "hp_current": 49,
+    "resistance": 18,
+    "skills": [
+      "Atletismo",
+      "Percepción",
+      "Supervivencia"
+    ],
+    "inventory": [
+      "Hacha de batalla",
+      "Cota de mallas",
+      "Escudo de roble"
+    ],
+    "modifiers": [
+      {
+        "name": "Resistencia enana",
+        "stat": "hp_max",
+        "value": 5
+      },
+      {
+        "name": "Estilo de defensa",
+        "stat": "resistance",
+        "value": 1
+      }
+    ],
+    "campaign": {
+      "id": 1,
+      "title": "La sombra del dragón"
+    }
+  },
+  {
+    "id_character": 3,
+    "user_id": 2,
+    "name": "Lyra Nightwhisper",
+    "race": "Semielfa",
+    "class": "Pícara",
+    "level": 3,
+    "image": "../IMG/characters/lyra.png",
+    "strength": 10,
+    "dexterity": 18,
+    "constitution": 12,
+    "intelligence": 14,
+    "wisdom": 12,
+    "charisma": 15,
+    "hp_max": 21,
+    "hp_current": 15,
+    "resistance": 15,
+    "skills": [
+      "Sigilo",
+      "Juego de manos",
+      "Engaño",
+      "Percepción"
+    ],
+    "inventory": [
+      "Daga de hoja curva",
+      "Ganzúas de precisión",
+      "Capa oscura"
+    ],
+    "modifiers": [
+      {
+        "name": "Ataque furtivo",
+        "stat": "dexterity",
+        "value": 2
+      }
+    ],
+    "campaign": {
+      "id": 3,
+      "title": "Los reinos olvidados"
+    }
+  },
+  {
+    "id_character": 4,
+    "user_id": 3,
+    "name": "Kaelen Dawnbreaker",
+    "race": "Humano",
+    "class": "Paladín",
+    "level": 6,
+    "image": "../IMG/characters/kaelen.png",
+    "strength": 17,
+    "dexterity": 11,
+    "constitution": 15,
+    "intelligence": 10,
+    "wisdom": 14,
+    "charisma": 16,
+    "hp_max": 52,
+    "hp_current": 38,
+    "resistance": 18,
+    "skills": [
+      "Atletismo",
+      "Persuasión",
+      "Religión"
+    ],
+    "inventory": [
+      "Espada larga bendita",
+      "Armadura de placas",
+      "Símbolo sagrado"
+    ],
+    "modifiers": [
+      {
+        "name": "Aura de protección",
+        "stat": "resistance",
+        "value": 2
+      }
+    ],
+    "campaign": {
+      "id": 3,
+      "title": "Los reinos olvidados"
+    }
+  },
+  {
+    "id_character": 5,
+    "user_id": 2,
+    "name": "Sylvi Mossfoot",
+    "race": "Mediana",
+    "class": "Druida",
+    "level": 2,
+    "image": "../IMG/characters/sylvi.png",
+    "strength": 8,
+    "dexterity": 14,
+    "constitution": 13,
+    "intelligence": 12,
+    "wisdom": 17,
+    "charisma": 13,
+    "hp_max": 17,
+    "hp_current": 17,
+    "resistance": 13,
+    "skills": [
+      "Naturaleza",
+      "Trato con animales",
+      "Medicina"
+    ],
+    "inventory": [
+      "Cayado nudoso",
+      "Muérdago sagrado",
+      "Bolsa de hierbas"
+    ],
+    "modifiers": [],
+    "campaign": null
+  },
+  {
+    "id_character": 6,
+    "user_id": 4,
+    "name": "Draven Ashborn",
+    "race": "Dracónido",
+    "class": "Bárbaro",
+    "level": 4,
+    "image": "../IMG/characters/draven.png",
+    "strength": 18,
+    "dexterity": 13,
+    "constitution": 16,
+    "intelligence": 8,
+    "wisdom": 11,
+    "charisma": 12,
+    "hp_max": 45,
+    "hp_current": 29,
+    "resistance": 14,
+    "skills": [
+      "Atletismo",
+      "Intimidación",
+      "Supervivencia"
+    ],
+    "inventory": [
+      "Mandoble pesado",
+      "Cuerno de guerra",
+      "Odre de hidromiel"
+    ],
+    "modifiers": [
+      {
+        "name": "Defensa sin armadura",
+        "stat": "resistance",
+        "value": 2
+      }
+    ],
+    "campaign": null
+  }
+]
