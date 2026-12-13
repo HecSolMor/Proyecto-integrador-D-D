@@ -28,6 +28,8 @@ Los crea `codigo/basedatos.sql`.
 |---|---|---|
 | `dm@rpg.test` | `rpg12345` | `dm` |
 | `jugador@rpg.test` | `rpg12345` | `player` |
+| `jugador2@rpg.test` | `rpg12345` | `player` |
+| `jugador3@rpg.test` | `rpg12345` | `player` |
 
 ## Sesión
 
