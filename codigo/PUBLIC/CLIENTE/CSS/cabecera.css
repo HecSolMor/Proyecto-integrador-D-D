@@ -1,0 +1,80 @@
+
+/* Hasta comprobar la sesión no se enseña el contenido */
+.sesion-pendiente main { visibility: hidden; }
+
+.cab {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--ink);
+  border-bottom: 3px solid var(--blood);
+}
+.cab__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: .85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.cab__menu {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.cab__links { display: flex; gap: 1.6rem; margin-right: auto; }
+.cab__links a {
+  font-family: var(--font-title);
+  font-weight: 500;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #d8c9a8;
+  padding: .3rem 0;
+  border-bottom: 2px solid transparent;
+}
+.cab__links a:hover { color: var(--gold-2); border-color: var(--gold); }
+.cab__links a[aria-current="page"] { color: var(--gold-2); border-color: var(--blood-2); }
+
+.cab__usuario { display: flex; align-items: center; gap: 1rem; }
+.cab__quien { display: grid; text-align: right; line-height: 1.2; color: var(--parchment); }
+.cab__quien strong { font-family: var(--font-title); font-size: .8rem; letter-spacing: .06em; }
+.cab__quien small { font-size: .85rem; color: var(--gold); }
+
+/* Botón : oculto en escritorio */
+.cab__burger {
+  display: none;
+  margin-left: auto;
+  width: 2.75rem; height: 2.75rem;
+  font-size: 1.4rem; line-height: 1;
+  color: var(--parchment);
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.cab__burger:hover { background: rgba(207, 160, 68, .15); }
+
+@media (max-width: 900px) {
+  .cab__inner { flex-wrap: wrap; gap: .5rem 1rem; }
+  .cab__burger { display: inline-grid; place-items: center; }
+
+  /* Menú plegado hasta que se pulsa */
+  .cab__menu {
+    display: none;
+    flex: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: .5rem 0 .75rem;
+    border-top: 1px solid rgba(207, 160, 68, .3);
+  }
+  .cab--abierto .cab__menu { display: flex; }
+
+  .cab__links { flex-direction: column; gap: 0; margin: 0; }
+  .cab__links a { padding: .8rem 0; border-bottom: 1px solid rgba(241, 230, 205, .1); }
+
+  .cab__usuario { justify-content: space-between; }
+  .cab__quien { text-align: left; }
+}
