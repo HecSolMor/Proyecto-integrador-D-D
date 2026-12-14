@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel - D&D WEB</title>
+  <meta name="robots" content="noindex">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+  <link rel="stylesheet" href="../CSS/cabecera.css">
+  <link rel="stylesheet" href="../CSS/panel.css">
+</head>
+
+<body class="panel-pagina sesion-pendiente">
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <main id="contenido" class="panel">
+    <div class="wrap">
+
+      <header class="panel__saludo">
+        <p class="eyebrow eyebrow--dark" id="panel-rol">Tu panel</p>
+        <h1>Bienvenido, <span id="panel-nombre">aventurero</span></h1>
+        <p class="panel__lead" id="panel-lead">Elige por dónde quieres empezar.</p>
+      </header>
+
+      <!-- ===== BLOQUE  DEL JUGADOR ===== -->
+      <section class="panel__bloque" data-role="player" aria-labelledby="titulo-jugador">
+        <h2 id="titulo-jugador">Tu mesa de juego</h2>
+        <div class="panel__botones">
+          <a class="accion" href="construccion.html?seccion=Mis%20personajes">
+            <span class="accion__titulo">Mis personajes</span>
+            <span class="accion__texto">Consulta, edita y descarga en PDF tus fichas.</span>
+          </a>
+          <a class="accion" href="construccion.html?seccion=Crear%20personaje">
+            <span class="accion__titulo">Crear personaje</span>
+            <span class="accion__texto">Abre el creador y forja un nuevo héroe.</span>
+          </a>
+          <a class="accion" href="construccion.html?seccion=Modo%20partida">
+            <span class="accion__titulo">Modo partida</span>
+            <span class="accion__texto">Vida, resistencia y notas para usar en la mesa.</span>
+          </a>
+          <a class="accion" href="construccion.html?seccion=Calendario">
+            <span class="accion__titulo">Calendario</span>
+            <span class="accion__texto">Tus próximas partidas, con fecha y hora.</span>
+          </a>
+          <a class="accion" href="construccion.html?seccion=Avisos">
+            <span class="accion__titulo">Avisos</span>
+            <span class="accion__texto">Invitaciones y comunicados de tus DMs.</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== BLOQUE DEL DUNGEON MASTER ===== -->
+      <section class="panel__bloque" data-role="dm" aria-labelledby="titulo-dm">
+        <h2 id="titulo-dm">Tu pantalla de Dungeon Master</h2>
+        <div class="panel__botones">
+          <a class="accion" href="construccion.html?seccion=Campa%C3%B1as">
+            <span class="accion__titulo">Mis campañas</span>
+            <span class="accion__texto">Crea y gestiona tus campañas.</span>
+          </a>
+          <a class="accion" href="construccion.html?seccion=PNJ">
+            <span class="accion__titulo">PNJ</span>
+            <span class="accion__texto">Personajes no jugables de tus aventuras.</span>
+          </a>
+          <a class="accion" href="construccion.html?seccion=Calendario">
+            <span class="accion__titulo">Agendar partida</span>
+            <span class="accion__texto">Programa sesiones en el calendario.</span>
+          </a>
+          <a class="accion" href="construccion.html?seccion=Invitar%20jugadores">
+            <span class="accion__titulo">Invitar jugadores</span>
+            <span class="accion__texto">Reúne a tu grupo y gestiona las plazas.</span>
+          </a>
+          <a class="accion" href="construccion.html?seccion=Avisos">
+            <span class="accion__titulo">Enviar comunicado</span>
+            <span class="accion__texto">Avisa a tus jugadores de lo que importa.</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="../JS/api.js"></script>
+  <script src="../JS/cabecera.js"></script>
+  <script src="../JS/panel.js"></script>
+</body>
+</html>

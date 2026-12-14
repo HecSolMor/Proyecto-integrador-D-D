@@ -1,0 +1,60 @@
+.panel-pagina { background: var(--parchment); min-height: 100vh; }
+.panel { padding: 3rem 0 4rem; }
+
+.panel__saludo { margin-bottom: 2.5rem; }
+.panel__saludo h1 {
+  font-weight: 900;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  overflow-wrap: anywhere;
+}
+.panel__lead { margin: .8rem 0 0; color: var(--muted); font-style: italic; }
+
+.panel__bloque h2 {
+  font-size: 1.05rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--blood);
+  padding-bottom: .6rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 2px solid var(--gold);
+}
+
+.panel__botones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem;
+}
+
+.accion {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: 1.3rem 1.4rem 1.4rem;
+  background: var(--ink-2);
+  color: var(--parchment);
+  border: 2px solid var(--gold);
+  outline: 1px solid var(--ink-2);
+  outline-offset: 4px;
+  transition: transform .15s, background .15s;
+}
+.accion:hover { background: var(--ink-3); transform: translateY(-3px); }
+.accion__titulo {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+.accion__texto { font-size: 1rem; line-height: 1.4; color: #d8c9a8; }
+
+@media (max-width: 520px) {
+  .panel { padding: 2rem 0 3rem; }
+  .panel__botones { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .accion { transition: none; }
+  .accion:hover { transform: none; }
+}
