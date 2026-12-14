@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modo partida | RPG Manager</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/cabecera.css">
+    <link rel="stylesheet" href="../CSS/partida.css">
+</head>
+
+<body>
+
+    <!-- Cabecera principal -->
+    <header class="cabecera">
+        <a href="index.html" class="logo">
+            RPG MANAGER
+        </a>
+
+        <nav class="navegacion">
+            <a href="#">Panel</a>
+            <a href="#">Mis personajes</a>
+            <a href="#">Mis campañas</a>
+            <a href="#">Calendario</a>
+            <a href="#">Buscar partidas</a>
+            <a href="#">Aprender a jugar</a>
+        </nav>
+    </header>
+
+    <main class="contenedor-partida">
+
+        <!-- Barra superior del modo partida -->
+        <section class="barra-partida">
+
+            <a href="index.html" class="btn-salir">
+                ← Salir del modo partida
+            </a>
+
+            <h1>Modo partida</h1>
+
+            <span id="estado-guardado" aria-live="polite">
+                Sin cambios
+            </span>
+
+        </section>
+
+        <!-- Selector de personaje -->
+        <section class="selector-personaje">
+
+            <label for="personaje">
+                Elegir personaje:
+            </label>
+
+            <select id="personaje" name="character_id">
+                <option value="">Selecciona un personaje</option>
+            </select>
+
+        </section>
+
+        <!-- Recursos del personaje -->
+        <section class="panel-recursos">
+
+            <!-- Puntos de vida -->
+            <article class="tarjeta-recurso">
+
+                <h2>Puntos de vida</h2>
+
+                <div class="controles-recurso">
+
+                    <div class="acciones-recurso">
+
+                        <button type="button" id="curar-vida">
+                            Curar
+                        </button>
+
+                        <input
+                            type="number"
+                            id="cantidad-vida"
+                            min="1"
+                            step="1"
+                            placeholder="Cantidad"
+                            aria-label="Cantidad de vida"
+                        >
+
+                        <button type="button" id="danar-vida">
+                            Daño
+                        </button>
+
+                    </div>
+
+                    <div class="valores-recurso">
+
+                        <div>
+                            <span>Actual</span>
+                            <strong id="vida-actual">—</strong>
+                        </div>
+
+                        <span class="separador">/</span>
+
+                        <div>
+                            <span>Máx.</span>
+                            <strong id="vida-maxima">—</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <progress id="barra-vida" value="0" max="1"></progress>
+
+            </article>
+
+            <!-- Resistencia -->
+            <article class="tarjeta-recurso">
+
+                <h2>Resistencia</h2>
+
+                <div class="controles-recurso">
+
+                    <div class="acciones-recurso">
+
+                        <button type="button" id="curar-resistencia">
+                            Recuperar
+                        </button>
+
+                        <input
+                            type="number"
+                            id="cantidad-resistencia"
+                            min="1"
+                            step="1"
+                            placeholder="Cantidad"
+                            aria-label="Cantidad de resistencia"
+                        >
+
+                        <button type="button" id="danar-resistencia">
+                            Reducir
+                        </button>
+
+                    </div>
+
+                    <div class="valores-recurso">
+
+                        <div>
+                            <span>Actual</span>
+                            <strong id="resistencia-actual">—</strong>
+                        </div>
+
+                        <span class="separador">/</span>
+
+                        <div>
+                            <span>Máx.</span>
+                            <strong id="resistencia-maxima">—</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <progress id="barra-resistencia" value="0" max="1"></progress>
+
+            </article>
+
+        </section>
+
+        <!-- Panel de modificadores -->
+        <section class="panel-secundario">
+
+            <article class="tarjeta-modificadores">
+
+                <h2>Modificadores activos</h2>
+
+                <ul id="lista-modificadores">
+                    <!-- Los modificadores se cargarán dinámicamente -->
+                </ul>
+
+                <form id="form-modificador">
+
+                    <h3>Añadir modificador</h3>
+
+                    <label for="nombre-modificador">
+                        Nombre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre-modificador"
+                        name="nombre"
+                        placeholder="Nombre del modificador"
+                    >
+
+                    <label for="efecto-modificador">
+                        Efecto
+                    </label>
+
+                    <input
+                        type="text"
+                        id="efecto-modificador"
+                        name="efecto"
+                        placeholder="Descripción del efecto"
+                    >
+
+                    <button type="submit">
+                        Añadir
+                    </button>
+
+                </form>
+
+            </article>
+
+            <!-- Características -->
+            <article class="tarjeta-caracteristicas">
+
+                <h2>Características</h2>
+
+                <div class="lista-caracteristicas">
+
+                    <div class="caracteristica">
+                        <span>Fuerza</span>
+                        <strong id="fuerza-mod">—</strong>
+                        <span id="fuerza-base">—</span>
+                    </div>
+
+                    <div class="caracteristica">
+                        <span>Destreza</span>
+                        <strong id="destreza-mod">—</strong>
+                        <span id="destreza-base">—</span>
+                    </div>
+
+                    <div class="caracteristica">
+                        <span>Constitución</span>
+                        <strong id="constitucion-mod">—</strong>
+                        <span id="constitucion-base">—</span>
+                    </div>
+
+                    <div class="caracteristica">
+                        <span>Inteligencia</span>
+                        <strong id="inteligencia-mod">—</strong>
+                        <span id="inteligencia-base">—</span>
+                    </div>
+
+                    <div class="caracteristica">
+                        <span>Sabiduría</span>
+                        <strong id="sabiduria-mod">—</strong>
+                        <span id="sabiduria-base">—</span>
+                    </div>
+
+                    <div class="caracteristica">
+                        <span>Carisma</span>
+                        <strong id="carisma-mod">—</strong>
+                        <span id="carisma-base">—</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- Notas de la partida -->
+        <section class="tarjeta-notas">
+
+            <h2>Notas de la partida</h2>
+
+            <textarea
+                id="notas-partida"
+                name="notas"
+                rows="6"
+                placeholder="Escribe aquí tus notas..."
+            ></textarea>
+
+        </section>
+
+        <!-- Guardar cambios -->
+        <section class="acciones-partida">
+
+            <button type="button" id="guardar-partida">
+                Guardar estado
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="../JS/forms.js"></script>
+    <script src="../JS/play.js"></script>
+
+</body>
+</html>
+
