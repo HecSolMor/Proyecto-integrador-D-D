@@ -1,4 +1,4 @@
-.panel-pagina { background: var(--parchment); min-height: 100vh; }
+.panel-pagina { background-color: rgb(253, 216, 134); min-height: 100vh; }
 .panel { padding: 3rem 0 4rem; }
 
 .panel__saludo { margin-bottom: 2.5rem; }
