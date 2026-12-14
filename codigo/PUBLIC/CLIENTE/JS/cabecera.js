@@ -1,4 +1,3 @@
-
 (function () {
     var USAR_MOCK_ME = true;
 
@@ -17,10 +16,12 @@
             { texto: "Avisos",     archivo: "avisos.html",     listo: false }
         ],
         player: [
-            { texto: "Panel",           archivo: "panel.html",      listo: true  },
-            { texto: "Mis personajes",  archivo: "personajes.html", listo: false },
-            { texto: "Calendario",      archivo: "calendario.html", listo: false },
-            { texto: "Avisos",          archivo: "avisos.html",     listo: false }
+            { texto: "Panel",            archivo: "panel.html",      listo: true  },
+            { texto: "Mis personajes",   archivo: "personajes.html", listo: true  },
+            { texto: "Mis campañas",     archivo: "campanas.html",   listo: false },
+            { texto: "Calendario",       archivo: "calendario.html", listo: false },
+            { texto: "Buscar partidas",  archivo: "partidas.html",   listo: false },
+            { texto: "Aprender a jugar", archivo: "guia.html",       listo: false }
         ]
     };
 
@@ -35,25 +36,53 @@
         window.location.replace(pagina);
     }
 
+    function usuarioRespaldo() {
+        return {
+            id: 2,
+            name: "Javier",
+            role: "player"
+        };
+    }
+
     function pedirUsuario() {
-        return obtenerUsuarioActual().then(
+        var peticionUsuario = (typeof obtenerUsuarioActual === "function")
+            ? obtenerUsuarioActual()
+            : Promise.reject({ sinConexion: true });
+
+        return peticionUsuario.then(
             function (respuesta) {
-                return { user: respuesta.user, mock: false };
+                if (respuesta && respuesta.user) {
+                    return { user: respuesta.user, mock: false };
+                }
+                return Promise.reject({ sinSesion: true });
             },
             function (error) {
-                
                 if (error && error.error) {
                     return Promise.reject({ sinSesion: true });
                 }
-                
+
                 if (!USAR_MOCK_ME) {
                     return Promise.reject({ sinSesion: true });
                 }
-                return fetch(MOCK_BASE + "/me.json")
-                    .then(function (r) { return r.json(); })
+
+                var rutaMock = (typeof MOCK_BASE === "string" && MOCK_BASE)
+                    ? MOCK_BASE + "/me.json"
+                    : "../../../MOCK/me.json";
+
+                return fetch(rutaMock)
+                    .then(function (r) {
+                        if (!r.ok) {
+                            throw new Error("No se pudo cargar me.json");
+                        }
+                        return r.json();
+                    })
                     .then(function (cuerpo) {
                         console.warn("cabecera.js: me.php no responde, usando MOCK/me.json");
-                        return { user: cuerpo.user, mock: true };
+                        return { user: cuerpo.user || usuarioRespaldo(), mock: true };
+                    })
+                    .catch(function () {
+                        console.warn("cabecera.js: usando usuario de respaldo en local.");
+                        return { user: usuarioRespaldo(), mock: true };
                     });
             }
         );
@@ -70,6 +99,7 @@
         if (opcion.listo) { return opcion.archivo; }
         return PAGINA_OBRAS + "?seccion=" + encodeURIComponent(opcion.texto);
     }
+
     function esPaginaActual(opcion) {
         var actual = window.location.pathname.split("/").pop();
         if (actual === opcion.archivo) { return true; }
@@ -84,29 +114,27 @@
         var cab = crear("header", "cab");
         var interior = crear("div", "cab__inner");
 
-       
         var logo = crear("a", "brand");
         logo.href = PAGINA_PANEL;
         logo.innerHTML =
             '<svg class="brand__icon" viewBox="0 0 32 32" aria-hidden="true">' +
             '<path d="M16 3 5 7v8c0 7 4.6 12 11 14 6.4-2 11-7 11-14V7L16 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
             '<path d="M16 9v13M11 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
-            '</svg><span>D&D WEB</span>';
+            '</svg><span>RPG MANAGER</span>';
 
-        
         var burger = crear("button", "cab__burger", "☰");
         burger.type = "button";
         burger.setAttribute("aria-label", "Abrir menú");
         burger.setAttribute("aria-expanded", "false");
         burger.setAttribute("aria-controls", "cab-menu");
 
-        
         var menu = crear("div", "cab__menu");
         menu.id = "cab-menu";
 
         var nav = crear("nav", "cab__links");
         nav.setAttribute("aria-label", "Principal");
-        MENUS[user.role].forEach(function (opcion) {
+        var listaMenu = MENUS[user.role] || MENUS.player;
+        listaMenu.forEach(function (opcion) {
             var a = crear("a", "", opcion.texto);
             a.href = enlaceDe(opcion);
             if (esPaginaActual(opcion)) { a.setAttribute("aria-current", "page"); }
@@ -114,21 +142,41 @@
         });
 
         var usuario = crear("div", "cab__usuario");
-        var quien = crear("span", "cab__quien");
-        quien.appendChild(crear("strong", "", user.name));
-        quien.appendChild(crear("small", "", NOMBRE_ROL[user.role] + (esMock ? " · MOCK" : "")));
 
-        var salir = crear("button", "btn btn--ghost btn--sm", "Cerrar sesión");
+        var notifBtn = crear("button", "cab__notif");
+        notifBtn.type = "button";
+        notifBtn.setAttribute("aria-label", "Notificaciones");
+        notifBtn.innerHTML =
+            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+            '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>' +
+            '<path d="M10 21h4"/>' +
+            '</svg>' +
+            '<span class="cab__badge">2</span>';
+
+        var perfilWrap = crear("div", "cab__perfil");
+        var avatar = crear("span", "cab__avatar");
+        avatar.setAttribute("aria-hidden", "true");
+        var nombreUsuario = crear("span", "cab__nombre-usuario", (user && user.name ? user.name : "Javier") + " ▾");
+
+        perfilWrap.appendChild(avatar);
+        perfilWrap.appendChild(nombreUsuario);
+
+        var salir = crear("button", "btn btn--ghost btn--sm", "Salir");
         salir.type = "button";
         salir.addEventListener("click", function () {
             salir.disabled = true;
-            logoutUsuario().then(
-                function () { irA(PAGINA_LOGIN); },
-                function () { irA(PAGINA_LOGIN); }
-            );
+            if (typeof logoutUsuario === "function") {
+                logoutUsuario().then(
+                    function () { irA(PAGINA_LOGIN); },
+                    function () { irA(PAGINA_LOGIN); }
+                );
+            } else {
+                irA(PAGINA_LOGIN);
+            }
         });
 
-        usuario.appendChild(quien);
+        usuario.appendChild(notifBtn);
+        usuario.appendChild(perfilWrap);
         usuario.appendChild(salir);
         menu.appendChild(nav);
         menu.appendChild(usuario);
@@ -158,7 +206,6 @@
             }
         });
     }
-
 
     pedirUsuario().then(
         function (resultado) {

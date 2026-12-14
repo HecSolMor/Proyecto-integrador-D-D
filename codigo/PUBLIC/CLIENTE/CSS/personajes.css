@@ -1,0 +1,521 @@
+/* ============================================================================
+   personajes.css - Wireframe 06 (Mis personajes - jugador)
+   Paleta y tipografías de style.css con contraste claro entre superficies
+   ============================================================================ */
+
+/* Barra superior estilo referencia con paleta del proyecto */
+/* Migas de pan sin fondo azul por defecto */
+.pj-migas__actual {
+  color: var(--parchment);
+  background: transparent;
+  padding: 0;
+}
+
+/* Cabecera superior en una fila */
+header.cab {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(241, 230, 205, .14);
+}
+
+.cab__burger {
+  display: none;
+}
+
+.pj-vacio{
+    display: none;
+}
+
+.cab__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: .75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.cab__menu {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.cab__links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cab__links a {
+  font-family: var(--font-title);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #c9bca1;
+  padding: .5rem 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.cab__links a:hover {
+  color: var(--parchment);
+}
+
+.cab__links a[aria-current="page"] {
+  color: var(--parchment);
+  border-bottom-color: var(--gold);
+}
+
+.cab__usuario {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.cab__notif {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--parchment);
+  cursor: pointer;
+}
+
+.cab__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--blood-2);
+  color: var(--parchment);
+  font-family: var(--font-title);
+  font-size: .62rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+.cab__perfil {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--parchment);
+}
+
+.cab__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--muted);
+  border: 1px solid rgba(241, 230, 205, .35);
+  display: inline-block;
+}
+
+.cab__nombre-usuario {
+  font-family: var(--font-title);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  white-space: nowrap;
+}
+   /* ===== Banner superior con líneas cruzadas como en el wireframe ===== */
+
+.pj-pagina {
+  min-height: 100vh;
+  background: var(--parchment-2);
+  color: var(--text);
+}
+
+.pj-main {
+  width: 100%;
+}
+
+/* ===== Banner superior oscuro con contraste claro ===== */
+.pj-banner {
+  position: relative;
+  background-color: var(--ink-3);
+  background-image:
+    linear-gradient(
+      14deg,
+      transparent 49.6%,
+      rgba(241, 230, 205, .14) 49.8%,
+      rgba(241, 230, 205, .14) 50.2%,
+      transparent 50.4%
+    ),
+    linear-gradient(
+      -14deg,
+      transparent 49.6%,
+      rgba(241, 230, 205, .14) 49.8%,
+      rgba(241, 230, 205, .14) 50.2%,
+      transparent 50.4%
+    ),
+    linear-gradient(180deg, rgba(23, 17, 14, .35), rgba(23, 17, 14, .65));
+  color: var(--parchment);
+  border-bottom: 3px solid var(--blood);
+  padding: 2.35rem 0 2.1rem;
+  overflow: hidden;
+}
+
+.pj-banner__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.pj-migas {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 .65rem;
+  font-family: var(--font-title);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.pj-migas a {
+  color: var(--parchment);
+  border-bottom: 1px solid transparent;
+}
+
+.pj-migas a:hover {
+  color: var(--gold-2);
+  border-color: var(--gold-2);
+}
+
+.pj-banner h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--parchment);
+}
+
+/* ===== Barra inferior al banner (contador + botón crear) ===== */
+.pj-toolbar-wrap {
+  background: var(--parchment);
+  border-bottom: 1px solid #c9b88f;
+}
+
+.pj-toolbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pj-contador {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.pj-btn-crear {
+  padding: .65rem 1.2rem;
+  font-size: .75rem;
+  letter-spacing: .08em;
+}
+
+/* ===== Zona de tarjetas ===== */
+.pj-zona {
+  padding: 1.75rem 0 3.5rem;
+}
+
+.pj-zona__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.pj-aviso {
+  margin-bottom: 1.25rem;
+  padding: .75rem 1rem;
+  background: var(--parchment);
+  color: var(--ink);
+  border-left: 4px solid var(--blood);
+  border-radius: 3px;
+}
+
+.pj-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+/* ===== Tarjeta de personaje ===== */
+.pj-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--parchment);
+  color: var(--text);
+  border: 1px solid #c9b88f;
+  box-shadow: 0 4px 12px rgba(23, 17, 14, .08);
+  overflow: hidden;
+}
+
+/* Cabecera oscura de la tarjeta */
+.pj-card__cab {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: 1.05rem 1rem;
+  background:
+    linear-gradient(125deg, rgba(37, 27, 22, .96), rgba(51, 37, 29, .92)),
+    var(--ink-2);
+  color: var(--parchment);
+  border-bottom: 2px solid var(--gold);
+}
+
+.pj-card__avatar-wrap {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.pj-card__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pj-card__identidad {
+  min-width: 0;
+}
+
+.pj-card__nombre {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pj-card__subtitulo {
+  margin: .25rem 0 0;
+  font-family: var(--font-title);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+
+/* Cuerpo de campaña */
+.pj-card__cuerpo {
+  flex: 1;
+  padding: .95rem 1rem 1.05rem;
+  background: var(--parchment);
+  color: var(--text);
+}
+
+.pj-card__etiqueta {
+  display: block;
+  margin-bottom: .25rem;
+  font-family: var(--font-title);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pj-card__campana {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pj-card__campana--vacia {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Fila inferior de 4 botones */
+.pj-card__acciones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #c9b88f;
+  background: var(--parchment-2);
+}
+
+.pj-accion {
+  padding: .65rem .35rem;
+  border: 0;
+  border-right: 1px solid #c9b88f;
+  background: var(--parchment-2);
+  color: var(--ink-2);
+  font-family: var(--font-title);
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.pj-accion:last-child {
+  border-right: 0;
+}
+
+.pj-accion:hover {
+  background: var(--ink-2);
+  color: var(--gold-2);
+}
+
+.pj-accion--eliminar:hover {
+  background: var(--blood);
+  color: var(--parchment);
+}
+
+/* ===== Tarjeta discontinua "+ CREAR PERSONAJE" ===== */
+/* ===== Cuadrado grande discontinuo "+ CREAR PERSONAJE" ===== */
+.pj-card--crear {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+  width: 100%;
+  min-height: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 2rem 1.25rem;
+  background: var(--parchment);
+  color: var(--ink);
+  border: 2px dashed var(--muted);
+  box-shadow: none;
+  text-align: center;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+
+.pj-card--crear:hover {
+  border-color: var(--blood);
+  background: #fffaf0;
+  color: var(--blood);
+}
+
+.pj-card__mas {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pj-card__crear-texto {
+  font-family: var(--font-title);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ===== Estado vacío V2 ===== */
+.pj-vacio__caja {
+  max-width: 38rem;
+  margin: 1rem auto 0;
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+  background: var(--parchment);
+  color: var(--text);
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(23, 17, 14, .1);
+}
+
+.pj-vacio__caja h2 {
+  margin: .35rem 0 .75rem;
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pj-vacio__texto {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.pj-vacio__acciones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .8rem;
+}
+
+.pj-btn-oscuro {
+  color: var(--ink-2);
+  border-color: var(--ink-2);
+}
+
+.pj-btn-oscuro:hover {
+  background: var(--ink-2);
+  color: var(--parchment);
+}
+
+
+
+/* ===== Responsive ===== */
+@media (max-width: 1080px) {
+  .pj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .pj-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pj-card--crear {
+    min-height: 150px;
+  }
+}
