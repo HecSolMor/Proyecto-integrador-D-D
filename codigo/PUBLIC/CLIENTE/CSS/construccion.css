@@ -27,7 +27,7 @@
   height: 15rem;
   color: var(--gold);
   background: var(--ink-2);
-  background-image: radial-gradient(circle at 50% 60%, rgba(142, 27, 27, .55), transparent 65%);
+  background-image: radial-gradient(circle at 50% 60%, rgba(231, 8, 8, 0.55), transparent 65%);
   border-bottom: 3px solid var(--blood);
   overflow: hidden;
 }
@@ -42,19 +42,10 @@
   50%      { transform: translateY(-8px) rotate(6deg); }
 }
 
-.chispa {
-  position: absolute;
-  left: 50%; top: 56%;
-  width: 6px; height: 6px;
-  background: var(--gold-2);
-  border-radius: 50%;
-  opacity: 0;
-  box-shadow: 0 0 8px 2px rgba(230, 191, 104, .8);
-  animation: obras-chispa 1.8s ease-out infinite;
+
+.obras__cuerpo { padding: 2rem 1.75rem 2.2rem; 
+  text-align: center; 
 }
-
-
-.obras__cuerpo { padding: 2rem 1.75rem 2.2rem; text-align: center; }
 .obras h1 {
   font-weight: 900;
   font-size: clamp(1.5rem, 4.5vw, 2.1rem);

@@ -1,14 +1,13 @@
-/* ===== RPG Manager · Landing temática D&D ===== */
 
 :root {
-  --ink: #17110e;          /* tinta / fondo oscuro */
-  --ink-2: #251b16;        /* cuero oscuro */
+  --ink: #17110e;          
+  --ink-2: #251b16;        
   --ink-3: #33251d;
-  --parchment: #f1e6cd;    /* pergamino */
+  --parchment: #f1e6cd;    
   --parchment-2: #e6d6b3;
-  --blood: #8e1b1b;        /* rojo dragón */
+  --blood: #8e1b1b;      
   --blood-2: #a82424;
-  --gold: #cfa044;         /* oro */
+  --gold: #cfa044;        
   --gold-2: #e6bf68;
   --text: #2a1f18;
   --muted: #6b5a47;
@@ -353,6 +352,8 @@ h1, h2, h3, h4 {
   margin-bottom: 1.6rem;
 }
 .step__art svg { width: 84px; height: 84px; }
+.step__art, .feature__art { overflow: hidden; }
+.step__art img, .feature__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .step h3 {
   display: flex; align-items: center; gap: .7rem;
