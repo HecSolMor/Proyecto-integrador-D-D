@@ -148,7 +148,7 @@ h1, h2, h3, h4 {
     radial-gradient(ellipse at 72% 45%, rgba(142, 27, 27, .5), transparent 60%),
     linear-gradient(180deg, var(--ink-2), var(--ink));
 }
-.hero__canvas {
+.hero-dragon {
     position: absolute;
     inset: 0;
     width: 100%;
