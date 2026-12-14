@@ -5,69 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title> D&D Web - Pagina de Inicio</title>
   <meta name="description" content="Fichas de personaje, partidas, calendario y avisos para el DM y su grupo, en un solo lugar.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../CSS/style.css">
   <link rel="stylesheet" href="../CSS/responsive.css">
 </head>
 <body>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-shield" viewBox="0 0 32 32">
-      <path d="M16 3 5 7v8c0 7 4.6 12 11 14 6.4-2 11-7 11-14V7L16 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M16 9v13M11 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-d20" viewBox="0 0 100 100">
-      <path d="M50 4 90 27v46L50 96 10 73V27z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M50 4 30 62h40zM10 27l20 35M90 27 70 62M30 62 50 96 70 62M10 73l20-11M90 73 70 62M10 27l40-0M90 27H10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <text x="50" y="52" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="17" fill="currentColor">20</text>
-    </symbol>
-    <symbol id="i-quill" viewBox="0 0 64 64">
-      <path d="M52 8C34 10 20 22 16 42l-4 12 12-4c20-4 32-18 28-42z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M12 54 38 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-party" viewBox="0 0 64 64">
-      <circle cx="32" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      <circle cx="13" cy="28" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      <circle cx="51" cy="28" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      <path d="M18 54c0-9 6-16 14-16s14 7 14 16zM2 50c0-6 4-11 11-11M62 50c0-6-4-11-11-11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-sword" viewBox="0 0 64 64">
-      <path d="M50 6 58 6 58 14 26 46 18 38z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M14 34l16 16M20 44 8 56M6 58l4-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-scroll" viewBox="0 0 64 64">
-      <path d="M18 8h30a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6v-4h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M18 8a6 6 0 0 0-6 6v36M24 22h22M24 32h22M24 42h14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-calendar" viewBox="0 0 64 64">
-      <rect x="8" y="12" width="48" height="44" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      <path d="M8 24h48M20 6v12M44 6v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M32 31l3 6 6 1-4.5 4.5 1 6.500L32 46l-5.500 3 1-6.500L23 38l6-1z" fill="currentColor" stroke="none"/>
-    </symbol>
-    <symbol id="i-map" viewBox="0 0 64 64">
-      <path d="M6 14l16-6 20 6 16-6v42l-16 6-20-6-16 6z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M22 8v42M42 14v42" stroke="currentColor" stroke-width="2.5"/>
-      <path d="M28 28l8 8M36 28l-8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-horn" viewBox="0 0 64 64">
-      <path d="M8 26v12l8 2 30 14V10L16 24z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M54 24c4 3 4 13 0 16M20 40l4 14h8l-3-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="i-check" viewBox="0 0 20 20">
-      <path d="M10 1.500 18.500 10 10 18.500 1.500 10z" fill="currentColor"/>
-    </symbol>
-  </svg>
-
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <!-- NAVEGACIÓN -->
+  <!-- HEADER -->
   <header class="nav">
     <div class="nav__inner">
       <a class="brand" href="#">
         <svg class="brand__icon" aria-hidden="true"><use href="#i-shield"/></svg>
-        <span>RPG Manager</span>
+        <span>D&D WEB</span>
       </a>
       <nav class="nav__links" aria-label="Principal">
         <a href="#como-funciona">Cómo funciona</a>
@@ -178,10 +129,10 @@
     <div class="wrap footer__inner">
       <a class="brand" href="#">
         <svg class="brand__icon" aria-hidden="true"><use href="#i-shield"/></svg>
-        <span>RPG Manager</span>
+        <span>D&D WEB</span>
       </a>
       <nav class="footer__col" aria-label="RPG Manager">
-        <h4>RPG Manager</h4>
+        <h4>D&D WEB</h4>
         <a href="#">Sobre el proyecto</a>
         <a href="#">Novedades</a>
         <a href="#">Contacto</a>
