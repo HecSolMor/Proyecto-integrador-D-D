@@ -52,15 +52,7 @@
   box-shadow: 0 0 8px 2px rgba(230, 191, 104, .8);
   animation: obras-chispa 1.8s ease-out infinite;
 }
-.chispa--1 { --dx: -48px; --dy: -70px; animation-delay: 0s; }
-.chispa--2 { --dx: -18px; --dy: -90px; animation-delay: .35s; }
-.chispa--3 { --dx:  12px; --dy: -80px; animation-delay: .7s; }
-.chispa--4 { --dx:  42px; --dy: -64px; animation-delay: 1.05s; }
-.chispa--5 { --dx:  70px; --dy: -46px; animation-delay: 1.4s; }
-@keyframes obras-chispa {
-  0%   { opacity: 1; transform: translate(0, 0) scale(1); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); }
-}
+
 
 .obras__cuerpo { padding: 2rem 1.75rem 2.2rem; text-align: center; }
 .obras h1 {
