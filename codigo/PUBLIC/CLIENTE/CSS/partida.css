@@ -20,10 +20,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
-    padding: .85rem 2rem;
+    gap: 3rem;
+    padding: .65rem 2rem .65rem 1rem;
     background: var(--ink);
-    border-bottom: 3px solid var(--blood);
+    border-bottom: 2px solid var(--blood);
 }
 
 .logo {
@@ -40,7 +40,7 @@
 .navegacion {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 1.4rem;
 }
 
@@ -555,5 +555,93 @@ a:focus-visible {
         width: 100%;
     }
 }
+   /* ==============================
+   Notificaciones
+============================== */
 
+.notificaciones-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
 
+.notificaciones-btn svg {
+    width: 23px;
+    height: 23px;
+    stroke: currentColor;
+    transition: transform 0.3s ease;
+}
+
+.notificaciones-btn:hover {
+    background: rgba(207, 160, 68, 0.15);
+    border-color: var(--gold-2);
+    color: var(--gold-2);
+}
+
+.notificaciones-btn:hover svg {
+    transform: rotate(12deg);
+}
+
+.notificaciones-btn:focus-visible {
+    outline: 2px solid var(--gold-2);
+    outline-offset: 4px;
+}
+
+/* ==============================
+   Personaje en la cabecera
+============================== */
+
+.personaje-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-left: -10px;
+    padding: 5px 0;
+    color: var(--parchment);
+    font-family: var(--font-title);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.personaje-icono {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    padding: 3px;
+    margin-left: 0;
+}
+
+#nombre-personaje-menu {
+    display: inline-block;
+    width: auto;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+    margin-left: 0;
+}
+
+@media (max-width: 768px) {
+    .personaje-menu {
+        margin-left: 0;
+        padding: 8px 0;
+    }
+}

@@ -443,6 +443,15 @@ document.getElementById("guardar-partida").addEventListener(
         estadoGuardado.textContent = "Estado preparado.";
     }
 );
+var selectorPersonajeMenu = document.getElementById("personaje");
+var nombrePersonajeMenu = document.getElementById("nombre-personaje-menu");
+
+selectorPersonajeMenu.addEventListener("change", function () {
+    var opcion = selectorPersonajeMenu.options[selectorPersonajeMenu.selectedIndex];
+
+    nombrePersonajeMenu.textContent =
+        selectorPersonajeMenu.value ? opcion.textContent : "Personaje";
+});
 
 // ========================================
 // INICIAR
