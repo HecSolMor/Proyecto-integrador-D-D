@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mis campañas | RPG Manager</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/cabecera.css">
+    <link rel="stylesheet" href="../CSS/campañas.css">
+    <link rel="stylesheet" href="../CSS/responsive.css">
+</head>
+
+<body class="sesion-pendiente">
+
+    <main class="campanas">
+
+        <!-- BANNER -->
+        <section class="campanas__banner">
+
+            <div class="campanas__banner-contenido">
+
+                <p class="campanas__breadcrumb">
+                    INICIO / MIS CAMPAÑAS
+                </p>
+
+                <h1>MIS CAMPAÑAS</h1>
+
+            </div>
+
+        </section>
+
+
+        <!-- FILTROS Y BOTONES -->
+        <section class="campanas__controles"
+                 aria-label="Filtros de campañas">
+
+            <div class="campanas__filtros"
+                 role="group"
+                 aria-label="Filtrar campañas">
+
+                <button type="button"
+                        class="campanas__filtro activo"
+                        id="filtroTodas">
+
+                    TODAS (
+                    <span id="contadorTodas">0</span>
+                    )
+
+                </button>
+
+                <button type="button"
+                        class="campanas__filtro"
+                        id="filtroActivas">
+
+                    ACTIVAS (
+                    <span id="contadorActivas">0</span>
+                    )
+
+                </button>
+
+                <button type="button"
+                        class="campanas__filtro"
+                        id="filtroTerminadas">
+
+                    TERMINADAS (
+                    <span id="contadorTerminadas">0</span>
+                    )
+
+                </button>
+
+            </div>
+
+
+            <!-- OCULTAR TERMINADAS -->
+            <label class="campanas__ocultar">
+
+                <input type="checkbox"
+                       id="ocultarTerminadas">
+
+                <span class="campanas__interruptor"
+                      aria-hidden="true">
+                </span>
+
+                <span>Ocultar terminadas</span>
+
+            </label>
+
+
+            <!-- CREAR CAMPAÑA -->
+            <button type="button"
+                    class="campanas__crear"
+                    id="crearCampana">
+
+                + CREAR CAMPAÑA
+
+            </button>
+
+        </section>
+
+
+        <!-- LISTA DE CAMPAÑAS -->
+        <section class="campanas__panel"
+                 aria-label="Mis campañas">
+
+            <div id="listaCampanas"
+                 class="campanas__lista">
+
+                <p class="campanas__cargando">
+                    Cargando campañas...
+                </p>
+
+            </div>
+
+
+            <!-- MENSAJE SI NO HAY CAMPAÑAS -->
+            <p id="sinCampanas"
+               class="campanas__vacio"
+               hidden>
+
+                No tienes campañas disponibles.
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../JS/api.js"></script>
+    <script src="../JS/forms.js"></script>
+    <script src="../JS/cabecera.js"></script>
+    <script src="../JS/campañas.js"></script>
+
+</body>
+</html>
+

@@ -1,0 +1,421 @@
+
+/* =========================================
+   MIS CAMPAÑAS
+   Colores originales de RPG Manager
+========================================= */
+
+.campanas {
+    min-height: calc(100vh - 80px);
+    background: var(--parchment, #f1e6cd);
+    color: var(--ink, #17110e);
+    padding-bottom: 4rem;
+}
+
+/* =========================================
+   BANNER PRINCIPAL
+========================================= */
+
+.campanas__banner {
+    position: relative;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(
+        90deg,
+        rgba(23, 17, 14, .98),
+        rgba(37, 27, 22, .90),
+        rgba(51, 37, 29, .80)
+    );
+    border-bottom: 4px solid var(--blood, #8e1b1b);
+}
+
+.campanas__banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            135deg,
+            transparent 49.8%,
+            rgba(207, 160, 68, .15) 50%,
+            transparent 50.2%
+        ),
+        linear-gradient(
+            45deg,
+            transparent 49.8%,
+            rgba(207, 160, 68, .10) 50%,
+            transparent 50.2%
+        );
+    pointer-events: none;
+}
+
+.campanas__banner-contenido {
+    position: relative;
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    padding: 3rem 0;
+}
+
+.campanas__breadcrumb {
+    margin: 0 0 .7rem;
+    color: var(--gold-2, #e6bf68);
+    font-family: var(--font-title, serif);
+    font-size: .85rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.campanas__banner h1 {
+    margin: 0;
+    color: var(--parchment, #f1e6cd);
+    font-family: var(--font-title, serif);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+/* =========================================
+   CONTROLES Y FILTROS
+========================================= */
+
+.campanas__controles {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+    padding: 1.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(37, 27, 22, .2);
+}
+
+.campanas__filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    border: 2px solid var(--ink2, #251b16);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.campanas__filtro {
+    padding: .8rem 1.2rem;
+    border: none;
+    border-right: 1px solid rgba(37, 27, 22, .25);
+    background: var(--parchment, #f1e6cd);
+    color: var(--ink, #17110e);
+    font-family: var(--font-title, serif);
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.campanas__filtro:last-child {
+    border-right: none;
+}
+
+.campanas__filtro:hover {
+    background: var(--parchment-2, #e6d6b3);
+}
+
+.campanas__filtro.activo {
+    background: var(--blood, #8e1b1b);
+    color: var(--parchment, #f1e6cd);
+}
+
+.campanas__ocultar {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--ink2, #251b16);
+    font-size: .95rem;
+    cursor: pointer;
+}
+
+.campanas__ocultar input {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--blood, #8e1b1b);
+    cursor: pointer;
+}
+
+/* =========================================
+   BOTÓN CREAR CAMPAÑA
+========================================= */
+
+#crearCampana.campanas__crear {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 12px 22px;
+    background: #8e1b1b;
+    color: #f1e6cd;
+    border: 2px solid #cfa044;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(23, 17, 14, .2);
+    transition: all .2s ease;
+}
+
+#crearCampana.campanas__crear:hover {
+    background: #33251d;
+    color: #e6bf68;
+    border-color: #e6bf68;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   PANEL Y LISTA
+========================================= */
+
+.campanas__panel {
+    width: min(1200px, 90%);
+    min-height: 380px;
+    margin: 1.5rem auto 0;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    background: rgba(230, 214, 179, .55);
+    border: 1px solid rgba(37, 27, 22, .15);
+}
+
+.campanas__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.campanas__cargando,
+.campanas__vacio {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    text-align: center;
+    color: var(--ink2, #251b16);
+    font-family: var(--font-title, serif);
+}
+
+/* =========================================
+   TARJETAS DE CAMPAÑA
+========================================= */
+
+.campana-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    background: var(--parchment, #f1e6cd);
+    border: 2px solid var(--gold, #cfa044);
+    box-shadow: 0 4px 10px rgba(23, 17, 14, .15);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.campana-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(23, 17, 14, .2);
+}
+
+.campana-card__cabecera {
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1rem;
+    background:
+        linear-gradient(
+            0deg,
+            rgba(23, 17, 14, .98),
+            rgba(37, 27, 22, .35)
+        ),
+        var(--ink3, #33251d);
+    border-bottom: 3px solid var(--gold, #cfa044);
+}
+
+.campana-card__titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .7rem;
+}
+
+.campana-card__titulo h2 {
+    margin: 0;
+    color: var(--parchment, #f1e6cd);
+    font-family: var(--font-title, serif);
+    font-size: 1.15rem;
+    text-transform: uppercase;
+}
+
+.campana-card__estado {
+    flex-shrink: 0;
+    padding: .35rem .7rem;
+    background: var(--gold, #cfa044);
+    color: var(--ink, #17110e);
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 3px;
+}
+
+.campana-card__estado--activa {
+    background: #536b32;
+    color: white;
+}
+
+.campana-card__estado--terminada {
+    background: #62574c;
+    color: var(--parchment, #f1e6cd);
+}
+
+/* =========================================
+   INFORMACIÓN DE CAMPAÑA
+========================================= */
+
+.campana-card__contenido {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: .8rem;
+    padding: 1.2rem;
+}
+
+.campana-card__dato {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0;
+    color: var(--ink2, #251b16);
+    font-size: .95rem;
+    line-height: 1.7;
+}
+
+.campana-card__dato strong {
+    color: var(--ink, #17110e);
+}
+
+/* =========================================
+   PERSONAJES
+========================================= */
+
+.campana-card__personajes {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    padding-top: .5rem;
+    border-top: 1px solid rgba(37, 27, 22, .2);
+}
+
+.campana-card__personajes p {
+    margin: 0;
+    font-size: .85rem;
+    color: var(--ink2, #251b16);
+}
+
+/* =========================================
+   BOTÓN SALIR
+========================================= */
+
+.campana-card__salir {
+    width: 100%;
+    margin-top: auto;
+    padding: .85rem 1rem;
+    border: 2px solid var(--blood, #8e1b1b);
+    border-radius: 3px;
+    background: var(--blood, #8e1b1b);
+    color: var(--parchment, #f1e6cd);
+    font-family: var(--font-title, serif);
+    font-weight: 700;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.campana-card__salir:hover {
+    background: transparent;
+    color: var(--blood, #8e1b1b);
+}
+
+/* =========================================
+   MENSAJE SIN CAMPAÑAS
+========================================= */
+
+.campanas__vacio {
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .campanas__lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .campanas__controles {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 750px) {
+    .campanas__lista {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .campanas__banner {
+        min-height: 180px;
+    }
+
+    .campanas__controles {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .campanas__filtros {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .campanas__filtro {
+        border-right: none;
+        border-bottom: 1px solid rgba(37, 27, 22, .2);
+    }
+
+    .campanas__filtro:last-child {
+        border-bottom: none;
+    }
+
+    .campanas__panel {
+        padding: .8rem;
+    }
+
+    .campana-card__cabecera {
+        min-height: 120px;
+    }
+
+    #crearCampana.campanas__crear {
+        width: 100%;
+    }
+    .campana-card__cabecera {
+    min-height: 100px;
+    padding: 1rem;
+    background: linear-gradient(
+        0deg,
+        rgba(23, 17, 14, .98),
+        rgba(37, 27, 22, .85)
+    );
+}
+}
+
