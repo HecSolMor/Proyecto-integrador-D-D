@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Avisos | RPG Manager</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/cabecera.css">
+    <link rel="stylesheet" href="../CSS/avisos.css">
+</head>
+
+<body class="sesion-pendiente">
+
+    <main class="avisos">
+
+        <!-- Banner principal -->
+        <section class="avisos__banner">
+            <div class="avisos__banner-contenido">
+                <p class="avisos__breadcrumb">INICIO / AVISOS</p>
+                <h1>AVISOS</h1>
+            </div>
+        </section>
+
+        <!-- Filtros -->
+        <section class="avisos__filtros">
+
+            <div class="avisos__tabs">
+                <button class="tab activo" id="filtroTodos">
+                    TODOS
+                </button>
+
+                <button class="tab" id="filtroSinLeer">
+                    SIN LEER (<span id="contadorInvitaciones">0</span>)
+                </button>
+            </div>
+
+            <button class="avisos__marcar" id="marcarLeidos">
+                MARCAR TODO COMO LEÍDO
+            </button>
+
+        </section>
+
+        <!-- Lista de avisos -->
+        <section class="avisos__panel">
+            <div id="listaInvitaciones" class="avisos__lista">
+                <p class="avisos__cargando">
+                    Cargando avisos...
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../JS/api.js"></script>
+    <script src="../JS/forms.js"></script>
+    <script src="../JS/cabecera.js"></script>
+    <script src="../JS/notices.js"></script>
+
+</body>
+</html>
+

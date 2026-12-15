@@ -1,0 +1,317 @@
+
+/* =====================================
+   AVISOS - RPG MANAGER
+   ===================================== */
+
+/* CONTENEDOR PRINCIPAL */
+
+.avisos {
+    width: 100%;
+    min-height: 80vh;
+    background: var(--parchment);
+}
+
+/* =====================================
+   BANNER PRINCIPAL
+   ===================================== */
+
+.avisos__banner {
+    min-height: 145px;
+    background: linear-gradient(135deg, var(--ink-3), var(--ink));
+    border-bottom: 4px solid var(--blood);
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.avisos__banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            155deg,
+            transparent 49.8%,
+            rgba(207, 160, 68, .12) 50%,
+            transparent 50.3%
+        );
+    pointer-events: none;
+}
+
+.avisos__banner-contenido {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    position: relative;
+}
+
+.avisos__breadcrumb {
+    color: var(--parchment-2);
+    font-size: .8rem;
+    font-weight: bold;
+    margin: 0 0 .5rem;
+    letter-spacing: .05em;
+}
+
+.avisos__banner h1 {
+    color: var(--parchment);
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+/* =====================================
+   FILTROS
+   ===================================== */
+
+.avisos__filtros {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--parchment-2);
+}
+
+.avisos__tabs {
+    display: flex;
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.tab {
+    border: 0;
+    padding: .65rem 1.1rem;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: var(--font-title);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab.activo {
+    background: var(--ink);
+    color: var(--parchment);
+}
+
+.avisos__marcar {
+    background: var(--parchment);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 4px;
+    padding: .65rem 1.1rem;
+    font-family: var(--font-title);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.avisos__marcar:hover,
+.tab:not(.activo):hover {
+    background: var(--parchment-2);
+}
+
+/* =====================================
+   PANEL DE AVISOS
+   ===================================== */
+
+.avisos__panel {
+    background: var(--parchment-2);
+    padding: 1.8rem 1.5rem 2.5rem;
+    min-height: 400px;
+}
+
+.avisos__lista {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+}
+
+/* =====================================
+   TARJETAS DE INVITACIÓN
+   ===================================== */
+
+.invitacion {
+    background: var(--parchment);
+    border: 1px solid rgba(42, 31, 24, .25);
+    border-left: 4px solid var(--gold);
+    padding: 1.3rem 1.5rem;
+    border-radius: 3px;
+}
+
+.invitacion__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .5rem;
+}
+
+.invitacion__titulo {
+    color: var(--ink);
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.invitacion__estado {
+    color: var(--blood);
+    font-size: .75rem;
+    font-weight: bold;
+}
+
+.invitacion__detalles {
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: .4rem 0 1rem;
+}
+
+/* =====================================
+   BOTONES DE INVITACIÓN
+   ===================================== */
+
+.invitacion__acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .7rem;
+}
+
+.invitacion__aceptar,
+.invitacion__rechazar {
+    padding: .65rem 1.2rem;
+    border-radius: 4px;
+    font-family: var(--font-title);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.invitacion__aceptar {
+    background: var(--ink);
+    color: var(--parchment);
+    border: 2px solid var(--ink);
+}
+
+.invitacion__aceptar:hover {
+    background: var(--ink-3);
+}
+
+.invitacion__rechazar {
+    background: var(--parchment);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+}
+
+.invitacion__rechazar:hover {
+    background: var(--parchment-2);
+}
+
+/* =====================================
+   SELECTOR DE PERSONAJE
+   ===================================== */
+
+.invitacion__selector {
+    display: none;
+    width: 100%;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--parchment-2);
+}
+
+.invitacion__selector.activo {
+    display: block;
+}
+
+.invitacion__selector label {
+    display: block;
+    font-family: var(--font-title);
+    font-size: .85rem;
+    font-weight: bold;
+    color: var(--muted);
+    margin-bottom: .5rem;
+}
+
+.invitacion__selector select {
+    min-width: 260px;
+    max-width: 100%;
+    padding: .7rem;
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+    background: white;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+.invitacion__confirmar {
+    margin-top: .8rem;
+}
+
+.invitacion__mensaje {
+    color: var(--blood);
+    font-size: .9rem;
+    margin-top: .6rem;
+}
+
+/* =====================================
+   ESTADOS Y MENSAJES
+   ===================================== */
+
+.invitacion.resuelta {
+    opacity: .65;
+    border-left-color: var(--muted);
+}
+
+.avisos__vacio,
+.avisos__cargando {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+/* =====================================
+   DISEÑO RESPONSIVE
+   ===================================== */
+
+@media (max-width: 650px) {
+
+    .avisos__banner h1 {
+        font-size: 2rem;
+    }
+
+    .avisos__filtros {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .avisos__tabs {
+        width: fit-content;
+    }
+
+    .avisos__marcar {
+        width: 100%;
+    }
+
+    .avisos__panel {
+        padding: 1rem;
+    }
+
+    .invitacion__acciones {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .invitacion__acciones button {
+        width: 100%;
+    }
+
+    .invitacion__selector select {
+        width: 100%;
+    }
+}
+
