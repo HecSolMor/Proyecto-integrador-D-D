@@ -142,11 +142,7 @@
 
         var logo = crear("a", "brand");
         logo.href = PAGINA_PANEL;
-        logo.innerHTML =
-            '<svg class="brand__icon" viewBox="0 0 32 32" aria-hidden="true">' +
-            '<path d="M16 3 5 7v8c0 7 4.6 12 11 14 6.4-2 11-7 11-14V7L16 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
-            '<path d="M16 9v13M11 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
-            '</svg><span>D&amp;D WEB</span>';
+        logo.innerHTML = '<span>D&amp;D WEB</span>';
 
         var burger = crear("button", "cab__burger", "☰");
         burger.type = "button";

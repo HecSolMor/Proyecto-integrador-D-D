@@ -2,49 +2,102 @@
 /* Hasta comprobar la sesión no se enseña el contenido */
 .sesion-pendiente main { visibility: hidden; }
 
+/* Con el menú abierto no se desplaza la página de detrás */
+html.cab-bloqueado, html.cab-bloqueado body { overflow: hidden; }
+
 .cab {
   position: sticky; top: 0; z-index: 50;
   background: var(--ink);
   border-bottom: 3px solid var(--blood);
 }
 .cab__inner {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: .85rem 1.5rem;
   display: flex;
   align-items: center;
-  gap: 2.5rem;
+  gap: 1.75rem;
 }
+
+/* El logo nunca se parte en dos líneas */
+.cab__inner .brand { flex: none; white-space: nowrap; }
 
 .cab__menu {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
 }
-.cab__links { display: flex; gap: 1.6rem; margin-right: auto; }
+.cab__links { display: flex; align-items: center; gap: 1.15rem; margin-right: auto; }
 .cab__links a {
   font-family: var(--font-title);
   font-weight: 500;
-  font-size: .78rem;
-  letter-spacing: .08em;
+  font-size: .74rem;
+  letter-spacing: .06em;
   text-transform: uppercase;
   color: #d8c9a8;
   padding: .3rem 0;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
 }
 .cab__links a:hover { color: var(--gold-2); border-color: var(--gold); }
 .cab__links a[aria-current="page"] { color: var(--gold-2); border-color: var(--blood-2); }
 
-.cab__usuario { display: flex; align-items: center; gap: 1rem; }
-.cab__quien { display: grid; text-align: right; line-height: 1.2; color: var(--parchment); }
-.cab__quien strong { font-family: var(--font-title); font-size: .8rem; letter-spacing: .06em; }
-.cab__quien small { font-size: .85rem; color: var(--gold); }
+/* ----- Bloque de usuario: campana, perfil y salir ----- */
+.cab__usuario { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
 
-/* Botón : oculto en escritorio */
+.cab__notif {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--parchment);
+  cursor: pointer;
+}
+.cab__notif:hover { color: var(--gold-2); }
+.cab__badge {
+  position: absolute; top: 0; right: 0;
+  min-width: 16px; height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--blood-2);
+  color: var(--parchment);
+  font-family: var(--font-title);
+  font-size: .62rem; font-weight: 700; line-height: 16px;
+  text-align: center;
+}
+
+.cab__perfil { display: inline-flex; align-items: center; gap: .55rem; color: var(--parchment); }
+.cab__avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--muted);
+  border: 1px solid rgba(241, 230, 205, .35);
+  display: inline-block;
+  flex: none;
+}
+.cab__quien { display: grid; line-height: 1.2; }
+.cab__nombre-usuario {
+  font-family: var(--font-title);
+  font-size: .74rem; font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  white-space: nowrap;
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* El rol solo se escribe en el menú móvil */
+.cab__rol { display: none; }
+
+/* ----- Botón ☰ / ✕ : oculto en escritorio ----- */
 .cab__burger {
   display: none;
   margin-left: auto;
+  position: relative; z-index: 2;
   width: 2.75rem; height: 2.75rem;
   font-size: 1.4rem; line-height: 1;
   color: var(--parchment);
@@ -55,26 +108,68 @@
 }
 .cab__burger:hover { background: rgba(207, 160, 68, .15); }
 
-@media (max-width: 900px) {
-  .cab__inner { flex-wrap: wrap; gap: .5rem 1rem; }
+/* ===== Móvil y tablet: menú negro a pantalla completa ===== */
+@media (max-width: 1279px) {
+  .cab__inner { gap: 1rem; padding: .75rem 1.25rem; }
+  .cab__inner .brand { position: relative; z-index: 2; }
   .cab__burger { display: inline-grid; place-items: center; }
 
-  /* Menú plegado hasta que se pulsa */
   .cab__menu {
-    display: none;
+    position: fixed; inset: 0;
+    z-index: 1;
     flex: none;
-    width: 100%;
     flex-direction: column;
     align-items: stretch;
-    gap: 1rem;
-    padding: .5rem 0 .75rem;
-    border-top: 1px solid rgba(207, 160, 68, .3);
+    gap: 0;
+    padding: 5.5rem 1.5rem 2rem;
+    background: #000;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Cerrado: fuera de la vista y del foco */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility 0s linear .2s;
   }
-  .cab--abierto .cab__menu { display: flex; }
+  .cab--abierto .cab__menu {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .2s ease;
+  }
 
-  .cab__links { flex-direction: column; gap: 0; margin: 0; }
-  .cab__links a { padding: .8rem 0; border-bottom: 1px solid rgba(241, 230, 205, .1); }
+  .cab__links { flex-direction: column; align-items: stretch; gap: 0; margin: 0; }
+  .cab__links a {
+    padding: 1.1rem 0;
+    font-size: 1.15rem;
+    letter-spacing: .1em;
+    color: var(--parchment);
+    border-bottom: 1px solid rgba(241, 230, 205, .14);
+  }
+  .cab__links a:hover { border-color: rgba(241, 230, 205, .14); }
+  .cab__links a[aria-current="page"] {
+    color: var(--gold-2);
+    border-bottom-color: var(--blood-2);
+  }
 
-  .cab__usuario { justify-content: space-between; }
-  .cab__quien { text-align: left; }
+  /* Usuario al pie del menú */
+  .cab__usuario {
+    margin-top: auto;
+    padding-top: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  /* Perfil en su propia fila; debajo, campana a la izquierda y Salir a la derecha */
+  .cab__perfil { order: -1; flex: 1 1 100%; min-width: 0; gap: .75rem; }
+  .cab__usuario .btn--sm { margin-left: auto; }
+  .cab__avatar { width: 40px; height: 40px; }
+  .cab__nombre-usuario { font-size: .9rem; max-width: none; }
+  .cab__rol {
+    display: block;
+    font-size: .95rem; letter-spacing: 0; text-transform: none;
+    color: var(--gold);
+  }
+  .cab__usuario .btn--sm { padding: .75rem 1.4rem; font-size: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab__menu, .cab--abierto .cab__menu { transition: none; }
 }

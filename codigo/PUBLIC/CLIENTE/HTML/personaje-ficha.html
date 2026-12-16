@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha del personaje - D&D Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+  <link rel="stylesheet" href="../CSS/cabecera.css">
+  <link rel="stylesheet" href="../CSS/personaje-ficha.css">
+</head>
+<body class="ficha-pagina sesion-pendiente" data-role="player">
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- cabecera.js monta aquí el <header class="cab"> con su menú hamburguesa -->
+
+  <main id="contenido" class="ficha-main">
+    <div class="ficha-wrap">
+
+      <div id="ficha-aviso" class="ficha-aviso" role="alert" hidden></div>
+
+      <!-- Cabecera principal del personaje -->
+      <section class="ficha-cabecera" aria-label="Datos generales del personaje">
+        <div class="ficha-identidad">
+          <div class="ficha-retrato-wrap">
+            <img id="ficha-retrato" class="ficha-retrato" src="../IMG/characters/default.png" alt="Retrato del personaje">
+          </div>
+
+          <div class="ficha-datos">
+            <h1 id="ficha-nombre" class="ficha-nombre">PERSONAJE</h1>
+            <p id="ficha-subtitulo" class="ficha-subtitulo">RAZA · CLASE · NIVEL 1</p>
+            <p id="ficha-meta" class="ficha-meta">Campaña: Sin campaña · Jugador: —</p>
+          </div>
+        </div>
+
+        <div class="ficha-acciones">
+          <a id="btn-modo-partida" class="ficha-btn ficha-btn--oscuro" href="partida.html">MODO PARTIDA</a>
+          <a id="btn-editar-ficha" class="ficha-btn ficha-btn--claro" href="personaje-form.html">EDITAR</a>
+          <a id="btn-pdf-ficha" class="ficha-btn ficha-btn--claro" href="construccion.html?seccion=Exportar%20PDF">PDF</a>
+          <button type="button" id="btn-eliminar-ficha" class="ficha-btn ficha-btn--claro ficha-btn--eliminar">ELIMINAR</button>
+        </div>
+      </section>
+
+      <!-- Características + Vida y Resistencia -->
+      <section class="ficha-stats-fila" aria-label="Características y recursos vitales">
+        <div id="ficha-caracteristicas" class="ficha-stats-grid"></div>
+
+        <div class="ficha-vitales-grid">
+          <article class="ficha-vital-carta">
+            <div class="ficha-vital-cab">
+              <h2 class="ficha-vital-tit">VIDA</h2>
+            </div>
+            <div class="ficha-vital-valores">
+              <div class="ficha-vital-bloque">
+                <span class="ficha-vital-lbl">ACTUAL</span>
+                <strong id="ficha-vida-actual" class="ficha-vital-num">—</strong>
+              </div>
+              <span class="ficha-vital-sep" aria-hidden="true">/</span>
+              <div class="ficha-vital-bloque">
+                <span class="ficha-vital-lbl">MÁX</span>
+                <strong id="ficha-vida-max" class="ficha-vital-num">—</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="ficha-vital-carta">
+            <div class="ficha-vital-cab">
+              <h2 class="ficha-vital-tit">RESISTENCIA</h2>
+            </div>
+            <div class="ficha-vital-valores">
+              <div class="ficha-vital-bloque">
+                <span class="ficha-vital-lbl">ACTUAL</span>
+                <strong id="ficha-resistencia-actual" class="ficha-vital-num">—</strong>
+              </div>
+              <span class="ficha-vital-sep" aria-hidden="true">/</span>
+              <div class="ficha-vital-bloque">
+                <span class="ficha-vital-lbl">MÁX</span>
+                <strong id="ficha-resistencia-max" class="ficha-vital-num">—</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Habilidades e Inventario -->
+      <section class="ficha-detalle-grid" aria-label="Habilidades e inventario">
+        <article class="ficha-panel">
+          <div class="ficha-panel__cab">
+            <h2 class="ficha-panel__tit">HABILIDADES</h2>
+          </div>
+          <ul id="ficha-habilidades" class="ficha-lista-habilidades"></ul>
+        </article>
+
+        <article class="ficha-panel">
+          <div class="ficha-panel__cab">
+            <h2 class="ficha-panel__tit">INVENTARIO</h2>
+          </div>
+          <div class="ficha-tabla-wrap">
+            <table class="ficha-tabla">
+              <thead>
+                <tr>
+                  <th scope="col">OBJETO</th>
+                  <th scope="col" class="col-cant">CANTIDAD</th>
+                </tr>
+              </thead>
+              <tbody id="ficha-inventario"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+      <div class="ficha-pie-volver">
+        <a id="btn-volver-personajes" class="ficha-volver" href="personajes.html">
+          <span aria-hidden="true">←</span>
+          <span>VOLVER A MIS PERSONAJES</span>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../JS/api.js"></script>
+  <script src="../JS/cabecera.js"></script>
+  <script src="../JS/character-ficha.js"></script>
+</body>
+</html>
