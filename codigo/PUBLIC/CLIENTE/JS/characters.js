@@ -66,6 +66,8 @@
         };
     }
 
+    var IMAGEN_POR_DEFECTO = "../IMG/personaje.svg";
+
     function resolverRutaImagen(imagen) {
         if (!imagen) {
             return IMAGEN_POR_DEFECTO;

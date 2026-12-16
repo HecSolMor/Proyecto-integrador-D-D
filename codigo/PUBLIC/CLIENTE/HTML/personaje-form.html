@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../CSS/style.css">
   <link rel="stylesheet" href="../CSS/responsive.css">
   <link rel="stylesheet" href="../CSS/personaje-form.css">
+  <link rel="icon" href="../IMG/favicon.png">
 </head>
 <body class="wizard-pj sesion-pendiente" data-role="player">
 
@@ -84,7 +85,7 @@
               <div class="paso1-fila-nivel">
                 <div class="campo campo--corto">
                   <label for="campo-nivel">NIVEL *</label>
-                  <input type="number" id="campo-nivel" min="1" max="20" step="1" value="1">
+                  <input type="number" id="campo-nivel" min="1" max="20" step="1" placeholder="1">
                 </div>
               </div>
             </div>
@@ -96,17 +97,12 @@
           <div class="paso1-vitales">
             <div class="campo">
               <label for="campo-vida-max">VIDA MÁXIMA *</label>
-              <input type="number" id="campo-vida-max" min="1" step="1" value="40">
+              <input type="number" id="campo-vida-max" min="1" step="1" placeholder="40">
             </div>
 
             <div class="campo">
               <label for="campo-resistencia-max">RESISTENCIA MÁXIMA *</label>
-              <input type="number" id="campo-resistencia-max" step="1" value="20">
-            </div>
-
-            <div class="campo">
-              <label for="campo-vida-actual">PV ACTUALES *</label>
-              <input type="number" id="campo-vida-actual" min="0" step="1" value="40">
+              <input type="number" id="campo-resistencia-max" step="1" placeholder="20">
             </div>
           </div>
         </fieldset>

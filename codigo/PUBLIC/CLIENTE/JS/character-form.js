@@ -48,7 +48,6 @@
     var inputNivel = document.getElementById("campo-nivel");
     var inputVidaMax = document.getElementById("campo-vida-max");
     var inputResistenciaMax = document.getElementById("campo-resistencia-max");
-    var inputVidaActual = document.getElementById("campo-vida-actual");
 
     var rejillaStats = document.getElementById("rejilla-caracteristicas");
     var filasHabilidades = document.getElementById("filas-habilidades");
@@ -187,7 +186,6 @@
             inputNivel,
             inputVidaMax,
             inputResistenciaMax,
-            inputVidaActual,
             inputRetrato
         ].forEach(limpiarErrorInput);
 
@@ -384,7 +382,7 @@
         var clase = (inputClase.value || "").trim();
 
         if (mostrarEnCampos) {
-            [inputNombre, inputRaza, inputClase, inputNivel, inputVidaMax, inputResistenciaMax, inputVidaActual, inputRetrato]
+            [inputNombre, inputRaza, inputClase, inputNivel, inputVidaMax, inputResistenciaMax, inputRetrato]
                 .forEach(limpiarErrorInput);
         }
 
@@ -412,24 +410,8 @@
             if (mostrarEnCampos) { marcarErrorInput(inputNivel, msgNivel); }
         }
 
-        if (!esEnteroValido(inputVidaMax.value) || Number(inputVidaMax.value) < 1) {
-            var msgVidaMax = "La vida máxima es obligatoria y debe ser un entero ≥ 1.";
-            fallos.push(msgVidaMax);
-            if (mostrarEnCampos) { marcarErrorInput(inputVidaMax, msgVidaMax); }
-        }
-
-        if (!esEnteroValido(inputVidaActual.value) || Number(inputVidaActual.value) < 0) {
-            var msgVidaAct = "Los PV actuales son obligatorios y deben ser un entero ≥ 0.";
-            fallos.push(msgVidaAct);
-            if (mostrarEnCampos) { marcarErrorInput(inputVidaActual, msgVidaAct); }
-        } else if (esEnteroValido(inputVidaMax.value) && Number(inputVidaActual.value) > Number(inputVidaMax.value)) {
-            var msgSupera = "Los PV actuales no pueden superar a la vida máxima.";
-            fallos.push(msgSupera);
-            if (mostrarEnCampos) { marcarErrorInput(inputVidaActual, msgSupera); }
-        }
-
-        if (inputResistenciaMax.value !== "" && !esEnteroValido(inputResistenciaMax.value)) {
-            var msgRes = "La resistencia máxima debe ser un número entero.";
+        if (!esEnteroValido(inputResistenciaMax.value) || Number(inputResistenciaMax.value) < 1) {
+            var msgRes = "La resistencia máxima es obligatoria y debe ser un número entero ≥ 0.";
             fallos.push(msgRes);
             if (mostrarEnCampos) { marcarErrorInput(inputResistenciaMax, msgRes); }
         }
@@ -694,7 +676,6 @@
             level: Number(inputNivel.value),
             image: archivoRetratoNombre,
             hp_max: Number(inputVidaMax.value),
-            hp_current: Number(inputVidaActual.value),
             resistance: inputResistenciaMax.value === "" ? 0 : Number(inputResistenciaMax.value),
             stats: stats,
             skills: skills,
@@ -761,7 +742,6 @@
         inputClase.value = pj.class || "";
         inputNivel.value = pj.level || 1;
         inputVidaMax.value = pj.hp_max !== undefined ? pj.hp_max : 40;
-        inputVidaActual.value = pj.hp_current !== undefined ? pj.hp_current : (pj.hp_max !== undefined ? pj.hp_max : 40);
         inputResistenciaMax.value = pj.resistance !== undefined ? pj.resistance : 20;
 
         if (pj.image) {
@@ -853,9 +833,8 @@
         { el: inputRaza, fn: function () { limpiarErrorInput(inputRaza); } },
         { el: inputClase, fn: function () { limpiarErrorInput(inputClase); } },
         { el: inputNivel, fn: function () { limpiarErrorInput(inputNivel); } },
-        { el: inputVidaMax, fn: function () { limpiarErrorInput(inputVidaMax); limpiarErrorInput(inputVidaActual); } },
+        { el: inputVidaMax, fn: function () { limpiarErrorInput(inputVidaMax);} },
         { el: inputResistenciaMax, fn: function () { limpiarErrorInput(inputResistenciaMax); } },
-        { el: inputVidaActual, fn: function () { limpiarErrorInput(inputVidaActual); } }
     ].forEach(function (item) {
         if (item.el) {
             item.el.addEventListener("input", item.fn);

@@ -78,6 +78,7 @@ html.cab-bloqueado, html.cab-bloqueado body { overflow: hidden; }
   display: inline-block;
   flex: none;
 }
+
 .cab__quien { display: grid; line-height: 1.2; }
 .cab__nombre-usuario {
   font-family: var(--font-title);

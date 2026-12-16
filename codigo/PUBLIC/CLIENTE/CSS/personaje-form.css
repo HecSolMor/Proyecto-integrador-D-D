@@ -155,25 +155,6 @@ header.cab {
   cursor: pointer;
 }
 
-@media (max-width: 900px) {
-  .cab__inner { flex-wrap: wrap; gap: .75rem 1rem; }
-  .cab__burger { display: inline-flex; }
-  .cab__menu {
-    display: none;
-    flex-basis: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1rem;
-    padding: 1rem;
-    background: var(--ink-2);
-    border: 1px solid var(--gold);
-  }
-  .cab.cab--abierto .cab__menu { display: flex; }
-  .cab__links { flex-direction: column; align-items: stretch; gap: .25rem; }
-  .cab__links a { padding: .6rem .4rem; border-bottom: 1px solid rgba(241, 230, 205, .12); }
-  .cab__usuario { justify-content: space-between; flex-wrap: wrap; }
-}
-
 /* ===== Franja superior de pasos ===== */
 .wizard-top {
   background: var(--ink-2);
@@ -421,8 +402,22 @@ header.cab {
 
 .paso1-vitales {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  align-items: start;
+}
+
+.paso1-vitales .campo {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+.paso1-vitales .campo input {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
 }
 
 /* ===== Paso 2: 6 características ===== */
@@ -809,6 +804,25 @@ body.pj-modal-abierto {
   border-color: var(--ink);
 }
 
+@media (max-width: 900px) {
+  .cab__inner { flex-wrap: wrap; gap: .75rem 1rem; }
+  .cab__burger { display: inline-flex; }
+  .cab__menu {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--ink-2);
+    border: 1px solid var(--gold);
+  }
+  .cab.cab--abierto .cab__menu { display: flex; }
+  .cab__links { flex-direction: column; align-items: stretch; gap: .25rem; }
+  .cab__links a { padding: .6rem .4rem; border-bottom: 1px solid rgba(241, 230, 205, .12); }
+  .cab__usuario { justify-content: space-between; flex-wrap: wrap; }
+}
+
 @media (max-width: 1024px) {
   .stats-tira { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -823,4 +837,10 @@ body.pj-modal-abierto {
   .stats-tira { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wizard-step { padding: 1.25rem; }
   .wizard-pie { padding: 1rem 1.25rem; }
+}
+
+@media (max-width: 640px) {
+  .paso1-vitales {
+    grid-template-columns: 1fr;
+  }
 }

@@ -142,7 +142,7 @@
 
         var logo = crear("a", "brand");
         logo.href = PAGINA_PANEL;
-        logo.innerHTML = '<span>D&amp;D WEB</span>';
+        logo.innerHTML = '<img src="../IMG/favicon.png" width="32px" height="32px"><span>D&amp;D WEB</span>';
 
         var burger = crear("button", "cab__burger", "☰");
         burger.type = "button";
@@ -180,7 +180,7 @@
         var perfilWrap = crear("div", "cab__perfil");
         var avatar = crear("span", "cab__avatar");
         avatar.setAttribute("aria-hidden", "true");
-        var nombreUsuario = crear("span", "cab__nombre-usuario", (user && user.name ? user.name : "Javier") + " ▾");
+        var nombreUsuario = crear("span", "cab__nombre-usuario", (user && user.name ? user.name : "Javier"));
 
         perfilWrap.appendChild(avatar);
         perfilWrap.appendChild(nombreUsuario);
