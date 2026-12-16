@@ -113,7 +113,7 @@ h1, h2, h3, h4 {
   font-size: 1.15rem;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--parchment);
+  color: var(--parchment);  
 }
 .brand__icon { width: 28px; height: 28px; color: var(--gold); }
 
@@ -131,6 +131,22 @@ h1, h2, h3, h4 {
 .nav__links a:hover { color: var(--gold-2); border-color: var(--gold); }
 
 .nav__actions { display: flex; gap: .7rem; }
+
+/* Envuelve enlaces y botones: en móvil pasa a ser el menú a pantalla completa */
+.nav__menu { flex: 1; display: flex; align-items: center; gap: 2.5rem; }
+.nav__burger {
+  display: none;
+  margin-left: auto;
+  position: relative; z-index: 2;
+  width: 2.75rem; height: 2.75rem;
+  font-size: 1.4rem; line-height: 1;
+  color: var(--parchment);
+  background: transparent;
+  border: 2px solid var(--gold);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.nav__burger:hover { background: rgba(207, 160, 68, .15); }
 
 /* ===== Hero (animado, estilo juego táctico) ===== */
 .hero {

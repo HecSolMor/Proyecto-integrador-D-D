@@ -1,7 +1,47 @@
+
+html.nav-bloqueado, html.nav-bloqueado body { overflow: hidden; }
+
 @media (max-width: 900px) {
-  .nav__inner { flex-wrap: wrap; gap: 1rem 1.5rem; }
-  .nav__links { order: 3; width: 100%; margin: 0; overflow-x: auto; }
-  .nav__actions { margin-left: auto; }
+  .nav__inner { gap: 1rem; }
+  .nav__inner .brand { position: relative; z-index: 2; }
+  .nav__burger { display: inline-grid; place-items: center; }
+
+  .nav__menu {
+    position: fixed; inset: 0; z-index: 1;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 5.5rem 1.5rem 2rem;
+    background: #000;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility 0s linear .2s;
+  }
+  .nav--abierto .nav__menu {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .2s ease;
+  }
+
+  .nav__links { flex-direction: column; gap: 0; margin: 0; }
+  .nav__links a {
+    padding: 1.1rem 0;
+    font-size: 1.15rem;
+    letter-spacing: .1em;
+    color: var(--parchment);
+    border-bottom: 1px solid rgba(241, 230, 205, .14);
+  }
+  .nav__links a:hover { border-color: rgba(241, 230, 205, .14); }
+
+  .nav__actions {
+    flex-direction: column;
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+  .nav__actions .btn { width: 100%; padding: 1rem 1.4rem; font-size: .85rem; }
 
   .hero__inner { padding: 4.5rem 1.5rem 6.5rem; }
   .hero__classes { display: none; }
@@ -19,7 +59,6 @@
 }
 
 @media (max-width: 520px) {
-  .nav__actions .btn--ghost { display: none; }
   .hero__cta .btn { width: 100%; }
   .hero__roll { display: none; }
 }
@@ -28,4 +67,5 @@
   html { scroll-behavior: auto; }
   .hero__scan, .hero__marquee div, .hero__word.glitch { animation: none; }
   .hero__shard { transition: none; }
+  .nav__menu, .nav--abierto .nav__menu { transition: none; }
 }
