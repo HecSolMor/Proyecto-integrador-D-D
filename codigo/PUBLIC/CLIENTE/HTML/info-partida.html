@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partida - D&D WEB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+  <link rel="stylesheet" href="../CSS/cabecera.css">
+  <link rel="stylesheet" href="../CSS/app.css">
+</head>
+<body class="app" data-role="player">
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- cabecera.js inserta aquí el <header class="cab"> tras comprobar la sesión -->
+
+  <main id="contenido">
+
+    <section class="banner">
+      <div class="app-wrap banner__fila">
+        <div>
+          <p class="migas">
+            <a href="campanas.html">Mis campañas</a>
+            <span aria-hidden="true">/</span>
+            <a id="migas-campana" href="campanas.html"></a>
+            <span aria-hidden="true">/</span>
+            <span id="migas-sesion"></span>
+          </p>
+          <h1 id="partida-titulo">Cargando…</h1>
+          <p class="banner__sub" id="partida-sub"></p>
+        </div>
+        <a class="btn btn--gold" id="btn-jugar" hidden>Jugar partida</a>
+      </div>
+    </section>
+
+    <div class="contenido">
+      <div class="app-wrap rejilla">
+
+        <div class="pila">
+          <section class="caja">
+            <h2 class="caja__titulo">Descripción del DM</h2>
+            <div class="caja__cuerpo"><p id="partida-descripcion"></p></div>
+          </section>
+
+          <section class="caja" id="caja-resumen" hidden>
+            <h2 class="caja__titulo">Tu resumen de la partida</h2>
+            <div class="caja__cuerpo"><p class="texto-largo" id="partida-resumen"></p></div>
+          </section>
+
+          <div class="aviso-vacio" id="partida-aviso" hidden></div>
+        </div>
+
+        <aside class="lateral" aria-label="Datos de la partida">
+          <section class="caja">
+            <h2 class="caja__titulo">Información</h2>
+            <div class="caja__cuerpo"><dl class="datos" id="partida-info"></dl></div>
+          </section>
+
+          <section class="caja">
+            <h2 class="caja__titulo">Tu personaje</h2>
+            <div class="caja__cuerpo" id="partida-personaje"></div>
+          </section>
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../JS/api.js"></script>
+  <script src="../JS/utilidades.js"></script>
+  <script src="../JS/cabecera.js"></script>
+  <script src="../JS/info-partida.js"></script>
+</body>
+</html>

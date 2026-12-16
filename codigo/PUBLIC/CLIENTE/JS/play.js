@@ -1,463 +1,210 @@
+// ============================================================================
+// play.js - Modo partida (wireframe 09): partida.html?id=S
+// Hoja del personaje con los campos que cambian en la mesa (vida, resistencia
+// y modificadores) y un documento de texto que será el resumen de la partida.
+// - Guardar partida: valida, muestra el JSON y la partida pasa a "jugada".
+// - Salir sin guardar: pide confirmación y vuelve a la partida.
+// ============================================================================
 
-"use strict";
+(function () {
+    var CARACTERISTICAS = [
+        ["strength", "Fue"], ["dexterity", "Des"], ["constitution", "Con"],
+        ["intelligence", "Int"], ["wisdom", "Sab"], ["charisma", "Car"]
+    ];
+    var NOMBRE_STAT = {
+        strength: "Fuerza", dexterity: "Destreza", constitution: "Constitución",
+        intelligence: "Inteligencia", wisdom: "Sabiduría", charisma: "Carisma",
+        hp_max: "Vida máxima", resistance: "Resistencia"
+    };
 
-// ========================================
-// VARIABLES GLOBALES
-// ========================================
+    var form = document.getElementById("form-partida");
+    var estado = document.getElementById("estado-guardado");
+    var listaMods = document.getElementById("lista-modificadores");
 
-let personajes = [];
-let personajeActual = null;
-let modificadores = [];
+    var id = idDeLaUrl();
+    var datos = null;          // { sessions, campaigns, characters }
+    var partida = null;
+    var personaje = null;
+    var modificadores = [];    // copia: solo se guarda al pulsar "Guardar partida"
+    var urlVolver = "campanas.html";
 
-// ========================================
-// ELEMENTOS HTML
-// ========================================
+    window.sesionLista.then(function (usuario) {
+        return leerMocks(["sessions", "campaigns", "characters"]).then(function (respuesta) {
+            datos = respuesta;
+            partida = datos.sessions.find(function (s) { return s.id_session === id; });
+            var campana = partida && datos.campaigns.find(function (c) {
+                return c.id_campaign === partida.campaign_id;
+            });
+            personaje = campana ? miPersonajeEn(datos.characters, usuario.id, campana.id_campaign) : null;
 
-const selectorPersonaje = document.getElementById("personaje");
-const estadoGuardado = document.getElementById("estado-guardado");
+            if (!partida || !personaje) {
+                mostrarNoEncontrado(document.getElementById("contenido"),
+                    "No puedes jugar esta partida: no es de tus campañas o no tienes personaje en ella.",
+                    "campanas.html", "Volver a mis campañas");
+                return;
+            }
 
-const vidaActual = document.getElementById("vida-actual");
-const vidaMaxima = document.getElementById("vida-maxima");
-const barraVida = document.getElementById("barra-vida");
+            urlVolver = "info-partida.html?id=" + partida.id_session;
+            if (partida.status !== "planned") {
+                mostrarNoEncontrado(document.getElementById("contenido"),
+                    "Esta partida ya se ha jugado.", urlVolver, "Ver la partida");
+                return;
+            }
 
-const resistenciaActual = document.getElementById("resistencia-actual");
-const barraResistencia = document.getElementById("barra-resistencia");
-
-const listaModificadores = document.getElementById("lista-modificadores");
-const formularioModificador = document.getElementById("form-modificador");
-
-const notasPartida = document.getElementById("notas-partida");
-
-// ========================================
-// CARGAR PERSONAJES
-// ========================================
-
-async function cargarPersonajes() {
-    try {
-        const respuesta = await fetch("../../../MOCK/characters.json");
-
-        if (!respuesta.ok) {
-            throw new Error("No se pudieron cargar los personajes.");
-        }
-
-        personajes = await respuesta.json();
-
-        // En los datos MOCK, el usuario de prueba tiene id 2.
-        const personajesUsuario = personajes.filter(
-            personaje => personaje.user_id === 2
-        );
-
-        personajesUsuario.forEach(personaje => {
-            const opcion = document.createElement("option");
-
-            opcion.value = personaje.id_character;
-            opcion.textContent = personaje.name;
-
-            selectorPersonaje.appendChild(opcion);
+            pintar(campana);
         });
-
-    } catch (error) {
-        console.error("Error al cargar personajes:", error);
-        estadoGuardado.textContent =
-            "No se pudieron cargar los personajes.";
-    }
-}
-
-// ========================================
-// SELECCIONAR PERSONAJE
-// ========================================
-
-selectorPersonaje.addEventListener("change", function () {
-    const idSeleccionado = Number(this.value);
-
-    personajeActual = personajes.find(
-        personaje => personaje.id_character === idSeleccionado
-    );
-
-    if (!personajeActual) {
-        limpiarInterfaz();
-        return;
-    }
-
-    // Copia de los modificadores para trabajar con ellos.
-    modificadores = (personajeActual.modifiers || []).map(modificador => ({
-        ...modificador
-    }));
-
-    notasPartida.value = "";
-
-    actualizarInterfaz();
-    estadoGuardado.textContent = "";
-});
-
-// ========================================
-// LIMPIAR INTERFAZ
-// ========================================
-
-function limpiarInterfaz() {
-    personajeActual = null;
-    modificadores = [];
-
-    vidaActual.textContent = "—";
-    vidaMaxima.textContent = "—";
-    barraVida.value = 0;
-    barraVida.max = 1;
-
-    resistenciaActual.textContent = "—";
-
-    // La base de datos no define resistencia máxima.
-    barraResistencia.hidden = true;
-
-    listaModificadores.innerHTML = "";
-    notasPartida.value = "";
-
-    document.getElementById("fuerza-base").textContent = "—";
-    document.getElementById("destreza-base").textContent = "—";
-    document.getElementById("constitucion-base").textContent = "—";
-    document.getElementById("inteligencia-base").textContent = "—";
-    document.getElementById("sabiduria-base").textContent = "—";
-    document.getElementById("carisma-base").textContent = "—";
-
-    document.getElementById("fuerza-mod").textContent = "—";
-    document.getElementById("destreza-mod").textContent = "—";
-    document.getElementById("constitucion-mod").textContent = "—";
-    document.getElementById("inteligencia-mod").textContent = "—";
-    document.getElementById("sabiduria-mod").textContent = "—";
-    document.getElementById("carisma-mod").textContent = "—";
-}
-
-// ========================================
-// ACTUALIZAR INTERFAZ
-// ========================================
-
-function actualizarInterfaz() {
-    if (!personajeActual) return;
-
-    // Puntos de vida
-    vidaActual.textContent = personajeActual.hp_current;
-    vidaMaxima.textContent = personajeActual.hp_max;
-
-    barraVida.max = personajeActual.hp_max;
-    barraVida.value = personajeActual.hp_current;
-
-    // Resistencia: no tiene máximo definido en la BD.
-    resistenciaActual.textContent = personajeActual.resistance;
-    barraResistencia.hidden = true;
-
-    // Características base: solo lectura.
-    mostrarCaracteristicas();
-
-    // Modificadores
-    mostrarModificadores();
-}
-
-// ========================================
-// MOSTRAR CARACTERÍSTICAS BASE
-// ========================================
-
-function mostrarCaracteristicas() {
-    const caracteristicas = [
-        "strength",
-        "dexterity",
-        "constitution",
-        "intelligence",
-        "wisdom",
-        "charisma"
-    ];
-
-    const nombres = [
-        "fuerza",
-        "destreza",
-        "constitucion",
-        "inteligencia",
-        "sabiduria",
-        "carisma"
-    ];
-
-    caracteristicas.forEach((caracteristica, indice) => {
-        const valor = personajeActual[caracteristica];
-        const modificador = Math.floor((valor - 10) / 2);
-
-        document.getElementById(
-            `${nombres[indice]}-base`
-        ).textContent = valor;
-
-        document.getElementById(
-            `${nombres[indice]}-mod`
-        ).textContent = modificador >= 0
-            ? `+${modificador}`
-            : modificador;
     });
-}
 
-// ========================================
-// VALIDAR CANTIDAD
-// ========================================
+    function pintar(campana) {
+        var fecha = formatearFecha(partida.session_date);
+        document.title = "Modo partida · " + personaje.name + " - D&D WEB";
+        document.getElementById("partida-titulo").textContent = "Modo partida · " + personaje.name;
+        document.getElementById("partida-contexto").textContent =
+            campana.title + " · Sesión " + partida.session_number + " · " + partida.title + " · " + fecha.fecha;
 
-function obtenerCantidad(idInput) {
-    const campo = document.getElementById(idInput);
-    const cantidad = Number(campo.value);
+        form.elements.hp_current.value = personaje.hp_current;
+        form.elements.hp_current.max = personaje.hp_max;
+        form.elements.hp_max.value = personaje.hp_max;
+        document.getElementById("hp_max_texto").textContent = personaje.hp_max;
+        form.elements.resistance.value = personaje.resistance;
 
-    if (!Number.isInteger(cantidad) || cantidad <= 0) {
-        alert("Introduce una cantidad entera mayor que 0.");
-        campo.focus();
-        return null;
-    }
-
-    return cantidad;
-}
-
-// ========================================
-// CURAR Y DAÑAR VIDA
-// ========================================
-
-document.getElementById("curar-vida").addEventListener("click", function () {
-    if (!personajeActual) {
-        alert("Selecciona un personaje primero.");
-        return;
-    }
-
-    const cantidad = obtenerCantidad("cantidad-vida");
-
-    if (cantidad === null) return;
-
-    personajeActual.hp_current = Math.min(
-        personajeActual.hp_current + cantidad,
-        personajeActual.hp_max
-    );
-
-    actualizarInterfaz();
-    marcarCambios();
-});
-
-document.getElementById("danar-vida").addEventListener("click", function () {
-    if (!personajeActual) {
-        alert("Selecciona un personaje primero.");
-        return;
-    }
-
-    const cantidad = obtenerCantidad("cantidad-vida");
-
-    if (cantidad === null) return;
-
-    personajeActual.hp_current = Math.max(
-        personajeActual.hp_current - cantidad,
-        0
-    );
-
-    actualizarInterfaz();
-    marcarCambios();
-});
-
-// ========================================
-// MODIFICAR RESISTENCIA
-// ========================================
-
-document.getElementById("curar-resistencia").addEventListener(
-    "click",
-    function () {
-        if (!personajeActual) {
-            alert("Selecciona un personaje primero.");
-            return;
-        }
-
-        const cantidad = obtenerCantidad("cantidad-resistencia");
-
-        if (cantidad === null) return;
-
-        personajeActual.resistance += cantidad;
-
-        actualizarInterfaz();
-        marcarCambios();
-    }
-);
-
-document.getElementById("danar-resistencia").addEventListener(
-    "click",
-    function () {
-        if (!personajeActual) {
-            alert("Selecciona un personaje primero.");
-            return;
-        }
-
-        const cantidad = obtenerCantidad("cantidad-resistencia");
-
-        if (cantidad === null) return;
-
-        personajeActual.resistance = Math.max(
-            personajeActual.resistance - cantidad,
-            0
-        );
-
-        actualizarInterfaz();
-        marcarCambios();
-    }
-);
-
-// ========================================
-// MOSTRAR MODIFICADORES
-// ========================================
-
-function mostrarModificadores() {
-    listaModificadores.innerHTML = "";
-
-    modificadores.forEach((modificador, indice) => {
-        const elemento = document.createElement("div");
-        elemento.className = "modificador-item";
-
-        const informacion = document.createElement("span");
-
-        informacion.textContent =
-            `${modificador.name} (${modificador.stat}): ${modificador.value}`;
-
-        const botonCambiar = document.createElement("button");
-        botonCambiar.type = "button";
-        botonCambiar.textContent = "Cambiar valor";
-
-        botonCambiar.addEventListener("click", function () {
-            cambiarValorModificador(indice);
+        var stats = document.getElementById("partida-stats");
+        CARACTERISTICAS.forEach(function (c) {
+            var caja = crearEl("div", "stat");
+            caja.append(
+                crearEl("span", "stat__nombre", c[1]),
+                crearEl("span", "stat__mod", textoModificador(personaje[c[0]])),
+                crearEl("span", "stat__valor", personaje[c[0]])
+            );
+            stats.appendChild(caja);
         });
 
-        const botonEliminar = document.createElement("button");
-        botonEliminar.type = "button";
-        botonEliminar.textContent = "Quitar";
+        modificadores = (personaje.modifiers || []).map(function (m) { return Object.assign({}, m); });
+        pintarModificadores();
+        actualizarBarra();
+    }
 
-        botonEliminar.addEventListener("click", function () {
-            modificadores.splice(indice, 1);
-            mostrarModificadores();
+    function actualizarBarra() {
+        var barra = document.getElementById("barra-vida");
+        barra.max = personaje.hp_max;
+        barra.value = Math.max(0, Number(form.elements.hp_current.value) || 0);
+    }
+
+    function marcarCambios() {
+        estado.textContent = "Hay cambios sin guardar";
+    }
+
+    // Valida campos que no son obligatorios al guardar pero sí para un botón concreto
+    function exigir(campos) {
+        campos.forEach(function (campo) { campo.required = true; });
+        var ok = campos.map(function (campo) { return validarCampo(form, campo); }).every(Boolean);
+        campos.forEach(function (campo) { campo.required = false; });
+        return ok;
+    }
+
+    // ===== Curar / Daño =====
+    form.querySelectorAll("[data-campo]").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            var cantidad = form.elements[boton.dataset.cantidad];
+            if (!exigir([cantidad])) {
+                return;
+            }
+
+            var campo = form.elements[boton.dataset.campo];
+            var maximo = campo.max === "" ? Infinity : Number(campo.max);
+            var nuevo = (Number(campo.value) || 0) + Number(boton.dataset.signo) * Number(cantidad.value);
+            campo.value = Math.min(maximo, Math.max(0, nuevo));
+
+            validarCampo(form, campo);
+            actualizarBarra();
             marcarCambios();
         });
-
-        elemento.appendChild(informacion);
-        elemento.appendChild(botonCambiar);
-        elemento.appendChild(botonEliminar);
-
-        listaModificadores.appendChild(elemento);
-    });
-}
-
-// ========================================
-// CAMBIAR VALOR DE UN MODIFICADOR
-// ========================================
-
-function cambiarValorModificador(indice) {
-    const modificador = modificadores[indice];
-
-    const nuevoValor = prompt(
-        "Introduce el nuevo valor del modificador:",
-        modificador.value
-    );
-
-    if (nuevoValor === null) return;
-
-    const valor = Number(nuevoValor);
-
-    if (!Number.isInteger(valor)) {
-        alert("El valor debe ser un número entero.");
-        return;
-    }
-
-    modificador.value = valor;
-
-    mostrarModificadores();
-    marcarCambios();
-}
-
-// ========================================
-// AÑADIR MODIFICADOR
-// ========================================
-
-formularioModificador.addEventListener("submit", function (evento) {
-    evento.preventDefault();
-
-    if (!personajeActual) {
-        alert("Selecciona un personaje primero.");
-        return;
-    }
-
-    const nombre = document.getElementById("nombre-modificador")
-        .value.trim();
-
-    const descripcion = document.getElementById("efecto-modificador")
-        .value.trim();
-
-    if (!nombre || !descripcion) {
-        alert("Completa los datos del modificador.");
-        return;
-    }
-
-    modificadores.push({
-        name: nombre,
-        stat: "resistance",
-        description: descripcion,
-        value: 0
     });
 
-    formularioModificador.reset();
+    form.addEventListener("input", function () {
+        actualizarBarra();
+        marcarCambios();
+    });
 
-    mostrarModificadores();
-    marcarCambios();
-});
+    // ===== Modificadores temporales =====
+    function pintarModificadores() {
+        listaMods.innerHTML = "";
+        modificadores.forEach(function (m, indice) {
+            var li = crearEl("li");
+            var texto = crearEl("span", "", m.name + " · " + (NOMBRE_STAT[m.stat] || m.stat) + " ");
+            texto.appendChild(crearEl("strong", "", (m.value >= 0 ? "+" : "") + m.value));
 
-// ========================================
-// NOTAS DE LA PARTIDA
-// ========================================
+            var quitar = crearEl("button", "boton-quitar", "×");
+            quitar.type = "button";
+            quitar.setAttribute("aria-label", "Quitar " + m.name);
+            quitar.addEventListener("click", function () {
+                modificadores.splice(indice, 1);
+                pintarModificadores();
+                marcarCambios();
+            });
 
-notasPartida.addEventListener("input", marcarCambios);
+            li.append(texto, quitar);
+            listaMods.appendChild(li);
+        });
 
-// ========================================
-// MARCAR CAMBIOS PENDIENTES
-// ========================================
+        if (modificadores.length === 0) {
+            listaMods.appendChild(crearEl("li", "", "Sin modificadores activos."));
+        }
+    }
 
-function marcarCambios() {
-    estadoGuardado.textContent = "Hay cambios sin guardar.";
-}
+    document.getElementById("btn-anadir-mod").addEventListener("click", function () {
+        var nombre = form.elements.mod_nombre;
+        var stat = form.elements.mod_stat;
+        var valor = form.elements.mod_valor;
 
-// ========================================
-// GUARDAR ESTADO
-// ========================================
-
-document.getElementById("guardar-partida").addEventListener(
-    "click",
-    function () {
-        if (!personajeActual) {
-            alert("Selecciona un personaje primero.");
+        if (!exigir([nombre, stat, valor])) {
             return;
         }
 
-        const datos = {
-            character_id: personajeActual.id_character,
-            hp_current: personajeActual.hp_current,
-            resistance: personajeActual.resistance,
-            modifiers: modificadores.map(modificador => ({
-                name: modificador.name,
-                stat: modificador.stat,
-                description: modificador.description || "",
-                value: modificador.value
-            })),
-            notes: notasPartida.value
+        modificadores.push({ name: nombre.value.trim(), stat: stat.value, value: Number(valor.value) });
+        nombre.value = "";
+        stat.value = "";
+        valor.value = "";
+        pintarModificadores();
+        marcarCambios();
+    });
+
+    // ===== Guardar partida =====
+    form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        if (!validateForm(form)) {
+            estado.textContent = "Revisa los campos marcados";
+            return;
+        }
+
+        var resultado = {
+            session_id: partida.id_session,
+            character_id: personaje.id_character,
+            hp_current: Number(form.elements.hp_current.value),
+            resistance: Number(form.elements.resistance.value),
+            modifiers: modificadores,
+            notes: form.elements.notes.value.trim(),
+            status: "completed"
         };
+        showJSON(resultado);
 
-        showJSON(datos);
+        personaje.hp_current = resultado.hp_current;
+        personaje.resistance = resultado.resistance;
+        personaje.modifiers = modificadores;
+        partida.status = "completed";
+        partida.summary = resultado.notes;
+        guardarMock("characters", datos.characters);
+        guardarMock("sessions", datos.sessions);
 
-        estadoGuardado.textContent = "Estado preparado.";
-    }
-);
-var selectorPersonajeMenu = document.getElementById("personaje");
-var nombrePersonajeMenu = document.getElementById("nombre-personaje-menu");
+        window.location.href = urlVolver;
+    });
 
-selectorPersonajeMenu.addEventListener("change", function () {
-    var opcion = selectorPersonajeMenu.options[selectorPersonajeMenu.selectedIndex];
-
-    nombrePersonajeMenu.textContent =
-        selectorPersonajeMenu.value ? opcion.textContent : "Personaje";
-});
-
-// ========================================
-// INICIAR
-// ========================================
-
-limpiarInterfaz();
-cargarPersonajes();
-
-
+    // ===== Salir sin guardar (con confirmación) =====
+    document.getElementById("btn-salir-sin-guardar").addEventListener("click", function () {
+        var seguro = confirm("¿Salir sin guardar? Se perderán los cambios de esta partida.");
+        if (seguro) {
+            window.location.href = urlVolver;
+        }
+    });
+})();

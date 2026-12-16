@@ -1,12 +1,12 @@
 [
   {
     "id_character": 1,
-    "user_id": 2,
+    "user_id": 3,
     "name": "Thalor Vane",
     "race": "Alto elfo",
     "class": "Mago",
     "level": 4,
-    "image": "../IMG/characters/thalor.png",
+    "image": null,
     "strength": 9,
     "dexterity": 15,
     "constitution": 13,
@@ -17,14 +17,32 @@
     "hp_current": 19,
     "resistance": 13,
     "skills": [
-      "Arcana",
-      "Investigación",
-      "Perspicacia"
+      {
+        "name": "Arcana",
+        "level": 4
+      },
+      {
+        "name": "Investigación",
+        "level": 3
+      },
+      {
+        "name": "Perspicacia",
+        "level": 4
+      }
     ],
     "inventory": [
-      "Bastón rúnico",
-      "Grimorio de viaje",
-      "Poción de curación menor"
+      {
+        "name": "Bastón rúnico",
+        "quantity": 1
+      },
+      {
+        "name": "Grimorio de viaje",
+        "quantity": 1
+      },
+      {
+        "name": "Poción de curación menor",
+        "quantity": 2
+      }
     ],
     "modifiers": [
       {
@@ -45,12 +63,12 @@
   },
   {
     "id_character": 2,
-    "user_id": 2,
+    "user_id": 3,
     "name": "Bram Stonehelm",
     "race": "Enano de las colinas",
     "class": "Guerrero",
     "level": 5,
-    "image": "../IMG/characters/bram.png",
+    "image": null,
     "strength": 18,
     "dexterity": 12,
     "constitution": 17,
@@ -61,14 +79,32 @@
     "hp_current": 49,
     "resistance": 18,
     "skills": [
-      "Atletismo",
-      "Percepción",
-      "Supervivencia"
+      {
+        "name": "Atletismo",
+        "level": 4
+      },
+      {
+        "name": "Percepción",
+        "level": 3
+      },
+      {
+        "name": "Supervivencia",
+        "level": 4
+      }
     ],
     "inventory": [
-      "Hacha de batalla",
-      "Cota de mallas",
-      "Escudo de roble"
+      {
+        "name": "Hacha de batalla",
+        "quantity": 1
+      },
+      {
+        "name": "Cota de mallas",
+        "quantity": 1
+      },
+      {
+        "name": "Escudo de roble",
+        "quantity": 1
+      }
     ],
     "modifiers": [
       {
@@ -82,50 +118,7 @@
         "value": 1
       }
     ],
-    "campaign": {
-      "id": 1,
-      "title": "La sombra del dragón"
-    }
-  },
-  {
-    "id_character": 3,
-    "user_id": 2,
-    "name": "Lyra Nightwhisper",
-    "race": "Semielfa",
-    "class": "Pícara",
-    "level": 3,
-    "image": "../IMG/characters/lyra.png",
-    "strength": 10,
-    "dexterity": 18,
-    "constitution": 12,
-    "intelligence": 14,
-    "wisdom": 12,
-    "charisma": 15,
-    "hp_max": 21,
-    "hp_current": 15,
-    "resistance": 15,
-    "skills": [
-      "Sigilo",
-      "Juego de manos",
-      "Engaño",
-      "Percepción"
-    ],
-    "inventory": [
-      "Daga de hoja curva",
-      "Ganzúas de precisión",
-      "Capa oscura"
-    ],
-    "modifiers": [
-      {
-        "name": "Ataque furtivo",
-        "stat": "dexterity",
-        "value": 2
-      }
-    ],
-    "campaign": {
-      "id": 3,
-      "title": "Los reinos olvidados"
-    }
+    "campaign": null
   },
   {
     "id_character": 4,
@@ -134,7 +127,7 @@
     "race": "Humano",
     "class": "Paladín",
     "level": 6,
-    "image": "../IMG/characters/kaelen.png",
+    "image": null,
     "strength": 17,
     "dexterity": 11,
     "constitution": 15,
@@ -145,14 +138,32 @@
     "hp_current": 38,
     "resistance": 18,
     "skills": [
-      "Atletismo",
-      "Persuasión",
-      "Religión"
+      {
+        "name": "Atletismo",
+        "level": 5
+      },
+      {
+        "name": "Persuasión",
+        "level": 4
+      },
+      {
+        "name": "Religión",
+        "level": 5
+      }
     ],
     "inventory": [
-      "Espada larga bendita",
-      "Armadura de placas",
-      "Símbolo sagrado"
+      {
+        "name": "Espada larga bendita",
+        "quantity": 1
+      },
+      {
+        "name": "Armadura de placas",
+        "quantity": 1
+      },
+      {
+        "name": "Símbolo sagrado",
+        "quantity": 1
+      }
     ],
     "modifiers": [
       {
@@ -161,19 +172,16 @@
         "value": 2
       }
     ],
-    "campaign": {
-      "id": 3,
-      "title": "Los reinos olvidados"
-    }
+    "campaign": null
   },
   {
     "id_character": 5,
-    "user_id": 2,
+    "user_id": 3,
     "name": "Sylvi Mossfoot",
     "race": "Mediana",
     "class": "Druida",
     "level": 2,
-    "image": "../IMG/characters/sylvi.png",
+    "image": null,
     "strength": 8,
     "dexterity": 14,
     "constitution": 13,
@@ -184,52 +192,34 @@
     "hp_current": 17,
     "resistance": 13,
     "skills": [
-      "Naturaleza",
-      "Trato con animales",
-      "Medicina"
-    ],
-    "inventory": [
-      "Cayado nudoso",
-      "Muérdago sagrado",
-      "Bolsa de hierbas"
-    ],
-    "modifiers": [],
-    "campaign": null
-  },
-  {
-    "id_character": 6,
-    "user_id": 4,
-    "name": "Draven Ashborn",
-    "race": "Dracónido",
-    "class": "Bárbaro",
-    "level": 4,
-    "image": "../IMG/characters/draven.png",
-    "strength": 18,
-    "dexterity": 13,
-    "constitution": 16,
-    "intelligence": 8,
-    "wisdom": 11,
-    "charisma": 12,
-    "hp_max": 45,
-    "hp_current": 29,
-    "resistance": 14,
-    "skills": [
-      "Atletismo",
-      "Intimidación",
-      "Supervivencia"
-    ],
-    "inventory": [
-      "Mandoble pesado",
-      "Cuerno de guerra",
-      "Odre de hidromiel"
-    ],
-    "modifiers": [
       {
-        "name": "Defensa sin armadura",
-        "stat": "resistance",
-        "value": 2
+        "name": "Naturaleza",
+        "level": 3
+      },
+      {
+        "name": "Trato con animales",
+        "level": 2
+      },
+      {
+        "name": "Medicina",
+        "level": 3
       }
     ],
+    "inventory": [
+      {
+        "name": "Cayado nudoso",
+        "quantity": 1
+      },
+      {
+        "name": "Muérdago sagrado",
+        "quantity": 1
+      },
+      {
+        "name": "Bolsa de hierbas",
+        "quantity": 1
+      }
+    ],
+    "modifiers": [],
     "campaign": null
   }
 ]

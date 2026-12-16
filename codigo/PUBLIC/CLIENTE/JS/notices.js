@@ -2,9 +2,6 @@
 // Esperar a que el documento HTML esté completamente cargado.
 document.addEventListener("DOMContentLoaded", cargarAvisos);
 
-// Ruta donde se encuentran los archivos JSON de prueba.
-const RUTA_MOCK = "../../../MOCK/";
-
 // Cargar las invitaciones, los personajes, las campañas y el usuario.
 async function cargarAvisos() {
 
@@ -14,37 +11,13 @@ async function cargarAvisos() {
 
     try {
 
-        // Solicitar todos los archivos JSON al mismo tiempo.
-        const [
-            respuestaUsuario,
-            respuestaInvitaciones,
-            respuestaPersonajes,
-            respuestaCampanas
-        ] = await Promise.all([
-            fetch(RUTA_MOCK + "me.json"),
-            fetch(RUTA_MOCK + "invitations.json"),
-            fetch(RUTA_MOCK + "characters.json"),
-            fetch(RUTA_MOCK + "campaigns.json")
-        ]);
-
-        // Comprobar que todas las peticiones se han realizado correctamente.
-        if (
-            !respuestaUsuario.ok ||
-            !respuestaInvitaciones.ok ||
-            !respuestaPersonajes.ok ||
-            !respuestaCampanas.ok
-        ) {
-            throw new Error("No se pudieron cargar los datos.");
-        }
-
-        // Convertir las respuestas recibidas en objetos JavaScript.
-        const datosUsuario = await respuestaUsuario.json();
-        const invitaciones = await respuestaInvitaciones.json();
-        const personajes = await respuestaPersonajes.json();
-        const campanas = await respuestaCampanas.json();
-
-        // Obtener los datos del usuario conectado.
-        const usuario = datosUsuario.user;
+        // Usuario con sesión (lo comprueba cabecera.js) y datos de prueba con los
+        // cambios de esta pestaña (leerMocks de api.js), los mismos que Mis campañas.
+        const usuario = await window.sesionLista;
+        const datos = await leerMocks(["invitations", "characters", "campaigns"]);
+        const invitaciones = datos.invitations;
+        const personajes = datos.characters;
+        const campanas = datos.campaigns;
 
         // Comprobar que el usuario tiene el rol de jugador.
         if (!usuario || usuario.role !== "player") {
@@ -69,7 +42,8 @@ async function cargarAvisos() {
         // que todavía no pertenecen a ninguna campaña.
         const personajesDisponibles = personajes.filter(personaje =>
             personaje.user_id === usuario.id &&
-            personaje.campaign === null
+            personaje.campaign === null &&
+            !personaje.disabled
         );
 
         // Actualizar el número de invitaciones pendientes.
@@ -258,6 +232,12 @@ async function cargarAvisos() {
                 // Mostrar el resultado JSON en pantalla.
                 showJSON(resultado);
 
+                // Guardar el cambio para que se vea en Mis campañas.
+                invitacion.status = "accepted";
+                personajeValido.campaign = { id: invitacion.campaign_id, title: titulo };
+                guardarMock("invitations", invitaciones);
+                guardarMock("characters", personajes);
+
                 // Actualizar visualmente la tarjeta.
                 marcarResuelta(tarjeta, "ACEPTADA");
             });
@@ -273,6 +253,9 @@ async function cargarAvisos() {
 
                 // Mostrar el resultado JSON en pantalla.
                 showJSON(resultado);
+
+                invitacion.status = "rejected";
+                guardarMock("invitations", invitaciones);
 
                 // Actualizar visualmente la tarjeta.
                 marcarResuelta(tarjeta, "RECHAZADA");
@@ -314,9 +297,10 @@ function marcarResuelta(tarjeta, texto) {
         ".invitacion:not(.resuelta)"
     ).length;
 
-    // Actualizar el contador de invitaciones pendientes.
+    // Actualizar el contador de invitaciones pendientes (aquí y en la campana).
     document.getElementById("contadorInvitaciones").textContent =
         pendientes;
+    actualizarAvisos();
 }
 
 

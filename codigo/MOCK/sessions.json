@@ -1,0 +1,13 @@
+[
+  {
+    "id_session": 1,
+    "campaign_id": 1,
+    "title": "El despertar",
+    "session_number": 1,
+    "session_date": "2026-12-22 18:00:00",
+    "location": "Online (Discord)",
+    "description": "Primera reunión del grupo en Eldoria.",
+    "status": "planned",
+    "summary": null
+  }
+]
