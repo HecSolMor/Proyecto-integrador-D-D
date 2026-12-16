@@ -515,6 +515,39 @@ body.pj-modal-abierto {
   cursor: pointer;
 }
 
+/* Fila inferior izquierda para volver al listado */
+.ficha-pie-volver {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 1.5rem;
+}
+
+.ficha-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  background: var(--parchment);
+  color: var(--ink);
+  border: 1px solid #9e8d65;
+  border-radius: 2px;
+  font-family: var(--font-title);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ficha-volver:hover,
+.ficha-volver:focus-visible {
+  background: var(--ink-2);
+  border-color: var(--gold);
+  color: var(--parchment);
+}
+
 @media (max-width: 1050px) {
   .ficha-stats-fila {
     grid-template-columns: 1fr;
