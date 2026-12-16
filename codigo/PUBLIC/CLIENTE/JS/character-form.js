@@ -410,6 +410,12 @@
             if (mostrarEnCampos) { marcarErrorInput(inputNivel, msgNivel); }
         }
 
+        if (!esEnteroValido(inputVidaMax.value) || Number(inputVidaMax.value) < 1) {
+            var msgVMax = "La vida máxima es obligatoria y debe ser un número entero ≥ 0.";
+            fallos.push(msgVMax);
+            if (mostrarEnCampos) { marcarErrorInput(inputVidaMax, msgVMax); }
+        }
+
         if (!esEnteroValido(inputResistenciaMax.value) || Number(inputResistenciaMax.value) < 1) {
             var msgRes = "La resistencia máxima es obligatoria y debe ser un número entero ≥ 0.";
             fallos.push(msgRes);

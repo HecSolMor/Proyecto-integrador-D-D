@@ -324,6 +324,8 @@
         elSubtitulo.textContent = raza.toUpperCase() + " · " + clase.toUpperCase() + " · NIVEL " + nivel;
         elMeta.textContent = "Campaña: " + campana + " · Jugador: " + jugador;
 
+        IMAGEN_POR_DEFECTO = "../IMG/personaje.png"
+
         imgRetrato.src = resolverRutaImagen(pj.image);
         imgRetrato.alt = "Retrato de " + nombre;
         imgRetrato.addEventListener("error", function () {
