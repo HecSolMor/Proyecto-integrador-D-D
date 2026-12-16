@@ -1,6 +1,6 @@
-// ============================================================================
-// forms.js - Validación con Constraint Validation API, errores, formToJSON y showJSON
-// ============================================================================
+
+// Validación con Constraint Validation API, errores, formToJSON y showJSON
+
 
 // Limpia los mensajes de error anteriores dentro del formulario
 function clearErrors(form) {
@@ -106,6 +106,10 @@ function mensajePorValidity(campo) {
     var v = campo.validity;
     var etiqueta = campo.dataset.label || campo.name || "Este campo";
 
+    // Mensaje puesto desde JS con setCustomValidity (p. ej. imagen de más de 2 MB)
+    if (v.customError) {
+        return campo.validationMessage;
+    }
     if (v.valueMissing) {
         return etiqueta + " es obligatorio.";
     }
@@ -143,8 +147,38 @@ function mensajePorValidity(campo) {
     return etiqueta + " no es válido.";
 }
 
-// Valida reglas HTML (required, min, max, pattern, maxlength...) con input.validity
-// y añade reglas cruzadas (por ejemplo, PV actuales <= PV máximos)
+// Devuelve el mensaje de error de un campo o "" si es válido.
+// Reglas del HTML (required, min, max, pattern, maxlength...) con input.validity
+// y reglas cruzadas: data-igual-a="password" (repetir contraseña) y PV actuales <= PV máximos
+function errorDeCampo(form, campo) {
+    if (!campo.validity.valid) {
+        return mensajePorValidity(campo);
+    }
+
+    var otro = campo.dataset.igualA ? form.elements[campo.dataset.igualA] : null;
+    if (otro && campo.value !== otro.value) {
+        return campo.dataset.igualMsg || "Los campos no coinciden.";
+    }
+
+    // Soporta nombres habituales como hp_current / hp_max o pv_actuales / pv_maximos
+    if (campo.name === "hp_current" || campo.name === "pv_actuales") {
+        var pvMaxCampo = form.elements["hp_max"] || form.elements["pv_maximos"];
+        if (pvMaxCampo && campo.value !== "" && pvMaxCampo.value !== "" &&
+            Number(campo.value) > Number(pvMaxCampo.value)) {
+            return "Los PV actuales no pueden ser mayores que los PV máximos.";
+        }
+    }
+
+    return "";
+}
+
+// Solo se validan los campos con nombre de formularios con novalidate (no botones)
+function esCampoValidable(campo) {
+    return Boolean(campo && campo.form && campo.form.noValidate && campo.name &&
+        campo.tagName !== "BUTTON" && campo.tagName !== "FIELDSET");
+}
+
+// Valida todos los campos y muestra los errores junto a cada uno
 function validateForm(form) {
     clearErrors(form);
 
@@ -155,42 +189,65 @@ function validateForm(form) {
 
     for (i = 0; i < elementos.length; i++) {
         var campo = elementos[i];
-        var tag = campo.tagName;
 
-        // Ignoramos botones y elementos sin nombre
-        if (!campo.name || tag === "BUTTON" || tag === "FIELDSET") {
+        if (!esCampoValidable(campo) || errores[campo.name]) {
             continue;
         }
 
-        if (!campo.validity.valid) {
-            errores[campo.name] = mensajePorValidity(campo);
-            esValido = false;
-        }
-    }
-
-    // Reglas cruzadas específicas (ej. PV actuales <= PV máximos)
-    // Soporta nombres habituales como hp_current / hp_max o pv_actuales / pv_maximos
-    var pvActualCampo = form.elements["hp_current"] || form.elements["pv_actuales"];
-    var pvMaxCampo = form.elements["hp_max"] || form.elements["pv_maximos"];
-
-    if (pvActualCampo && pvMaxCampo && pvActualCampo.value !== "" && pvMaxCampo.value !== "") {
-        var pvActual = Number(pvActualCampo.value);
-        var pvMax = Number(pvMaxCampo.value);
-
-        if (!Number.isNaN(pvActual) && !Number.isNaN(pvMax) && pvActual > pvMax) {
-            var claveDestino = pvActualCampo.name;
-            errores[claveDestino] = "Los PV actuales no pueden ser mayores que los PV máximos.";
+        var mensaje = errorDeCampo(form, campo);
+        if (mensaje) {
+            errores[campo.name] = mensaje;
             esValido = false;
         }
     }
 
     if (!esValido) {
         showErrors(form, errores);
+        // Lleva el foco al primer campo con error
+        var primero = form.querySelector(".campo-invalido");
+        if (primero) {
+            primero.focus();
+        }
         return false;
     }
 
     return true;
 }
+
+// Valida un solo campo y pone o quita su mensaje de error
+function validarCampo(form, campo) {
+    var mensaje = errorDeCampo(form, campo);
+    var previo = form.querySelector('.error-campo[data-campo="' + campo.name + '"]');
+    if (previo) {
+        previo.remove();
+    }
+
+    campo.classList.toggle("campo-invalido", Boolean(mensaje));
+    if (mensaje) {
+        campo.setAttribute("aria-invalid", "true");
+        obtenerContenedorError(form, campo, "error-campo").textContent = mensaje;
+    } else {
+        campo.removeAttribute("aria-invalid");
+    }
+
+    return !mensaje;
+}
+
+// Validación al perder el foco y, si el campo ya tenía error, mientras se corrige
+// (el mensaje desaparece en cuanto el valor es correcto). Sirve para todos los
+// formularios con novalidate de la página, también los campos añadidos por JS.
+document.addEventListener("focusout", function (evento) {
+    if (esCampoValidable(evento.target)) {
+        validarCampo(evento.target.form, evento.target);
+    }
+});
+
+document.addEventListener("input", function (evento) {
+    var campo = evento.target;
+    if (esCampoValidable(campo) && campo.classList.contains("campo-invalido")) {
+        validarCampo(campo.form, campo);
+    }
+});
 
 // Convierte los datos del formulario en un objeto, convirtiendo valores numéricos
 function formToJSON(form) {
@@ -199,7 +256,8 @@ function formToJSON(form) {
 
     formData.forEach(function (valor, clave) {
         var campo = form.elements[clave];
-        var esCampoNumerico = campo && (campo.type === "number" || campo.dataset.type === "number");
+        // Los radio (p. ej. "role") devuelven una RadioNodeList, que no tiene dataset
+        var esCampoNumerico = campo && (campo.type === "number" || (campo.dataset && campo.dataset.type === "number"));
 
         if (esCampoNumerico) {
             if (valor === "") {

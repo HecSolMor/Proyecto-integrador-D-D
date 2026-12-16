@@ -18,7 +18,7 @@
         player: [
             { texto: "Panel",            archivo: "panel.html",      listo: true  },
             { texto: "Mis personajes",   archivo: "personajes.html", listo: true  },
-            { texto: "Mis campañas",     archivo: "campanas.html",   listo: false },
+            { texto: "Mis campañas",     archivo: "campanas.html",   listo: true  },
             { texto: "Calendario",       archivo: "calendario.html", listo: false },
             { texto: "Buscar partidas",  archivo: "partidas.html",   listo: false },
             { texto: "Aprender a jugar", archivo: "guia.html",       listo: false }
@@ -110,6 +110,32 @@
         return false;
     }
 
+    // Número de la campana: invitaciones pendientes del jugador (las mismas que
+    // muestra Avisos). Sin pendientes no se pinta. El DM no tiene avisos hasta el Sprint 2.
+    function pintarNumeroAvisos(user) {
+        var campana = document.querySelector(".cab__notif");
+        if (!campana || user.role !== "player") { return; }
+
+        leerMock("invitations").then(function (invitaciones) {
+            var pendientes = invitaciones.filter(function (inv) {
+                return inv.user_id === user.id && inv.status === "pending";
+            }).length;
+            var numero = campana.querySelector(".cab__badge");
+
+            campana.setAttribute("aria-label", pendientes > 0 ? "Avisos: " + pendientes + (pendientes === 1 ? " pendiente" : " pendientes") : "Avisos");
+            if (pendientes === 0) {
+                if (numero) { numero.remove(); }
+                return;
+            }
+            if (!numero) {
+                numero = crear("span", "cab__badge");
+                numero.setAttribute("aria-hidden", "true");
+                campana.appendChild(numero);
+            }
+            numero.textContent = pendientes;
+        });
+    }
+
     function montarCabecera(user, esMock) {
         var cab = crear("header", "cab");
         var interior = crear("div", "cab__inner");
@@ -120,7 +146,7 @@
             '<svg class="brand__icon" viewBox="0 0 32 32" aria-hidden="true">' +
             '<path d="M16 3 5 7v8c0 7 4.6 12 11 14 6.4-2 11-7 11-14V7L16 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
             '<path d="M16 9v13M11 14h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
-            '</svg><span>RPG MANAGER</span>';
+            '</svg><span>D&amp;D WEB</span>';
 
         var burger = crear("button", "cab__burger", "☰");
         burger.type = "button";
@@ -143,15 +169,17 @@
 
         var usuario = crear("div", "cab__usuario");
 
-        var notifBtn = crear("button", "cab__notif");
-        notifBtn.type = "button";
-        notifBtn.setAttribute("aria-label", "Notificaciones");
+        // Campana: lleva a Avisos (el jugador ya la tiene; la del DM está en obras)
+        var notifBtn = crear("a", "cab__notif");
+        notifBtn.href = user.role === "player"
+            ? "avisos.html"
+            : enlaceDe({ texto: "Avisos", archivo: "avisos.html", listo: false });
+        notifBtn.setAttribute("aria-label", "Avisos");
         notifBtn.innerHTML =
             '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
             '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>' +
             '<path d="M10 21h4"/>' +
-            '</svg>' +
-            '<span class="cab__badge">2</span>';
+            '</svg>';
 
         var perfilWrap = crear("div", "cab__perfil");
         var avatar = crear("span", "cab__avatar");
@@ -223,6 +251,9 @@
             }
 
             montarCabecera(user, resultado.mock);
+            pintarNumeroAvisos(user);
+            // Avisos y Mis campañas la llaman al aceptar o rechazar una invitación
+            window.actualizarAvisos = function () { pintarNumeroAvisos(user); };
             document.body.classList.remove("sesion-pendiente");
             resolverSesion(user);
         },

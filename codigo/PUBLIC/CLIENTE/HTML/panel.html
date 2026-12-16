@@ -9,52 +9,90 @@
   <link rel="stylesheet" href="../CSS/style.css">
   <link rel="stylesheet" href="../CSS/responsive.css">
   <link rel="stylesheet" href="../CSS/cabecera.css">
+  <link rel="stylesheet" href="../CSS/personajes.css">
+  <link rel="stylesheet" href="../CSS/app.css">
   <link rel="stylesheet" href="../CSS/panel.css">
 </head>
 
-<body class="panel-pagina sesion-pendiente">
+<body class="app sesion-pendiente">
 
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <main id="contenido" class="panel">
-    <div class="wrap">
+  <main id="contenido">
 
-      <header class="panel__saludo">
-        <p class="eyebrow eyebrow--dark" id="panel-rol">Tu panel</p>
+    <section class="banner">
+      <div class="app-wrap">
+        <p class="migas"><span>Inicio</span></p>
         <h1>Bienvenido, <span id="panel-nombre">aventurero</span></h1>
-        <p class="panel__lead" id="panel-lead">Elige por dónde quieres empezar.</p>
-      </header>
+        <p class="banner__sub" id="panel-lead"></p>
+      </div>
+    </section>
 
-      <!-- ===== BLOQUE  DEL JUGADOR ===== -->
-      <section class="panel__bloque" data-role="player" aria-labelledby="titulo-jugador">
-        <h2 id="titulo-jugador">Tu mesa de juego</h2>
-        <div class="panel__botones">
-          <a class="accion" href="construccion.html?seccion=Mis%20personajes">
-            <span class="accion__titulo">Mis personajes</span>
-            <span class="accion__texto">Consulta, edita y descarga en PDF tus fichas.</span>
-          </a>
-          <a class="accion" href="construccion.html?seccion=Crear%20personaje">
-            <span class="accion__titulo">Crear personaje</span>
-            <span class="accion__texto">Abre el creador y forja un nuevo héroe.</span>
-          </a>
-          <a class="accion" href="construccion.html?seccion=Modo%20partida">
-            <span class="accion__titulo">Modo partida</span>
-            <span class="accion__texto">Vida, resistencia y notas para usar en la mesa.</span>
-          </a>
-          <a class="accion" href="construccion.html?seccion=Calendario">
-            <span class="accion__titulo">Calendario</span>
-            <span class="accion__texto">Tus próximas partidas, con fecha y hora.</span>
-          </a>
-          <a class="accion" href="construccion.html?seccion=Avisos">
-            <span class="accion__titulo">Avisos</span>
-            <span class="accion__texto">Invitaciones y comunicados de tus DMs.</span>
-          </a>
+    <div class="contenido">
+
+      <!-- ===== JUGADOR (wireframe 04) ===== -->
+      <div class="app-wrap rejilla" data-role="player" id="panel-jugador">
+
+        <div>
+          <div class="seccion-titulo">
+            <h2>Próximas partidas</h2>
+            <a class="enlace-flecha" href="construccion.html?seccion=Calendario">Ver calendario →</a>
+          </div>
+          <ul class="partidas-lista" id="panel-partidas"></ul>
+
+          <div class="seccion-titulo seccion-titulo--espacio">
+            <h2>Mis personajes</h2>
+            <a class="enlace-flecha" href="personajes.html">Ver todos →</a>
+          </div>
+          <div class="pj-grid panel-pjs" id="panel-personajes"></div>
         </div>
-      </section>
 
-      <!-- ===== BLOQUE DEL DUNGEON MASTER ===== -->
-      <section class="panel__bloque" data-role="dm" aria-labelledby="titulo-dm">
-        <h2 id="titulo-dm">Tu pantalla de Dungeon Master</h2>
+        <aside class="lateral">
+          <section class="caja">
+            <h2 class="caja__titulo caja__titulo--fila">
+              Avisos <span class="etiqueta etiqueta--oro" id="panel-avisos-num" hidden></span>
+            </h2>
+            <div class="caja__cuerpo">
+              <ul class="panel-lista" id="panel-avisos"></ul>
+              <a class="enlace-flecha" href="avisos.html">Ver todos los avisos →</a>
+            </div>
+          </section>
+
+          <section class="caja">
+            <h2 class="caja__titulo">Mis campañas</h2>
+            <div class="caja__cuerpo">
+              <ul class="panel-lista" id="panel-campanas"></ul>
+              <a class="enlace-flecha" href="campanas.html">Ver todas →</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <!-- ===== JUGADOR SIN PERSONAJES (wireframe V1) ===== -->
+      <div class="app-wrap" data-role="player" id="panel-vacio" hidden>
+        <section class="primera-aventura">
+          <h2>Empieza tu primera aventura</h2>
+          <p>Todavía no tienes personajes ni partidas. Te lo ponemos fácil:</p>
+          <ol class="pasos-inicio">
+            <li>
+              <span>Crea tu personaje.</span>
+              <a class="btn btn--linea btn--sm" href="personaje-form.html">Crear personaje</a>
+            </li>
+            <li>
+              <span>Únete a una campaña: acepta la invitación de tu DM o busca partida.</span>
+              <a class="btn btn--linea btn--sm" href="construccion.html?seccion=Buscar%20partidas">Buscar partidas</a>
+            </li>
+            <li>
+              <span>Aprende lo básico antes de tu primera sesión.</span>
+              <a class="btn btn--linea btn--sm" href="construccion.html?seccion=Aprender%20a%20jugar">Aprender a jugar</a>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- ===== DUNGEON MASTER (Sprint 2) ===== -->
+      <section class="app-wrap" data-role="dm" aria-labelledby="titulo-dm">
+        <div class="seccion-titulo"><h2 id="titulo-dm">Tu pantalla de Dungeon Master</h2></div>
         <div class="panel__botones">
           <a class="accion" href="construccion.html?seccion=Campa%C3%B1as">
             <span class="accion__titulo">Mis campañas</span>
@@ -83,6 +121,7 @@
   </main>
 
   <script src="../JS/api.js"></script>
+  <script src="../JS/utilidades.js"></script>
   <script src="../JS/cabecera.js"></script>
   <script src="../JS/panel.js"></script>
 </body>

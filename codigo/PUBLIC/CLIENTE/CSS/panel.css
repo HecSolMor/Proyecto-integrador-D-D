@@ -1,26 +1,118 @@
-.panel-pagina { background-color: rgb(253, 216, 134); min-height: 100vh; }
-.panel { padding: 3rem 0 4rem; }
+/* ============================================================================
+   panel.css - Panel (wireframe 04 jugador, V1 jugador nuevo). Usa las piezas
+   de app.css (banner, rejilla, caja, seccion-titulo) y las tarjetas de
+   personajes.css.
+   ============================================================================ */
 
-.panel__saludo { margin-bottom: 2.5rem; }
-.panel__saludo h1 {
-  font-weight: 900;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  text-transform: uppercase;
-  letter-spacing: .03em;
-  overflow-wrap: anywhere;
+/* .rejilla y .etiqueta tienen display propio, que anula el atributo hidden */
+[hidden] { display: none !important; }
+
+/* ===== Próximas partidas ===== */
+.partidas-lista {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  background: #fffaf0;
+  border: 1px solid #c9b88f;
 }
-.panel__lead { margin: .8rem 0 0; color: var(--muted); font-style: italic; }
+.partidas-lista .aviso-vacio { border: 0; }
 
-.panel__bloque h2 {
-  font-size: 1.05rem;
-  letter-spacing: .1em;
+.partida-fila {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 1rem;
+}
+.partida-fila + .partida-fila { border-top: 1px solid #e0d2b0; }
+
+.fecha-bloque {
+  width: 3.6rem;
+  text-align: center;
+  border: 2px solid var(--ink);
+  background: #fffaf0;
+}
+.fecha-bloque span {
+  display: block;
+  padding: .15rem 0;
+  font-family: var(--font-title);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--blood);
-  padding-bottom: .6rem;
-  margin-bottom: 1.4rem;
-  border-bottom: 2px solid var(--gold);
+  color: var(--parchment);
+  background: var(--ink);
+}
+.fecha-bloque strong {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  line-height: 1.6;
 }
 
+.partida-fila__info strong { display: block; font-size: 1.1rem; }
+.partida-fila__info span { color: var(--muted); }
+
+/* ===== Mis personajes: 3 tarjetas con «Ver» y «PDF» ===== */
+.panel-pjs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.panel-pjs .pj-card__acciones { grid-template-columns: 1fr 1fr; }
+.panel-pjs .pj-accion { display: block; text-align: center; }
+
+/* ===== Cajas laterales: avisos y campañas ===== */
+.caja__titulo--fila { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+
+.panel-lista { list-style: none; margin: 0 0 1rem; padding: 0; }
+.panel-lista > li { padding: .75rem 0; }
+.panel-lista > li:first-child { padding-top: 0; }
+.panel-lista > li + li { border-top: 1px solid #e0d2b0; }
+.panel-lista__titulo { display: block; font-weight: 700; color: var(--text); }
+.panel-lista__titulo:hover { color: var(--blood); }
+.panel-lista__nota { display: block; font-size: .95rem; color: var(--muted); }
+.panel-aviso p { margin: 0 0 .2rem; }
+.panel-aviso .btn { margin-top: .6rem; }
+
+/* ===== Jugador nuevo (wireframe V1) ===== */
+.primera-aventura {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: #fffaf0;
+  border: 2px dashed #c9b88f;
+}
+.primera-aventura h2 { font-size: 1.4rem; letter-spacing: .04em; text-transform: uppercase; }
+.primera-aventura > p { color: var(--muted); }
+
+.pasos-inicio {
+  counter-reset: paso;
+  list-style: none;
+  max-width: 520px;
+  margin: 1.5rem auto 0;
+  padding: 0;
+  text-align: left;
+}
+.pasos-inicio li {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 0;
+}
+.pasos-inicio li + li { border-top: 1px solid #e0d2b0; }
+.pasos-inicio li::before {
+  content: counter(paso);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-family: var(--font-title);
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+/* ===== Dungeon Master: accesos (su panel llega en el Sprint 2) ===== */
 .panel__botones {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
@@ -50,9 +142,15 @@
 }
 .accion__texto { font-size: 1rem; line-height: 1.4; color: #d8c9a8; }
 
-@media (max-width: 520px) {
-  .panel { padding: 2rem 0 3rem; }
-  .panel__botones { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .panel-pjs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .panel-pjs, .panel__botones { grid-template-columns: 1fr; }
+  .partida-fila { grid-template-columns: auto minmax(0, 1fr); }
+  .partida-fila .etiqueta, .partida-fila .btn { grid-column: 2; justify-self: start; }
+  .pasos-inicio li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .pasos-inicio .btn { grid-column: 2; justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .accion { transition: none; }

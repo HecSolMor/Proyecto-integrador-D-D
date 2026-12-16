@@ -81,6 +81,31 @@ Salida `200`:
 |---|---|---|
 | 405 | El método no es POST | `{"error": "Método no permitido"}` |
 
+### POST `register.php`
+
+Crea una cuenta nueva y deja la sesión iniciada (igual que tras el login).
+
+Entrada:
+
+```json
+{ "name": "Ana", "email": "ana@rpg.test", "password": "rpg12345", "role": "player" }
+```
+
+`role` es `player` o `dm`. La contraseña se guarda con `password_hash` y nunca se devuelve.
+
+Salida `201`:
+
+```json
+{ "user": { "id": 5, "name": "Ana", "email": "ana@rpg.test", "role": "player" } }
+```
+
+| Código | Cuándo | Respuesta |
+|---|---|---|
+| 405 | El método no es POST | `{"error": "Método no permitido"}` |
+| 422 | JSON mal formado | `{"error": "Los datos enviados no son un JSON válido"}` |
+| 422 | Nombre vacío o > 100, email no válido, contraseña fuera de 8–72 caracteres o rol desconocido | `{"error": "Revisa los datos del formulario", "errors": {"campo": "mensaje"}}` |
+| 422 | El email ya tiene cuenta | `{"error": "Ya existe una cuenta con ese correo.", "errors": {"email": "..."}}` |
+
 ## Ejemplo desde el cliente
 
 ```js

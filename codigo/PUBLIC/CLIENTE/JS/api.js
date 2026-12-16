@@ -57,6 +57,56 @@ function obtenerUsuarioActual() {
     });
 }
 
+// Crea la cuenta enviando nombre, email, contraseña y rol por POST en JSON a register.php.
+// Si todo va bien, el servidor ya deja la sesión iniciada.
+function registrarUsuario(datos) {
+    return fetch(API_BASE + "/register.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(datos)
+    })
+    .then(function (respuesta) {
+        return respuesta.json().then(function (cuerpo) {
+            if (!respuesta.ok) {
+                return Promise.reject(cuerpo);
+            }
+            return cuerpo;
+        });
+    });
+}
+
+
+function leerMock(nombre) {
+    var guardado = sessionStorage.getItem("mock:" + nombre);
+    if (guardado) {
+        return Promise.resolve(JSON.parse(guardado));
+    }
+
+    return fetch(MOCK_BASE + "/" + nombre + ".json").then(function (respuesta) {
+        if (!respuesta.ok) {
+            return Promise.reject(new Error("No se pudo cargar " + nombre + ".json"));
+        }
+        return respuesta.json();
+    });
+}
+
+function guardarMock(nombre, datos) {
+    sessionStorage.setItem("mock:" + nombre, JSON.stringify(datos));
+}
+
+// Lee varios mocks a la vez: leerMocks(["characters", "campaigns"]).then(function (d) { d.characters... })
+function leerMocks(nombres) {
+    return Promise.all(nombres.map(leerMock)).then(function (lista) {
+        var datos = {};
+        nombres.forEach(function (nombre, i) {
+            datos[nombre] = lista[i];
+        });
+        return datos;
+    });
+}
+
 // Lee el archivo MOCK/campaigns.json y lo convierte de texto JSON a objeto/array con JSON.parse()
 function obtenerCampanasMock() {
     return fetch(MOCK_BASE + "/campaigns.json")

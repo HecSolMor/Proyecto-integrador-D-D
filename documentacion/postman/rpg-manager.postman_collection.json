@@ -140,6 +140,68 @@
         "pm.test('Status 200', () => pm.response.to.have.status(200));"
       ] } }],
       "request": { "method": "POST", "url": "{{baseUrl}}/logout.php" }
+    },
+    {
+      "name": "14 Registro con datos no válidos (422)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 422', () => pm.response.to.have.status(422));",
+        "pm.test('Marca los cuatro campos', () => pm.expect(pm.response.json().errors).to.have.all.keys('name', 'email', 'password', 'role'));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\": \"\", \"email\": \"no-es-email\", \"password\": \"corta\", \"role\": \"admin\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/register.php"
+      }
+    },
+    {
+      "name": "15 Registro con email ya registrado (422)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 422', () => pm.response.to.have.status(422));",
+        "pm.test('Error en el email', () => pm.expect(pm.response.json().errors).to.have.property('email'));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\": \"Repetido\", \"email\": \"jugador@rpg.test\", \"password\": \"rpg12345\", \"role\": \"player\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/register.php"
+      }
+    },
+    {
+      "name": "16 Registro nuevo (201)",
+      "event": [
+        { "listen": "prerequest", "script": { "type": "text/javascript", "exec": [
+          "// Email distinto en cada ejecución para no chocar con el UNIQUE",
+          "pm.collectionVariables.set('nuevoEmail', 'postman' + Date.now() + '@rpg.test');"
+        ] } },
+        { "listen": "test", "script": { "type": "text/javascript", "exec": [
+          "pm.test('Status 201', () => pm.response.to.have.status(201));",
+          "const user = pm.response.json().user;",
+          "pm.test('Rol player', () => pm.expect(user.role).to.eql('player'));",
+          "pm.test('No devuelve el hash', () => pm.expect(user).to.not.have.property('password_hash'));"
+        ] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\": \"Usuario Postman\", \"email\": \"{{nuevoEmail}}\", \"password\": \"rpg12345\", \"role\": \"player\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/register.php"
+      }
+    },
+    {
+      "name": "17 Me tras el registro (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Es el usuario nuevo', () => pm.expect(pm.response.json().user.email).to.eql(pm.collectionVariables.get('nuevoEmail')));"
+      ] } }],
+      "request": { "method": "GET", "url": "{{baseUrl}}/me.php" }
+    },
+    {
+      "name": "18 Logout (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));"
+      ] } }],
+      "request": { "method": "POST", "url": "{{baseUrl}}/logout.php" }
     }
   ]
 }

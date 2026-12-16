@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campaña - D&D WEB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+  <link rel="stylesheet" href="../CSS/cabecera.css">
+  <link rel="stylesheet" href="../CSS/app.css">
+</head>
+<body class="app" data-role="player">
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- cabecera.js inserta aquí el <header class="cab"> tras comprobar la sesión -->
+
+  <main id="contenido">
+
+    <section class="banner">
+      <div class="app-wrap">
+        <p class="migas">
+          <a href="campanas.html">Mis campañas</a>
+          <span aria-hidden="true">/</span>
+          <span id="migas-campana"></span>
+        </p>
+        <h1 id="campana-titulo">Cargando…</h1>
+        <p class="banner__sub" id="campana-sub"></p>
+      </div>
+    </section>
+
+    <nav class="pestanas" aria-label="Secciones de la campaña">
+      <div class="app-wrap pestanas__lista">
+        <a href="#partidas" aria-current="page">Partidas</a>
+        <a href="construccion.html?seccion=Jugadores">Jugadores</a>
+        <a href="construccion.html?seccion=Mis%20notas">Mis notas</a>
+        <a href="construccion.html?seccion=Comunicados">Comunicados</a>
+      </div>
+    </nav>
+
+    <div class="contenido">
+      <div class="app-wrap rejilla">
+
+        <div id="partidas">
+          <div class="seccion-titulo"><h2>Próximas</h2></div>
+          <div class="tabla-wrap">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th scope="col">Sesión</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Hora</th>
+                  <th scope="col">Lugar</th>
+                  <th scope="col"><span class="solo-lector">Acciones</span></th>
+                </tr>
+              </thead>
+              <tbody id="tabla-proximas"></tbody>
+            </table>
+          </div>
+
+          <div class="seccion-titulo"><h2>Jugadas</h2></div>
+          <div class="tabla-wrap">
+            <table class="tabla tabla--jugadas">
+              <thead>
+                <tr>
+                  <th scope="col">Sesión</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Hora</th>
+                  <th scope="col">Lugar</th>
+                  <th scope="col"><span class="solo-lector">Acciones</span></th>
+                </tr>
+              </thead>
+              <tbody id="tabla-jugadas"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="lateral" aria-label="Información de la campaña">
+          <section class="caja">
+            <h2 class="caja__titulo">Dungeon Master</h2>
+            <div class="caja__cuerpo"><p id="campana-dm"></p></div>
+          </section>
+
+          <section class="caja">
+            <h2 class="caja__titulo">Información</h2>
+            <div class="caja__cuerpo"><dl class="datos" id="campana-info"></dl></div>
+          </section>
+
+          <section class="caja">
+            <h2 class="caja__titulo">Ambientación</h2>
+            <div class="caja__cuerpo"><p id="campana-ambientacion"></p></div>
+          </section>
+
+          <section class="caja">
+            <h2 class="caja__titulo">Tu personaje</h2>
+            <div class="caja__cuerpo" id="tu-personaje"></div>
+          </section>
+
+          <button type="button" class="btn btn--peligro btn--bloque" id="btn-salir" hidden>
+            Salir de la campaña
+          </button>
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../JS/api.js"></script>
+  <script src="../JS/forms.js"></script>
+  <script src="../JS/utilidades.js"></script>
+  <script src="../JS/cabecera.js"></script>
+  <script src="../JS/campana.js"></script>
+</body>
+</html>
