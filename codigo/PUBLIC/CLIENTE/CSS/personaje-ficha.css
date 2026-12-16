@@ -6,7 +6,7 @@
   min-height: calc(100vh - 64px);
   padding: 2rem 1.25rem 3.5rem;
   background: var(--parchment-2);
-  color: var(--ink);
+  color: var(--text);
 }
 
 .ficha-wrap {
@@ -17,11 +17,11 @@
 .ficha-aviso {
   margin-bottom: 1.25rem;
   padding: 0.85rem 1.1rem;
-  background: var(--parchment);
-  border: 1px solid var(--blood);
-  border-left: 4px solid var(--blood);
+  background: rgba(158, 25, 45, 0.16);
+  border: 1px solid var(--blood-2);
+  border-left: 4px solid var(--blood-2);
   border-radius: 2px;
-  color: var(--blood);
+  color: #ff9aa8;
   font-family: var(--font-body);
   font-size: 1rem;
 }
@@ -34,10 +34,10 @@
   gap: 1.5rem;
   padding: 1.35rem 1.5rem;
   margin-bottom: 1.5rem;
-  background: var(--parchment);
-  border: 1px solid #d5c7a5;
+  background: var(--ink-2);
+  border: 1px solid #26383e;
   border-radius: 3px;
-  box-shadow: 0 4px 14px rgba(23, 17, 14, 0.06);
+  box-shadow: 0 4px 14px rgba(7, 11, 13, 0.45);
 }
 
 .ficha-identidad {
@@ -51,9 +51,9 @@
   flex: 0 0 auto;
   width: 96px;
   height: 96px;
-  border: 1px solid #9e8d65;
+  border: 1px solid var(--gold);
   border-radius: 2px;
-  background: var(--parchment-2);
+  background: var(--ink);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -78,7 +78,7 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: #f4fbf8;
   line-height: 1.15;
 }
 
@@ -89,7 +89,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-2);
+  color: var(--gold-2);
 }
 
 .ficha-meta {
@@ -124,34 +124,35 @@
 }
 
 .ficha-btn--oscuro {
-  background: var(--ink-2);
-  color: var(--parchment);
-  border: 1px solid var(--ink-2);
+  background: var(--gold);
+  color: var(--ink);
+  border: 1px solid var(--gold);
 }
 
 .ficha-btn--oscuro:hover,
 .ficha-btn--oscuro:focus-visible {
-  background: var(--ink);
-  border-color: var(--gold);
+  background: var(--gold-2);
+  border-color: var(--gold-2);
 }
 
 .ficha-btn--claro {
-  background: var(--parchment);
-  color: var(--ink);
-  border: 1px solid #8c7b56;
+  background: var(--ink);
+  color: var(--text);
+  border: 1px solid #2d434a;
 }
 
 .ficha-btn--claro:hover,
 .ficha-btn--claro:focus-visible {
-  background: var(--parchment-2);
-  border-color: var(--ink);
+  background: var(--ink-3);
+  border-color: var(--gold);
+  color: var(--gold-2);
 }
 
 .ficha-btn--eliminar:hover,
 .ficha-btn--eliminar:focus-visible {
   background: var(--blood);
-  border-color: var(--blood);
-  color: var(--parchment);
+  border-color: var(--blood-2);
+  color: #f4fbf8;
 }
 
 /* Fila superior: características + vida/resistencia */
@@ -174,8 +175,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 0.45rem 0.7rem;
-  background: var(--parchment);
-  border: 1px solid #8c7b56;
+  background: var(--ink-2);
+  border: 1px solid #2d434a;
   border-radius: 3px;
   text-align: center;
 }
@@ -196,20 +197,20 @@
   font-size: 1.65rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--ink);
+  color: #f4fbf8;
 }
 
 .ficha-stat-base {
   display: inline-block;
   min-width: 34px;
   padding: 0.15rem 0.55rem;
-  background: var(--parchment-2);
-  border: 1px solid #9e8d65;
+  background: var(--ink);
+  border: 1px solid var(--gold);
   border-radius: 999px;
   font-family: var(--font-title);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--gold-2);
 }
 
 /* Cartas de Vida y Resistencia */
@@ -223,8 +224,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: var(--parchment);
-  border: 1px solid #8c7b56;
+  background: var(--ink-2);
+  border: 1px solid #2d434a;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -232,8 +233,8 @@
 .ficha-vital-cab {
   padding: 0.55rem 0.75rem;
   text-align: center;
-  border-bottom: 1px solid #d5c7a5;
-  background: rgba(23, 17, 14, 0.03);
+  border-bottom: 1px solid #26383e;
+  background: var(--ink);
 }
 
 .ficha-vital-tit {
@@ -243,7 +244,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--gold-2);
 }
 
 .ficha-vital-valores {
@@ -274,12 +275,12 @@
   font-size: 1.55rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--ink);
+  color: #f4fbf8;
 }
 
 .ficha-vital-sep {
   font-size: 1.35rem;
-  color: var(--muted);
+  color: var(--gold);
 }
 
 /* Columnas inferiores: Habilidades e Inventario */
@@ -291,15 +292,16 @@
 }
 
 .ficha-panel {
-  background: var(--parchment);
-  border: 1px solid #c9b994;
+  background: var(--ink-2);
+  border: 1px solid #26383e;
   border-radius: 3px;
   overflow: hidden;
 }
 
 .ficha-panel__cab {
   padding: 0.85rem 1.15rem;
-  border-bottom: 1px solid #d5c7a5;
+  background: var(--ink);
+  border-bottom: 2px solid var(--blood);
 }
 
 .ficha-panel__tit {
@@ -309,7 +311,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--gold-2);
 }
 
 .ficha-lista-habilidades {
@@ -324,9 +326,10 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem 1.15rem;
-  border-bottom: 1px solid #e3d8be;
+  border-bottom: 1px solid #1e2e34;
   font-family: var(--font-body);
   font-size: 1rem;
+  color: var(--text);
 }
 
 .ficha-habilidad-item:last-child {
@@ -335,13 +338,13 @@
 
 .ficha-habilidad-badge {
   padding: 0.2rem 0.55rem;
-  border: 1px solid #9e8d65;
+  border: 1px solid var(--gold);
   border-radius: 2px;
-  background: var(--parchment-2);
+  background: var(--ink);
   font-family: var(--font-title);
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--gold-2);
 }
 
 .ficha-tabla-wrap {
@@ -356,8 +359,8 @@
 
 .ficha-tabla thead th {
   padding: 0.65rem 1.15rem;
-  background: var(--ink-2);
-  color: var(--parchment);
+  background: var(--ink);
+  color: var(--gold-2);
   font-family: var(--font-title);
   font-size: 0.68rem;
   font-weight: 700;
@@ -373,10 +376,10 @@
 
 .ficha-tabla tbody td {
   padding: 0.9rem 1.15rem;
-  border-bottom: 1px solid #e3d8be;
+  border-bottom: 1px solid #1e2e34;
   font-family: var(--font-body);
   font-size: 1rem;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .ficha-tabla tbody tr:last-child td {
@@ -406,7 +409,7 @@ body.pj-modal-abierto {
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: rgba(23, 17, 14, 0.72);
+  background: rgba(7, 11, 13, 0.78);
 }
 
 .pj-modal-backdrop[hidden] {
@@ -418,11 +421,11 @@ body.pj-modal-abierto {
   z-index: 121;
   width: 100%;
   max-width: 440px;
-  background: var(--parchment);
+  background: var(--ink-2);
   color: var(--text);
   border: 1px solid var(--gold);
   border-radius: 3px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
   overflow: hidden;
 }
 
@@ -432,9 +435,9 @@ body.pj-modal-abierto {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem 1.15rem;
-  background: var(--ink-2);
-  color: var(--parchment);
-  border-bottom: 1px solid rgba(241, 230, 205, 0.16);
+  background: var(--ink);
+  color: #f4fbf8;
+  border-bottom: 1px solid rgba(110, 242, 184, 0.16);
 }
 
 .pj-modal__titulo {
@@ -444,7 +447,7 @@ body.pj-modal-abierto {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--parchment);
+  color: #f4fbf8;
 }
 
 .pj-modal__cerrar {
@@ -452,8 +455,8 @@ body.pj-modal-abierto {
   height: 30px;
   padding: 0;
   background: transparent;
-  color: var(--parchment);
-  border: 1px solid rgba(241, 230, 205, 0.28);
+  color: var(--text);
+  border: 1px solid rgba(110, 242, 184, 0.28);
   border-radius: 2px;
   font-size: 1.15rem;
   line-height: 1;
@@ -474,7 +477,7 @@ body.pj-modal-abierto {
   margin: 0;
   font-family: var(--font-body);
   font-size: 1.05rem;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .pj-modal__pie {
@@ -483,15 +486,15 @@ body.pj-modal-abierto {
   justify-content: flex-end;
   gap: 0.65rem;
   padding: 0.85rem 1.15rem;
-  background: var(--parchment-2);
-  border-top: 1px solid #d5c7a5;
+  background: var(--ink);
+  border-top: 1px solid #26383e;
 }
 
 .pj-modal__cancelar {
   padding: 0.55rem 1rem;
-  background: var(--parchment);
-  color: var(--ink);
-  border: 1px solid #9e8d65;
+  background: var(--ink-2);
+  color: var(--text);
+  border: 1px solid #2d434a;
   border-radius: 2px;
   font-family: var(--font-title);
   font-size: 0.7rem;
@@ -504,8 +507,8 @@ body.pj-modal-abierto {
 .pj-modal__confirmar {
   padding: 0.55rem 1rem;
   background: var(--blood);
-  color: var(--parchment);
-  border: 1px solid var(--blood);
+  color: #f4fbf8;
+  border: 1px solid var(--blood-2);
   border-radius: 2px;
   font-family: var(--font-title);
   font-size: 0.7rem;
@@ -528,9 +531,9 @@ body.pj-modal-abierto {
   align-items: center;
   gap: 0.45rem;
   padding: 0.5rem 0.85rem;
-  background: var(--parchment);
-  color: var(--ink);
-  border: 1px solid #9e8d65;
+  background: var(--ink-2);
+  color: var(--gold-2);
+  border: 1px solid var(--gold);
   border-radius: 2px;
   font-family: var(--font-title);
   font-size: 0.7rem;
@@ -543,9 +546,9 @@ body.pj-modal-abierto {
 
 .ficha-volver:hover,
 .ficha-volver:focus-visible {
-  background: var(--ink-2);
-  border-color: var(--gold);
-  color: var(--parchment);
+  background: var(--gold);
+  border-color: var(--gold-2);
+  color: var(--ink);
 }
 
 @media (max-width: 1050px) {

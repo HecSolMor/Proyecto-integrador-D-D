@@ -66,7 +66,7 @@
         };
     }
 
-    var IMAGEN_POR_DEFECTO = "../IMG/personaje.svg";
+    var IMAGEN_POR_DEFECTO = "../IMG/personaje.png";
 
     function resolverRutaImagen(imagen) {
         if (!imagen) {

@@ -6,7 +6,7 @@
 /* Barra superior estilo referencia con paleta del proyecto */
 /* Migas de pan sin fondo azul por defecto */
 .pj-migas__actual {
-  color: var(--parchment);
+  color: var(--text);
   background: transparent;
   padding: 0;
 }
@@ -17,7 +17,7 @@ header.cab {
   top: 0;
   z-index: 50;
   background: var(--ink);
-  border-bottom: 1px solid rgba(241, 230, 205, .14);
+  border-bottom: 1px solid rgba(110, 242, 184, .14);
 }
 
 .cab__burger {
@@ -53,18 +53,18 @@ header.cab {
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #c9bca1;
+  color: #9cb3ad;
   padding: .5rem 0;
   border-bottom: 2px solid transparent;
   white-space: nowrap;
 }
 
 .cab__links a:hover {
-  color: var(--parchment);
+  color: #f4fbf8;
 }
 
 .cab__links a[aria-current="page"] {
-  color: var(--parchment);
+  color: var(--gold-2);
   border-bottom-color: var(--gold);
 }
 
@@ -85,7 +85,7 @@ header.cab {
   padding: 0;
   background: transparent;
   border: 0;
-  color: var(--parchment);
+  color: var(--text);
   cursor: pointer;
 }
 
@@ -98,7 +98,7 @@ header.cab {
   padding: 0 4px;
   border-radius: 999px;
   background: var(--blood-2);
-  color: var(--parchment);
+  color: #f4fbf8;
   font-family: var(--font-title);
   font-size: .62rem;
   font-weight: 700;
@@ -110,7 +110,7 @@ header.cab {
   display: inline-flex;
   align-items: center;
   gap: .55rem;
-  color: var(--parchment);
+  color: var(--text);
 }
 
 .cab__avatar {
@@ -118,7 +118,7 @@ header.cab {
   height: 28px;
   border-radius: 50%;
   background: var(--muted);
-  border: 1px solid rgba(241, 230, 205, .35);
+  border: 1px solid rgba(110, 242, 184, .35);
   display: inline-block;
 }
 
@@ -128,7 +128,7 @@ header.cab {
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--parchment);
+  color: #f4fbf8;
   white-space: nowrap;
 }
    /* ===== Banner superior con líneas cruzadas como en el wireframe ===== */
@@ -151,19 +151,19 @@ header.cab {
     linear-gradient(
       14deg,
       transparent 49.6%,
-      rgba(241, 230, 205, .14) 49.8%,
-      rgba(241, 230, 205, .14) 50.2%,
+      rgba(110, 242, 184, .12) 49.8%,
+      rgba(110, 242, 184, .12) 50.2%,
       transparent 50.4%
     ),
     linear-gradient(
       -14deg,
       transparent 49.6%,
-      rgba(241, 230, 205, .14) 49.8%,
-      rgba(241, 230, 205, .14) 50.2%,
+      rgba(110, 242, 184, .12) 49.8%,
+      rgba(110, 242, 184, .12) 50.2%,
       transparent 50.4%
     ),
-    linear-gradient(180deg, rgba(23, 17, 14, .35), rgba(23, 17, 14, .65));
-  color: var(--parchment);
+    linear-gradient(180deg, rgba(7, 11, 13, .35), rgba(7, 11, 13, .72));
+  color: var(--text);
   border-bottom: 3px solid var(--blood);
   padding: 2.35rem 0 2.1rem;
   overflow: hidden;
@@ -189,7 +189,7 @@ header.cab {
 }
 
 .pj-migas a {
-  color: var(--parchment);
+  color: var(--text);
   border-bottom: 1px solid transparent;
 }
 
@@ -205,13 +205,13 @@ header.cab {
   font-size: clamp(1.9rem, 4.2vw, 2.75rem);
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: var(--parchment);
+  color: #f4fbf8;
 }
 
 /* ===== Barra inferior al banner (contador + botón crear) ===== */
 .pj-toolbar-wrap {
   background: var(--parchment);
-  border-bottom: 1px solid #c9b88f;
+  border-bottom: 1px solid #26383e;
 }
 
 .pj-toolbar {
@@ -232,7 +232,7 @@ header.cab {
   font-size: .8rem;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--ink-2);
+  color: var(--gold-2);
 }
 
 .pj-btn-crear {
@@ -255,9 +255,9 @@ header.cab {
 .pj-aviso {
   margin-bottom: 1.25rem;
   padding: .75rem 1rem;
-  background: var(--parchment);
-  color: var(--ink);
-  border-left: 4px solid var(--blood);
+  background: rgba(158, 25, 45, .16);
+  color: #ff9aa8;
+  border-left: 4px solid var(--blood-2);
   border-radius: 3px;
 }
 
@@ -272,10 +272,10 @@ header.cab {
 .pj-card {
   display: flex;
   flex-direction: column;
-  background: var(--parchment);
+  background: var(--ink-2);
   color: var(--text);
-  border: 1px solid #c9b88f;
-  box-shadow: 0 4px 12px rgba(23, 17, 14, .08);
+  border: 1px solid #26383e;
+  box-shadow: 0 4px 12px rgba(7, 11, 13, .45);
   overflow: hidden;
 }
 
@@ -286,9 +286,9 @@ header.cab {
   gap: .85rem;
   padding: 1.05rem 1rem;
   background:
-    linear-gradient(125deg, rgba(37, 27, 22, .96), rgba(51, 37, 29, .92)),
-    var(--ink-2);
-  color: var(--parchment);
+    linear-gradient(125deg, rgba(13, 21, 24, .96), rgba(20, 33, 38, .92)),
+    var(--ink);
+  color: #f4fbf8;
   border-bottom: 2px solid var(--gold);
 }
 
@@ -320,7 +320,7 @@ header.cab {
   font-size: 1.05rem;
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: var(--parchment);
+  color: #f4fbf8;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -340,7 +340,7 @@ header.cab {
 .pj-card__cuerpo {
   flex: 1;
   padding: .95rem 1rem 1.05rem;
-  background: var(--parchment);
+  background: var(--ink-2);
   color: var(--text);
 }
 
@@ -360,7 +360,7 @@ header.cab {
   font-family: var(--font-body);
   font-size: 1.02rem;
   font-weight: 600;
-  color: var(--ink);
+  color: #f4fbf8;
 }
 
 .pj-card__campana--vacia {
@@ -373,16 +373,16 @@ header.cab {
 .pj-card__acciones {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid #c9b88f;
-  background: var(--parchment-2);
+  border-top: 1px solid #26383e;
+  background: var(--ink);
 }
 
 .pj-accion {
   padding: .65rem .35rem;
   border: 0;
-  border-right: 1px solid #c9b88f;
-  background: var(--parchment-2);
-  color: var(--ink-2);
+  border-right: 1px solid #26383e;
+  background: var(--ink);
+  color: var(--text);
   font-family: var(--font-title);
   font-size: .66rem;
   font-weight: 700;
@@ -397,13 +397,13 @@ header.cab {
 }
 
 .pj-accion:hover {
-  background: var(--ink-2);
+  background: var(--ink-3);
   color: var(--gold-2);
 }
 
 .pj-accion--eliminar:hover {
   background: var(--blood);
-  color: var(--parchment);
+  color: #f4fbf8;
 }
 
 /* ===== Tarjeta discontinua "+ CREAR PERSONAJE" ===== */
@@ -419,18 +419,18 @@ header.cab {
   min-height: 100%;
   aspect-ratio: 4 / 3;
   padding: 2rem 1.25rem;
-  background: var(--parchment);
-  color: var(--ink);
-  border: 2px dashed var(--muted);
+  background: var(--ink-2);
+  color: var(--gold-2);
+  border: 2px dashed #2d434a;
   box-shadow: none;
   text-align: center;
   transition: border-color .2s ease, background .2s ease, color .2s ease;
 }
 
 .pj-card--crear:hover {
-  border-color: var(--blood);
-  background: #fffaf0;
-  color: var(--blood);
+  border-color: var(--gold);
+  background: var(--ink-3);
+  color: #f4fbf8;
 }
 
 .pj-card__mas {
@@ -460,10 +460,10 @@ header.cab {
   margin: 1rem auto 0;
   padding: 2.25rem 1.75rem;
   text-align: center;
-  background: var(--parchment);
+  background: var(--ink-2);
   color: var(--text);
   border: 2px solid var(--gold);
-  box-shadow: 0 8px 24px rgba(23, 17, 14, .1);
+  box-shadow: 0 8px 24px rgba(7, 11, 13, .65);
 }
 
 .pj-vacio__caja h2 {
@@ -472,7 +472,7 @@ header.cab {
   font-weight: 900;
   font-size: 1.5rem;
   text-transform: uppercase;
-  color: var(--ink);
+  color: #f4fbf8;
 }
 
 .pj-vacio__texto {
@@ -488,13 +488,13 @@ header.cab {
 }
 
 .pj-btn-oscuro {
-  color: var(--ink-2);
-  border-color: var(--ink-2);
+  color: var(--gold-2);
+  border-color: var(--gold);
 }
 
 .pj-btn-oscuro:hover {
-  background: var(--ink-2);
-  color: var(--parchment);
+  background: var(--gold);
+  color: var(--ink);
 }
 
 /* ============================================================================
@@ -516,7 +516,7 @@ body.pj-modal-abierto {
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: rgba(23, 17, 14, 0.72);
+  background: rgba(7, 11, 13, 0.78);
 }
 
 .pj-modal-backdrop[hidden] {
@@ -528,11 +528,11 @@ body.pj-modal-abierto {
   z-index: 121;
   width: 100%;
   max-width: 440px;
-  background: var(--parchment);
+  background: var(--ink-2);
   color: var(--text);
   border: 1px solid var(--gold);
   border-radius: 3px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
   overflow: hidden;
 }
 
@@ -542,9 +542,9 @@ body.pj-modal-abierto {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem 1.15rem;
-  background: var(--ink-2);
-  color: var(--parchment);
-  border-bottom: 1px solid rgba(241, 230, 205, 0.16);
+  background: var(--ink);
+  color: #f4fbf8;
+  border-bottom: 1px solid rgba(110, 242, 184, 0.16);
 }
 
 .pj-modal__titulo {
@@ -554,7 +554,7 @@ body.pj-modal-abierto {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--parchment);
+  color: #f4fbf8;
 }
 
 .pj-modal__cerrar {
@@ -562,8 +562,8 @@ body.pj-modal-abierto {
   height: 30px;
   padding: 0;
   background: transparent;
-  color: var(--parchment);
-  border: 1px solid rgba(241, 230, 205, 0.28);
+  color: var(--text);
+  border: 1px solid rgba(110, 242, 184, 0.28);
   border-radius: 2px;
   font-size: 1.15rem;
   line-height: 1;
@@ -584,7 +584,7 @@ body.pj-modal-abierto {
   margin: 0 0 0.55rem;
   font-family: var(--font-body);
   font-size: 1.05rem;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .pj-modal__aviso {
@@ -600,15 +600,15 @@ body.pj-modal-abierto {
   justify-content: flex-end;
   gap: 0.65rem;
   padding: 0.85rem 1.15rem;
-  background: var(--parchment-2);
-  border-top: 1px solid #d5c7a5;
+  background: var(--ink);
+  border-top: 1px solid #26383e;
 }
 
 .pj-modal__cancelar {
   padding: 0.55rem 1rem;
-  background: var(--parchment);
-  color: var(--ink);
-  border: 1px solid #9e8d65;
+  background: var(--ink-2);
+  color: var(--text);
+  border: 1px solid #2d434a;
   border-radius: 2px;
   font-family: var(--font-title);
   font-size: 0.7rem;
@@ -620,15 +620,15 @@ body.pj-modal-abierto {
 
 .pj-modal__cancelar:hover,
 .pj-modal__cancelar:focus-visible {
-  background: var(--parchment-2);
-  border-color: var(--ink);
+  background: var(--ink-3);
+  border-color: var(--gold);
 }
 
 .pj-modal__confirmar {
   padding: 0.55rem 1rem;
   background: var(--blood);
-  color: var(--parchment);
-  border: 1px solid var(--blood);
+  color: #f4fbf8;
+  border: 1px solid var(--blood-2);
   border-radius: 2px;
   font-family: var(--font-title);
   font-size: 0.7rem;

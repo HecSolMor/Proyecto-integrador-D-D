@@ -1,4 +1,3 @@
-
 /* =========================================
    MIS CAMPAÑAS
    Colores originales de RPG Manager
@@ -6,8 +5,8 @@
 
 .campanas {
     min-height: calc(100vh - 80px);
-    background: var(--parchment, #f1e6cd);
-    color: var(--ink, #17110e);
+    background: var(--parchment, #10171a);
+    color: var(--text, #dce7e3);
     padding-bottom: 4rem;
 }
 
@@ -23,11 +22,11 @@
     overflow: hidden;
     background: linear-gradient(
         90deg,
-        rgba(23, 17, 14, .98),
-        rgba(37, 27, 22, .90),
-        rgba(51, 37, 29, .80)
+        rgba(7, 11, 13, .98),
+        rgba(13, 21, 24, .92),
+        rgba(20, 33, 38, .85)
     );
-    border-bottom: 4px solid var(--blood, #8e1b1b);
+    border-bottom: 4px solid var(--blood, #9e192d);
 }
 
 .campanas__banner::before {
@@ -38,13 +37,13 @@
         linear-gradient(
             135deg,
             transparent 49.8%,
-            rgba(207, 160, 68, .15) 50%,
+            rgba(38, 194, 129, .15) 50%,
             transparent 50.2%
         ),
         linear-gradient(
             45deg,
             transparent 49.8%,
-            rgba(207, 160, 68, .10) 50%,
+            rgba(38, 194, 129, .10) 50%,
             transparent 50.2%
         );
     pointer-events: none;
@@ -59,7 +58,7 @@
 
 .campanas__breadcrumb {
     margin: 0 0 .7rem;
-    color: var(--gold-2, #e6bf68);
+    color: var(--gold-2, #6ef2b8);
     font-family: var(--font-title, serif);
     font-size: .85rem;
     letter-spacing: .08em;
@@ -68,7 +67,7 @@
 
 .campanas__banner h1 {
     margin: 0;
-    color: var(--parchment, #f1e6cd);
+    color: #f4fbf8;
     font-family: var(--font-title, serif);
     font-size: clamp(2.2rem, 5vw, 3.5rem);
     font-weight: 700;
@@ -88,14 +87,14 @@
     justify-content: space-between;
     gap: 1.5rem;
     flex-wrap: wrap;
-    border-bottom: 1px solid rgba(37, 27, 22, .2);
+    border-bottom: 1px solid #26383e;
 }
 
 .campanas__filtros {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    border: 2px solid var(--ink2, #251b16);
+    border: 2px solid var(--gold, #26c281);
     border-radius: 4px;
     overflow: hidden;
 }
@@ -103,9 +102,9 @@
 .campanas__filtro {
     padding: .8rem 1.2rem;
     border: none;
-    border-right: 1px solid rgba(37, 27, 22, .25);
-    background: var(--parchment, #f1e6cd);
-    color: var(--ink, #17110e);
+    border-right: 1px solid #26383e;
+    background: var(--ink-2, #0d1518);
+    color: var(--text, #dce7e3);
     font-family: var(--font-title, serif);
     font-size: .8rem;
     font-weight: 700;
@@ -118,19 +117,20 @@
 }
 
 .campanas__filtro:hover {
-    background: var(--parchment-2, #e6d6b3);
+    background: var(--parchment-2, #172226);
+    color: var(--gold-2, #6ef2b8);
 }
 
 .campanas__filtro.activo {
-    background: var(--blood, #8e1b1b);
-    color: var(--parchment, #f1e6cd);
+    background: var(--gold, #26c281);
+    color: var(--ink, #070b0d);
 }
 
 .campanas__ocultar {
     display: flex;
     align-items: center;
     gap: .6rem;
-    color: var(--ink2, #251b16);
+    color: var(--muted, #869b95);
     font-size: .95rem;
     cursor: pointer;
 }
@@ -138,7 +138,7 @@
 .campanas__ocultar input {
     width: 1.2rem;
     height: 1.2rem;
-    accent-color: var(--blood, #8e1b1b);
+    accent-color: var(--gold, #26c281);
     cursor: pointer;
 }
 
@@ -155,22 +155,22 @@
     flex-shrink: 0;
     min-height: 44px;
     padding: 12px 22px;
-    background: #8e1b1b;
-    color: #f1e6cd;
-    border: 2px solid #cfa044;
+    background: #9e192d;
+    color: #f4fbf8;
+    border: 2px solid #26c281;
     border-radius: 6px;
     font-family: inherit;
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 3px 8px rgba(23, 17, 14, .2);
+    box-shadow: 0 3px 8px rgba(7, 11, 13, .45);
     transition: all .2s ease;
 }
 
 #crearCampana.campanas__crear:hover {
-    background: #33251d;
-    color: #e6bf68;
-    border-color: #e6bf68;
+    background: #142126;
+    color: #6ef2b8;
+    border-color: #6ef2b8;
     transform: translateY(-2px);
 }
 
@@ -184,8 +184,8 @@
     margin: 1.5rem auto 0;
     padding: 1.5rem;
     box-sizing: border-box;
-    background: rgba(230, 214, 179, .55);
-    border: 1px solid rgba(37, 27, 22, .15);
+    background: rgba(23, 34, 38, .65);
+    border: 1px solid #26383e;
 }
 
 .campanas__lista {
@@ -200,7 +200,7 @@
     grid-column: 1 / -1;
     padding: 2rem;
     text-align: center;
-    color: var(--ink2, #251b16);
+    color: var(--muted, #869b95);
     font-family: var(--font-title, serif);
 }
 
@@ -214,15 +214,15 @@
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    background: var(--parchment, #f1e6cd);
-    border: 2px solid var(--gold, #cfa044);
-    box-shadow: 0 4px 10px rgba(23, 17, 14, .15);
+    background: var(--ink-2, #0d1518);
+    border: 2px solid var(--gold, #26c281);
+    box-shadow: 0 4px 10px rgba(7, 11, 13, .45);
     transition: transform .2s, box-shadow .2s;
 }
 
 .campana-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 18px rgba(23, 17, 14, .2);
+    box-shadow: 0 8px 18px rgba(7, 11, 13, .65);
 }
 
 .campana-card__cabecera {
@@ -234,11 +234,11 @@
     background:
         linear-gradient(
             0deg,
-            rgba(23, 17, 14, .98),
-            rgba(37, 27, 22, .35)
+            rgba(7, 11, 13, .98),
+            rgba(20, 33, 38, .45)
         ),
-        var(--ink3, #33251d);
-    border-bottom: 3px solid var(--gold, #cfa044);
+        var(--ink-3, #142126);
+    border-bottom: 3px solid var(--gold, #26c281);
 }
 
 .campana-card__titulo {
@@ -250,7 +250,7 @@
 
 .campana-card__titulo h2 {
     margin: 0;
-    color: var(--parchment, #f1e6cd);
+    color: #f4fbf8;
     font-family: var(--font-title, serif);
     font-size: 1.15rem;
     text-transform: uppercase;
@@ -259,8 +259,8 @@
 .campana-card__estado {
     flex-shrink: 0;
     padding: .35rem .7rem;
-    background: var(--gold, #cfa044);
-    color: var(--ink, #17110e);
+    background: var(--gold, #26c281);
+    color: var(--ink, #070b0d);
     font-size: .7rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -268,13 +268,13 @@
 }
 
 .campana-card__estado--activa {
-    background: #536b32;
-    color: white;
+    background: #1b6b4f;
+    color: #f4fbf8;
 }
 
 .campana-card__estado--terminada {
-    background: #62574c;
-    color: var(--parchment, #f1e6cd);
+    background: #283c42;
+    color: var(--text, #dce7e3);
 }
 
 /* =========================================
@@ -294,13 +294,13 @@
     align-items: center;
     gap: .6rem;
     margin: 0;
-    color: var(--ink2, #251b16);
+    color: var(--text, #dce7e3);
     font-size: .95rem;
     line-height: 1.7;
 }
 
 .campana-card__dato strong {
-    color: var(--ink, #17110e);
+    color: var(--gold-2, #6ef2b8);
 }
 
 /* =========================================
@@ -312,13 +312,13 @@
     flex-direction: column;
     gap: .4rem;
     padding-top: .5rem;
-    border-top: 1px solid rgba(37, 27, 22, .2);
+    border-top: 1px solid #26383e;
 }
 
 .campana-card__personajes p {
     margin: 0;
     font-size: .85rem;
-    color: var(--ink2, #251b16);
+    color: var(--muted, #869b95);
 }
 
 /* =========================================
@@ -329,10 +329,10 @@
     width: 100%;
     margin-top: auto;
     padding: .85rem 1rem;
-    border: 2px solid var(--blood, #8e1b1b);
+    border: 2px solid var(--blood, #9e192d);
     border-radius: 3px;
-    background: var(--blood, #8e1b1b);
-    color: var(--parchment, #f1e6cd);
+    background: var(--blood, #9e192d);
+    color: #f4fbf8;
     font-family: var(--font-title, serif);
     font-weight: 700;
     font-size: .85rem;
@@ -342,7 +342,7 @@
 
 .campana-card__salir:hover {
     background: transparent;
-    color: var(--blood, #8e1b1b);
+    color: #ff6b81;
 }
 
 /* =========================================
@@ -390,7 +390,7 @@
 
     .campanas__filtro {
         border-right: none;
-        border-bottom: 1px solid rgba(37, 27, 22, .2);
+        border-bottom: 1px solid #26383e;
     }
 
     .campanas__filtro:last-child {
@@ -413,9 +413,8 @@
     padding: 1rem;
     background: linear-gradient(
         0deg,
-        rgba(23, 17, 14, .98),
-        rgba(37, 27, 22, .85)
+        rgba(7, 11, 13, .98),
+        rgba(20, 33, 38, .88)
     );
 }
 }
-

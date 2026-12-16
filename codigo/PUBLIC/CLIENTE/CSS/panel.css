@@ -12,8 +12,8 @@
   list-style: none;
   margin: 0 0 1rem;
   padding: 0;
-  background: #fffaf0;
-  border: 1px solid #c9b88f;
+  background: var(--ink-2);
+  border: 1px solid #26383e;
 }
 .partidas-lista .aviso-vacio { border: 0; }
 
@@ -24,13 +24,13 @@
   gap: 1rem;
   padding: .75rem 1rem;
 }
-.partida-fila + .partida-fila { border-top: 1px solid #e0d2b0; }
+.partida-fila + .partida-fila { border-top: 1px solid #1e2e34; }
 
 .fecha-bloque {
   width: 3.6rem;
   text-align: center;
-  border: 2px solid var(--ink);
-  background: #fffaf0;
+  border: 2px solid var(--gold);
+  background: var(--ink-2);
 }
 .fecha-bloque span {
   display: block;
@@ -40,17 +40,18 @@
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--parchment);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--gold);
 }
 .fecha-bloque strong {
   display: block;
   font-family: var(--font-title);
   font-size: 1.5rem;
   line-height: 1.6;
+  color: #f4fbf8;
 }
 
-.partida-fila__info strong { display: block; font-size: 1.1rem; }
+.partida-fila__info strong { display: block; font-size: 1.1rem; color: #f4fbf8; }
 .partida-fila__info span { color: var(--muted); }
 
 /* ===== Mis personajes: 3 tarjetas con «Ver» y «PDF» ===== */
@@ -64,9 +65,9 @@
 .panel-lista { list-style: none; margin: 0 0 1rem; padding: 0; }
 .panel-lista > li { padding: .75rem 0; }
 .panel-lista > li:first-child { padding-top: 0; }
-.panel-lista > li + li { border-top: 1px solid #e0d2b0; }
+.panel-lista > li + li { border-top: 1px solid #1e2e34; }
 .panel-lista__titulo { display: block; font-weight: 700; color: var(--text); }
-.panel-lista__titulo:hover { color: var(--blood); }
+.panel-lista__titulo:hover { color: var(--gold-2); }
 .panel-lista__nota { display: block; font-size: .95rem; color: var(--muted); }
 .panel-aviso p { margin: 0 0 .2rem; }
 .panel-aviso .btn { margin-top: .6rem; }
@@ -77,10 +78,10 @@
   margin: 0 auto;
   padding: 2.5rem 2rem;
   text-align: center;
-  background: #fffaf0;
-  border: 2px dashed #c9b88f;
+  background: var(--ink-2);
+  border: 2px dashed #2d434a;
 }
-.primera-aventura h2 { font-size: 1.4rem; letter-spacing: .04em; text-transform: uppercase; }
+.primera-aventura h2 { font-size: 1.4rem; letter-spacing: .04em; text-transform: uppercase; color: #f4fbf8; }
 .primera-aventura > p { color: var(--muted); }
 
 .pasos-inicio {
@@ -99,7 +100,7 @@
   gap: 1rem;
   padding: .75rem 0;
 }
-.pasos-inicio li + li { border-top: 1px solid #e0d2b0; }
+.pasos-inicio li + li { border-top: 1px solid #1e2e34; }
 .pasos-inicio li::before {
   content: counter(paso);
   display: grid;
@@ -108,7 +109,8 @@
   height: 2rem;
   font-family: var(--font-title);
   font-weight: 700;
-  border: 2px solid var(--ink);
+  color: var(--gold-2);
+  border: 2px solid var(--gold);
   border-radius: 50%;
 }
 
@@ -125,9 +127,9 @@
   gap: .4rem;
   padding: 1.3rem 1.4rem 1.4rem;
   background: var(--ink-2);
-  color: var(--parchment);
+  color: var(--text);
   border: 2px solid var(--gold);
-  outline: 1px solid var(--ink-2);
+  outline: 1px solid var(--ink);
   outline-offset: 4px;
   transition: transform .15s, background .15s;
 }
@@ -140,7 +142,7 @@
   text-transform: uppercase;
   color: var(--gold-2);
 }
-.accion__texto { font-size: 1rem; line-height: 1.4; color: #d8c9a8; }
+.accion__texto { font-size: 1rem; line-height: 1.4; color: var(--muted); }
 
 @media (max-width: 900px) {
   .panel-pjs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
