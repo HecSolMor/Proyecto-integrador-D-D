@@ -643,7 +643,6 @@ body.pj-modal-abierto {
   background: var(--blood-2);
 }
 
-
 /* ===== Responsive ===== */
 @media (max-width: 1080px) {
   .pj-grid {

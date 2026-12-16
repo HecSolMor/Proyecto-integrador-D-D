@@ -200,21 +200,6 @@
 
         return refsModal;
 
-        refsModal = {
-            abrir: function (datosPersonaje, eraEdicion) {
-                personajePendienteGuardar = {
-                    datos: datosPersonaje,
-                    eraEdicion: eraEdicion
-                };
-                var nombrePj = (datosPersonaje && datosPersonaje.name) ? datosPersonaje.name : "este personaje";
-                titulo.textContent = "¿GUARDAR A " + nombrePj + "?";
-                backdrop.hidden = false;
-                document.body.classList.add("pj-modal-abierto");
-                btnCancelar.focus();
-            }
-        };
-
-        return refsModalGuardar;
     }
 
     function crearTarjetaPersonaje(personaje) {
@@ -364,10 +349,7 @@
             showJSON(personaje);
             return;
         }
-        alert(
-            personaje.name + " (Nv " + personaje.level + " · " + personaje.race + " · " + personaje.class + ")\n" +
-            "PV: " + personaje.hp_current + "/" + personaje.hp_max + " · Resistencia: " + personaje.resistance
-        );
+        window.location.href = "personaje-ficha.html?id=" + encodeURIComponent(personaje.id_character);
     }
 
     function accionEditar(personaje) {
