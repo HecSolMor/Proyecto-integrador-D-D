@@ -1,5 +1,6 @@
 // ============================================================================
 // forms.js - Validación con Constraint Validation API, errores, formToJSON y showJSON
+// Frente C · Personajes + JS común
 // ============================================================================
 
 // Limpia los mensajes de error anteriores dentro del formulario
@@ -61,13 +62,16 @@ function showErrors(form, errores) {
         var idx = 0;
         for (idx = 0; idx < errores.length; idx++) {
             var item = errores[idx];
+            if (!item) {
+                continue;
+            }
             var campoRef = item.campo ? form.elements[item.campo] : null;
             if (campoRef && campoRef.nodeType) {
                 campoRef.classList.add("campo-invalido");
                 campoRef.setAttribute("aria-invalid", "true");
             }
             var contenedorArr = obtenerContenedorError(form, campoRef, "error-campo");
-            contenedorArr.textContent = item.mensaje;
+            contenedorArr.textContent = item.mensaje || "Campo no válido.";
         }
         return;
     }
@@ -109,6 +113,15 @@ function mensajePorValidity(campo) {
     if (v.valueMissing) {
         return etiqueta + " es obligatorio.";
     }
+    if (v.typeMismatch) {
+        if (campo.type === "email") {
+            return "Introduce un correo electrónico válido.";
+        }
+        if (campo.type === "url") {
+            return "Introduce una URL válida.";
+        }
+        return etiqueta + " tiene un tipo de dato no válido.";
+    }
     if (v.tooShort) {
         return etiqueta + " debe tener al menos " + campo.minLength + " caracteres.";
     }
@@ -127,15 +140,6 @@ function mensajePorValidity(campo) {
     if (v.patternMismatch) {
         return campo.dataset.patternMsg || (etiqueta + " no tiene un formato válido.");
     }
-    if (v.typeMismatch) {
-        if (campo.type === "email") {
-            return "Introduce un correo electrónico válido.";
-        }
-        if (campo.type === "url") {
-            return "Introduce una URL válida.";
-        }
-        return etiqueta + " tiene un tipo de dato no válido.";
-    }
     if (v.badInput) {
         return "Introduce un valor válido en " + etiqueta + ".";
     }
@@ -146,6 +150,10 @@ function mensajePorValidity(campo) {
 // Valida reglas HTML (required, min, max, pattern, maxlength...) con input.validity
 // y añade reglas cruzadas (por ejemplo, PV actuales <= PV máximos)
 function validateForm(form) {
+    if (!form) {
+        return false;
+    }
+
     clearErrors(form);
 
     var errores = {};
@@ -157,8 +165,8 @@ function validateForm(form) {
         var campo = elementos[i];
         var tag = campo.tagName;
 
-        // Ignoramos botones y elementos sin nombre
-        if (!campo.name || tag === "BUTTON" || tag === "FIELDSET") {
+        // Ignoramos botones, fieldsets, deshabilitados y elementos sin nombre
+        if (!campo.name || campo.disabled || tag === "BUTTON" || tag === "FIELDSET") {
             continue;
         }
 
@@ -169,7 +177,6 @@ function validateForm(form) {
     }
 
     // Reglas cruzadas específicas (ej. PV actuales <= PV máximos)
-    // Soporta nombres habituales como hp_current / hp_max o pv_actuales / pv_maximos
     var pvActualCampo = form.elements["hp_current"] || form.elements["pv_actuales"];
     var pvMaxCampo = form.elements["hp_max"] || form.elements["pv_maximos"];
 
@@ -194,22 +201,38 @@ function validateForm(form) {
 
 // Convierte los datos del formulario en un objeto, convirtiendo valores numéricos
 function formToJSON(form) {
+    if (!form) {
+        return {};
+    }
+
     var formData = new FormData(form);
     var resultado = {};
 
     formData.forEach(function (valor, clave) {
         var campo = form.elements[clave];
         var esCampoNumerico = campo && (campo.type === "number" || campo.dataset.type === "number");
+        var valorConvertido = valor;
 
-        if (esCampoNumerico) {
+        if (valor instanceof File) {
+            valorConvertido = valor.name;
+        } else if (esCampoNumerico) {
             if (valor === "") {
-                resultado[clave] = null;
+                valorConvertido = null;
             } else {
                 var numero = Number(valor);
-                resultado[clave] = Number.isNaN(numero) ? valor : numero;
+                valorConvertido = Number.isNaN(numero) ? valor : numero;
             }
+        } else if (typeof valor === "string" && valor.trim() !== "" && !Number.isNaN(Number(valor))) {
+            valorConvertido = Number(valor);
+        }
+
+        if (Object.prototype.hasOwnProperty.call(resultado, clave)) {
+            if (!Array.isArray(resultado[clave])) {
+                resultado[clave] = [resultado[clave]];
+            }
+            resultado[clave].push(valorConvertido);
         } else {
-            resultado[clave] = valor;
+            resultado[clave] = valorConvertido;
         }
     });
 
@@ -218,5 +241,14 @@ function formToJSON(form) {
 
 // Muestra el objeto convertido a JSON formateado mediante alert()
 function showJSON(data) {
+    if (typeof data === "string") {
+        try {
+            alert(JSON.stringify(JSON.parse(data), null, 2));
+            return;
+        } catch (e) {
+            alert(data);
+            return;
+        }
+    }
     alert(JSON.stringify(data, null, 2));
 }
