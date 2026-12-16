@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear personaje - RPG Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+  <link rel="stylesheet" href="../CSS/responsive.css">
+  <link rel="stylesheet" href="../CSS/personaje-form.css">
+</head>
+<body class="wizard-pj sesion-pendiente" data-role="player">
+
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- cabecera.js monta aquí el <header class="cab"> -->
+
+  <main id="contenido" class="wizard-pj__main">
+
+    <!-- Sub-barra superior del asistente (08.1 - 08.3) -->
+    <div class="wizard-top">
+      <div class="wizard-top__inner">
+        <span id="wizard-modo-etiqueta" class="wizard-top__titulo">NUEVO PERSONAJE</span>
+
+        <nav class="stepper" aria-label="Pasos del formulario">
+          <button type="button" class="stepper__item is-current" data-step-tab="1">
+            <span class="stepper__badge" data-step-badge="1">1</span>
+            <span>DATOS BÁSICOS</span>
+          </button>
+          <span class="stepper__sep" aria-hidden="true">—</span>
+          <button type="button" class="stepper__item" data-step-tab="2">
+            <span class="stepper__badge" data-step-badge="2">2</span>
+            <span>CARACTERÍSTICAS</span>
+          </button>
+          <span class="stepper__sep" aria-hidden="true">—</span>
+          <button type="button" class="stepper__item" data-step-tab="3">
+            <span class="stepper__badge" data-step-badge="3">3</span>
+            <span>HABILIDADES E INVENTARIO</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="wizard-pj__wrap">
+      <div id="wizard-mensajes-error" class="wizard-alerta wizard-alerta--error" role="alert" aria-live="assertive" hidden></div>
+      <div id="wizard-mensajes-info" class="wizard-alerta wizard-alerta--info" role="status" aria-live="polite" hidden></div>
+
+      <form id="wizard-personaje-form" class="wizard-card" novalidate>
+
+        <!-- PASO 1 (08.1): DATOS BÁSICOS + VIDA Y RESISTENCIA -->
+        <fieldset class="wizard-step" data-step-panel="1">
+          <legend class="sr-only">Paso 1: Datos básicos, vida y resistencia</legend>
+
+          <h2 class="wizard-h2">DATOS BÁSICOS</h2>
+          <hr class="wizard-regla">
+
+          <div class="paso1-grid">
+            <label class="drop-retrato" for="campo-retrato">
+              <input type="file" id="campo-retrato" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+              <span class="drop-retrato__cuadro" aria-hidden="true"></span>
+              <span class="drop-retrato__accion">SUBIR IMAGEN</span>
+              <span id="texto-archivo-retrato" class="drop-retrato__meta">JPG, PNG o WEBP · máx. 2 MB</span>
+            </label>
+
+            <div class="paso1-campos">
+              <div class="campo">
+                <label for="campo-nombre">NOMBRE *</label>
+                <input type="text" id="campo-nombre" maxlength="40" placeholder="Aelar">
+              </div>
+
+              <div class="paso1-fila-2">
+                <div class="campo">
+                  <label for="campo-raza">RAZA *</label>
+                  <input type="text" id="campo-raza" placeholder="Elfa">
+                </div>
+                <div class="campo">
+                  <label for="campo-clase">CLASE *</label>
+                  <input type="text" id="campo-clase" placeholder="Pícara">
+                </div>
+              </div>
+
+              <div class="paso1-fila-nivel">
+                <div class="campo campo--corto">
+                  <label for="campo-nivel">NIVEL *</label>
+                  <input type="number" id="campo-nivel" min="1" max="20" step="1" value="1">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="wizard-h2 wizard-h2--separado">VIDA Y RESISTENCIA</h2>
+          <hr class="wizard-regla">
+
+          <div class="paso1-vitales">
+            <div class="campo">
+              <label for="campo-vida-max">VIDA MÁXIMA *</label>
+              <input type="number" id="campo-vida-max" min="1" step="1" value="40">
+            </div>
+
+            <div class="campo">
+              <label for="campo-resistencia-max">RESISTENCIA MÁXIMA *</label>
+              <input type="number" id="campo-resistencia-max" step="1" value="20">
+            </div>
+
+            <div class="campo">
+              <label for="campo-vida-actual">PV ACTUALES *</label>
+              <input type="number" id="campo-vida-actual" min="0" step="1" value="40">
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- PASO 2 (08.2): CARACTERÍSTICAS -->
+        <fieldset class="wizard-step" data-step-panel="2" hidden>
+          <legend class="sr-only">Paso 2: Características</legend>
+
+          <h2 class="wizard-h2">CARACTERÍSTICAS</h2>
+          <p class="wizard-sub">Escribe la puntuación de cada característica; el modificador se calcula solo.</p>
+          <hr class="wizard-regla">
+
+          <div id="rejilla-caracteristicas" class="stats-tira"></div>
+
+          <div class="guia-aviso">
+            <span>¿No sabes qué poner? La guía explica qué es cada característica.</span>
+            <a href="construccion.html?seccion=Aprender%20a%20jugar" class="guia-aviso__enlace">APRENDER A JUGAR →</a>
+          </div>
+        </fieldset>
+
+        <!-- PASO 3 (08.3): HABILIDADES E INVENTARIO (+ MODIFICADORES) -->
+        <fieldset class="wizard-step" data-step-panel="3" hidden>
+          <legend class="sr-only">Paso 3: Habilidades e inventario</legend>
+
+          <div class="paso3-columnas">
+            <section class="bloque-lista" aria-labelledby="tit-habilidades">
+              <h2 id="tit-habilidades" class="bloque-lista__tit">HABILIDADES</h2>
+              <div id="filas-habilidades" class="bloque-lista__filas"></div>
+              <button type="button" id="btn-anadir-habilidad" class="enlace-anadir">+ AÑADIR HABILIDAD</button>
+            </section>
+
+            <section class="bloque-lista" aria-labelledby="tit-inventario">
+              <h2 id="tit-inventario" class="bloque-lista__tit">INVENTARIO</h2>
+              <div id="filas-inventario" class="bloque-lista__filas"></div>
+              <button type="button" id="btn-anadir-objeto" class="enlace-anadir">+ AÑADIR OBJETO</button>
+            </section>
+          </div>
+        </fieldset>
+
+        <!-- Barra inferior compartida por los 3 pasos -->
+        <footer class="wizard-pie">
+          <div class="wizard-pie__izq">
+            <a href="personajes.html" id="btn-cancelar-wizard" class="btn-wf btn-wf--claro">CANCELAR</a>
+            <button type="button" id="btn-paso-anterior" class="btn-wf btn-wf--claro" hidden>← ANTERIOR</button>
+          </div>
+
+          <div class="wizard-pie__der">
+            <button type="button" id="btn-paso-siguiente" class="btn-wf btn-wf--oscuro">SIGUIENTE: CARACTERÍSTICAS →</button>
+            <button type="submit" id="btn-guardar-personaje" class="btn-wf btn-wf--oscuro" hidden>GUARDAR PERSONAJE</button>
+          </div>
+        </footer>
+
+      </form>
+    </div>
+  </main>
+
+  <script src="../JS/api.js"></script>
+  <script src="../JS/cabecera.js"></script>
+  <script src="../JS/character-form.js"></script>
+</body>
+</html>

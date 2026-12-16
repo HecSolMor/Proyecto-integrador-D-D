@@ -1,11 +1,12 @@
 // ============================================================================
 // characters.js - Listado de personajes del jugador (Wireframe 06 / Frente C)
-// Lee el mock JSON, crea las tarjetas por DOM, gestiona estado vacío V2
-// y conecta las acciones Ver, Editar, PDF y Eliminar.
+// Lee sessionStorage (o characters.json), crea las tarjetas por DOM,
+// gestiona estado vacío y usa el modal M1 al eliminar.
 // ============================================================================
 
 (function () {
     var RUTA_MOCK_PERSONAJES = "../../../MOCK/characters.json";
+    var CLAVE_STORAGE_PERSONAJES = "rpg_personajes_sesion_v1";
     var IMAGEN_POR_DEFECTO = "../IMG/characters/default.png";
 
     var contenedorGrid = document.getElementById("listado-personajes");
@@ -16,6 +17,9 @@
 
     var personajesActuales = [];
     var usuarioActual = null;
+    var personajePendienteEliminar = null;
+    var elementoDisparadorModal = null;
+    var refsModal = null;
 
     function mostrarAviso(texto) {
         if (!cajaAviso) {
@@ -40,8 +44,12 @@
 
     function actualizarVistaVacia() {
         var tienePersonajes = personajesActuales.length > 0;
-        contenedorGrid.hidden = !tienePersonajes;
-        seccionVacio.hidden = tienePersonajes;
+        if (contenedorGrid) {
+            contenedorGrid.hidden = !tienePersonajes;
+        }
+        if (seccionVacio) {
+            seccionVacio.hidden = tienePersonajes;
+        }
         actualizarContador();
     }
 
@@ -58,12 +66,162 @@
         };
     }
 
+    function resolverRutaImagen(imagen) {
+        if (!imagen) {
+            return IMAGEN_POR_DEFECTO;
+        }
+        var str = String(imagen);
+        if (str.indexOf("/") !== -1 || str.indexOf("data:") === 0 || str.indexOf("http") === 0) {
+            return str;
+        }
+        return "../IMG/characters/" + str;
+    }
+
+    // ===== Modal M1 de confirmación =====
+    function construirModalConfirmacion() {
+        if (refsModal) {
+            return refsModal;
+        }
+
+        var backdrop = document.createElement("div");
+        backdrop.className = "pj-modal-backdrop";
+        backdrop.hidden = true;
+        backdrop.setAttribute("role", "dialog");
+        backdrop.setAttribute("aria-modal", "true");
+        backdrop.setAttribute("aria-labelledby", "pj-modal-titulo");
+
+        var dialog = document.createElement("div");
+        dialog.className = "pj-modal";
+
+        var cabecera = document.createElement("div");
+        cabecera.className = "pj-modal__cab";
+
+        var titulo = document.createElement("h2");
+        titulo.id = "pj-modal-titulo";
+        titulo.className = "pj-modal__titulo";
+        titulo.textContent = "ELIMINAR PERSONAJE";
+
+        var btnCerrar = document.createElement("button");
+        btnCerrar.type = "button";
+        btnCerrar.className = "pj-modal__cerrar";
+        btnCerrar.setAttribute("aria-label", "Cerrar ventana");
+        btnCerrar.textContent = "×";
+
+        cabecera.appendChild(titulo);
+        cabecera.appendChild(btnCerrar);
+
+        var cuerpo = document.createElement("div");
+        cuerpo.className = "pj-modal__cuerpo";
+
+        var mensaje = document.createElement("p");
+        mensaje.className = "pj-modal__texto";
+
+        cuerpo.appendChild(mensaje);
+
+        var pie = document.createElement("div");
+        pie.className = "pj-modal__pie";
+
+        var btnCancelar = document.createElement("button");
+        btnCancelar.type = "button";
+        btnCancelar.className = "btn btn--parchment pj-modal__cancelar";
+        btnCancelar.textContent = "CANCELAR";
+
+        var btnConfirmar = document.createElement("button");
+        btnConfirmar.type = "button";
+        btnConfirmar.className = "pj-modal__confirmar";
+        btnConfirmar.textContent = "ELIMINAR PERSONAJE";
+
+        pie.appendChild(btnCancelar);
+        pie.appendChild(btnConfirmar);
+
+        dialog.appendChild(cabecera);
+        dialog.appendChild(cuerpo);
+        dialog.appendChild(pie);
+        backdrop.appendChild(dialog);
+        document.body.appendChild(backdrop);
+
+        function cerrarModal() {
+            backdrop.hidden = true;
+            document.body.classList.remove("pj-modal-abierto");
+            personajePendienteEliminar = null;
+            if (elementoDisparadorModal && typeof elementoDisparadorModal.focus === "function") {
+                elementoDisparadorModal.focus();
+            }
+            elementoDisparadorModal = null;
+        }
+
+        function confirmarBorrado() {
+            if (!personajePendienteEliminar) {
+                cerrarModal();
+                return;
+            }
+            var objetivo = personajePendienteEliminar;
+            var idObjetivo = objetivo.id_character;
+
+            cerrarModal();
+
+            if (typeof showJSON === "function") {
+                showJSON({ id: idObjetivo });
+            }
+
+            eliminarPersonajeDefinitivamente(objetivo);
+        }
+
+        btnCerrar.addEventListener("click", cerrarModal);
+        btnCancelar.addEventListener("click", cerrarModal);
+        btnConfirmar.addEventListener("click", confirmarBorrado);
+
+        backdrop.addEventListener("click", function (evento) {
+            if (evento.target === backdrop) {
+                cerrarModal();
+            }
+        });
+
+        document.addEventListener("keydown", function (evento) {
+            if (!backdrop.hidden && evento.key === "Escape") {
+                cerrarModal();
+            }
+        });
+
+        refsModal = {
+            abrir: function (personaje, disparador) {
+                var nombrePj = (personaje && personaje.name) ? personaje.name : "este personaje";
+                personajePendienteEliminar = personaje || null;
+                elementoDisparadorModal = disparador || null;
+                titulo.textContent = "¿ELIMINAR A " + nombrePj + "?";
+                mensaje.innerHTML = "Se borrara su ficha, su imagen y su inventario. <b>Esta accion no se puede deshacer</b>";
+                backdrop.hidden = false;
+                document.body.classList.add("pj-modal-abierto");
+                if (btnCancelar && typeof btnCancelar.focus === "function") {
+                    btnCancelar.focus();
+                }
+            }
+        };
+
+        return refsModal;
+
+        refsModal = {
+            abrir: function (datosPersonaje, eraEdicion) {
+                personajePendienteGuardar = {
+                    datos: datosPersonaje,
+                    eraEdicion: eraEdicion
+                };
+                var nombrePj = (datosPersonaje && datosPersonaje.name) ? datosPersonaje.name : "este personaje";
+                titulo.textContent = "¿GUARDAR A " + nombrePj + "?";
+                backdrop.hidden = false;
+                document.body.classList.add("pj-modal-abierto");
+                btnCancelar.focus();
+            }
+        };
+
+        return refsModalGuardar;
+    }
+
     function crearTarjetaPersonaje(personaje) {
         var article = document.createElement("article");
         article.className = "pj-card";
         article.dataset.id = personaje.id_character;
 
-        // Cabecera oscura: avatar + nombre + NV · RAZA · CLASE
         var cab = document.createElement("div");
         cab.className = "pj-card__cab";
 
@@ -72,7 +230,7 @@
 
         var img = document.createElement("img");
         img.className = "pj-card__avatar";
-        img.src = personaje.image || IMAGEN_POR_DEFECTO;
+        img.src = resolverRutaImagen(personaje.image);
         img.alt = "Retrato de " + (personaje.name || "personaje");
         img.loading = "lazy";
         img.addEventListener("error", function () {
@@ -104,7 +262,6 @@
         cab.appendChild(avatarWrap);
         cab.appendChild(identidad);
 
-        // Cuerpo de campaña
         var cuerpo = document.createElement("div");
         cuerpo.className = "pj-card__cuerpo";
 
@@ -120,7 +277,6 @@
         cuerpo.appendChild(etiqueta);
         cuerpo.appendChild(campana);
 
-        // Fila inferior: VER / EDITAR / PDF / ELIMINAR
         var acciones = document.createElement("div");
         acciones.className = "pj-card__acciones";
 
@@ -153,7 +309,7 @@
         btnEliminar.className = "pj-accion pj-accion--eliminar";
         btnEliminar.textContent = "Eliminar";
         btnEliminar.addEventListener("click", function () {
-            accionEliminar(personaje);
+            accionEliminar(personaje, btnEliminar);
         });
 
         acciones.appendChild(btnVer);
@@ -171,7 +327,7 @@
     function crearTarjetaCrear() {
         var enlace = document.createElement("a");
         enlace.className = "pj-card--crear";
-        enlace.href = "construccion.html?seccion=" + encodeURIComponent("Crear personaje");
+        enlace.href = "personaje-form.html";
 
         var signo = document.createElement("span");
         signo.className = "pj-card__mas";
@@ -196,8 +352,9 @@
             contenedorGrid.appendChild(crearTarjetaPersonaje(personajesActuales[i]));
         }
 
-        // Cuadrado grande "+ CREAR PERSONAJE" siempre al final del grid
-        contenedorGrid.appendChild(crearTarjetaCrear());
+        if (personajesActuales.length > 0) {
+            contenedorGrid.appendChild(crearTarjetaCrear());
+        }
 
         actualizarVistaVacia();
     }
@@ -214,8 +371,7 @@
     }
 
     function accionEditar(personaje) {
-        window.location.href = "construccion.html?seccion=" +
-            encodeURIComponent("Editar personaje (" + personaje.name + ")");
+        window.location.href = "personaje-form.html?id=" + encodeURIComponent(personaje.id_character);
     }
 
     function accionPdf(personaje) {
@@ -223,22 +379,67 @@
             encodeURIComponent("Exportar PDF (" + personaje.name + ")");
     }
 
-    function accionEliminar(personaje) {
-        var ok = confirm("¿Seguro que quieres eliminar a \"" + personaje.name + "\"?");
-        if (!ok) {
-            return;
-        }
-
+    function eliminarPersonajeDefinitivamente(personaje) {
         personajesActuales = personajesActuales.filter(function (item) {
             return item.id_character !== personaje.id_character;
         });
+
+        try {
+            var guardadaRaw = sessionStorage.getItem(CLAVE_STORAGE_PERSONAJES);
+            if (guardadaRaw) {
+                var listaGuardada = JSON.parse(guardadaRaw);
+                if (Array.isArray(listaGuardada)) {
+                    var filtrada = listaGuardada.filter(function (item) {
+                        return item.id_character !== personaje.id_character;
+                    });
+                    sessionStorage.setItem(CLAVE_STORAGE_PERSONAJES, JSON.stringify(filtrada));
+                }
+            }
+        } catch (e) {
+            // Ignorar error de storage
+        }
 
         renderizarListado();
         mostrarAviso("Se ha eliminado a \"" + personaje.name + "\" de la vista actual.");
     }
 
-    function cargarMockPersonajes() {
+    function accionEliminar(personaje, disparador) {
+        var modal = construirModalConfirmacion();
+        modal.abrir(personaje, disparador);
+    }
+
+    function aplicarLista(lista) {
+        var arraySeguro = Array.isArray(lista) ? lista : [];
+        if (usuarioActual && usuarioActual.id !== undefined) {
+            var propios = arraySeguro.filter(function (pj) {
+                return pj.user_id === usuarioActual.id;
+            });
+            personajesActuales = propios.length > 0 ? propios : arraySeguro;
+        } else {
+            personajesActuales = arraySeguro;
+        }
+        renderizarListado();
+    }
+
+    function cargarMockPersonajes(forzarDesdeArchivo) {
         mostrarAviso("");
+
+        if (!forzarDesdeArchivo) {
+            var guardadaRaw = sessionStorage.getItem(CLAVE_STORAGE_PERSONAJES);
+            if (guardadaRaw) {
+                try {
+                    var listaGuardada = JSON.parse(guardadaRaw);
+                    if (Array.isArray(listaGuardada)) {
+                        aplicarLista(listaGuardada);
+                        return Promise.resolve();
+                    }
+                } catch (e) {
+                    // Continuar al fetch
+                }
+            }
+        } else {
+            sessionStorage.removeItem(CLAVE_STORAGE_PERSONAJES);
+        }
 
         return fetch(RUTA_MOCK_PERSONAJES)
             .then(function (respuesta) {
@@ -250,17 +451,8 @@
             .then(function (textoJson) {
                 var datos = JSON.parse(textoJson);
                 var lista = Array.isArray(datos) ? datos : [];
-
-                if (usuarioActual && usuarioActual.id !== undefined) {
-                    var propios = lista.filter(function (pj) {
-                        return pj.user_id === usuarioActual.id;
-                    });
-                    personajesActuales = propios.length > 0 ? propios : lista;
-                } else {
-                    personajesActuales = lista;
-                }
-
-                renderizarListado();
+                sessionStorage.setItem(CLAVE_STORAGE_PERSONAJES, JSON.stringify(lista));
+                aplicarLista(lista);
             })
             .catch(function (error) {
                 console.error("Error al cargar personajes mock:", error);
@@ -272,16 +464,16 @@
 
     if (botonRecargar) {
         botonRecargar.addEventListener("click", function () {
-            cargarMockPersonajes();
+            cargarMockPersonajes(true);
         });
     }
 
     if (window.sesionLista && typeof window.sesionLista.then === "function") {
         window.sesionLista.then(function (user) {
             usuarioActual = user;
-            cargarMockPersonajes();
+            cargarMockPersonajes(false);
         });
     } else {
-        cargarMockPersonajes();
+        cargarMockPersonajes(false);
     }
 })();

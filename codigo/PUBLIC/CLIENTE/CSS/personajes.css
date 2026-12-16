@@ -24,10 +24,6 @@ header.cab {
   display: none;
 }
 
-.pj-vacio{
-    display: none;
-}
-
 .cab__inner {
   max-width: 1280px;
   margin: 0 auto;
@@ -501,6 +497,151 @@ header.cab {
   color: var(--parchment);
 }
 
+/* ============================================================================
+   Modal M1 de confirmación de borrado en personajes.html
+   ============================================================================ */
+
+body.pj-modal-abierto {
+  overflow: hidden;
+}
+
+.pj-modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(23, 17, 14, 0.72);
+}
+
+.pj-modal-backdrop[hidden] {
+  display: none;
+}
+
+.pj-modal {
+  position: relative;
+  z-index: 121;
+  width: 100%;
+  max-width: 440px;
+  background: var(--parchment);
+  color: var(--text);
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.pj-modal__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--ink-2);
+  color: var(--parchment);
+  border-bottom: 1px solid rgba(241, 230, 205, 0.16);
+}
+
+.pj-modal__titulo {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--parchment);
+}
+
+.pj-modal__cerrar {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  color: var(--parchment);
+  border: 1px solid rgba(241, 230, 205, 0.28);
+  border-radius: 2px;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pj-modal__cerrar:hover,
+.pj-modal__cerrar:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold-2);
+}
+
+.pj-modal__cuerpo {
+  padding: 1.25rem 1.15rem;
+}
+
+.pj-modal__texto {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.pj-modal__aviso {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.pj-modal__pie {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--parchment-2);
+  border-top: 1px solid #d5c7a5;
+}
+
+.pj-modal__cancelar {
+  padding: 0.55rem 1rem;
+  background: var(--parchment);
+  color: var(--ink);
+  border: 1px solid #9e8d65;
+  border-radius: 2px;
+  font-family: var(--font-title);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pj-modal__cancelar:hover,
+.pj-modal__cancelar:focus-visible {
+  background: var(--parchment-2);
+  border-color: var(--ink);
+}
+
+.pj-modal__confirmar {
+  padding: 0.55rem 1rem;
+  background: var(--blood);
+  color: var(--parchment);
+  border: 1px solid var(--blood);
+  border-radius: 2px;
+  font-family: var(--font-title);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pj-modal__confirmar:hover,
+.pj-modal__confirmar:focus-visible {
+  background: var(--blood-2);
+}
 
 
 /* ===== Responsive ===== */
