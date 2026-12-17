@@ -11,7 +11,7 @@
 
   // La escena se dibuja en una caja de 676×520 anclada abajo a la derecha del hero.
   const BOX_W = 676, BOX_H = 520, FULL_WIDTH = 1440;
-  const TONE = { far: '#2d2d2d', farBone: '#262626', membrane: '#212121', body: '#161616', rock: '#0e0e0e', eye: '#d99a3c' };
+  const TONE = { far: '#2d2d2d', farBone: '#262626', membrane: '#212121', body: '#161616', rock: '#0e0e0e', eye: '#d4af37' };
   const EMBERS_PER_SECOND = 2.6;               // brasas que suben desde la base; 0 para quitarlas
 
   // Postura de reposo: nuca, inclinación de la cabeza (rad) y curva del cuello.
@@ -205,14 +205,14 @@
   GLOW.width = GLOW.height = 32;
   const glowCtx = GLOW.getContext('2d');
   const glowFill = glowCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
-  glowFill.addColorStop(0, 'rgba(255,150,50,0.5)');
-  glowFill.addColorStop(1, 'rgba(255,90,20,0)');
+  glowFill.addColorStop(0, 'rgba(212,175,55,0.5)');
+  glowFill.addColorStop(1, 'rgba(212,175,55,0)');
   glowCtx.fillStyle = glowFill;
   glowCtx.fillRect(0, 0, 32, 32);
 
   function drawEmbers() {
     ctx.globalCompositeOperation = 'lighter';  // suma de luz: el halo aclara lo que tiene debajo
-    ctx.fillStyle = '#ffd9a0';
+    ctx.fillStyle = '#f0d060';
     for (const p of embers) {
       const u = p.age / p.life;                // aparece rápido, se apaga despacio y parpadea
       ctx.globalAlpha = Math.min(1, u * 8) * (1 - u) * (0.65 + 0.35 * Math.sin(p.seed + p.age * 17));
