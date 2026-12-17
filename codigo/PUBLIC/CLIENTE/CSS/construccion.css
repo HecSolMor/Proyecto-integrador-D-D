@@ -4,9 +4,9 @@ body.obras main.obras__main {
   place-items: center;
   padding: 2.5rem 1.5rem;
   background:
-    linear-gradient(rgba(241, 230, 205, .045) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(90deg, rgba(241, 230, 205, .045) 1px, transparent 1px) 0 0 / 64px 64px,
-    radial-gradient(ellipse at 50% 40%, rgba(142, 27, 27, .45), transparent 60%),
+    linear-gradient(rgba(255,255,255, .045) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255,255,255, .045) 1px, transparent 1px) 0 0 / 64px 64px,
+    radial-gradient(ellipse at 50% 40%, rgba(143,111,26, .45), transparent 60%),
     linear-gradient(180deg, var(--ink-2), var(--ink)) !important;
 }
 
@@ -17,9 +17,9 @@ body.obras main.obras__main {
   place-items: center;
   padding: 2.5rem 1.5rem;
   background:
-    linear-gradient(rgba(241, 230, 205, .045) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(90deg, rgba(241, 230, 205, .045) 1px, transparent 1px) 0 0 / 64px 64px,
-    radial-gradient(ellipse at 50% 40%, rgba(142, 27, 27, .45), transparent 60%),
+    linear-gradient(rgba(255,255,255, .045) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255,255,255, .045) 1px, transparent 1px) 0 0 / 64px 64px,
+    radial-gradient(ellipse at 50% 40%, rgba(143,111,26, .45), transparent 60%),
     linear-gradient(180deg, var(--ink-2), var(--ink));
 }
 .obras__caja {
@@ -39,7 +39,7 @@ body.obras main.obras__main {
   height: 15rem;
   color: var(--gold);
   background: var(--ink-2);
-  background-image: radial-gradient(circle at 50% 60%, rgba(231, 8, 8, 0.55), transparent 65%);
+  background-image: radial-gradient(circle at 50% 60%, rgba(212,175,55, 0.55), transparent 65%);
   border-bottom: 3px solid var(--blood);
   overflow: hidden;
 }

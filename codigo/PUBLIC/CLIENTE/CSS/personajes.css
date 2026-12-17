@@ -17,7 +17,7 @@ header.cab {
   top: 0;
   z-index: 50;
   background: var(--ink);
-  border-bottom: 1px solid rgba(110, 242, 184, .14);
+  border-bottom: 1px solid rgba(240,208,96, .14);
 }
 
 .cab__burger {
@@ -53,14 +53,14 @@ header.cab {
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #9cb3ad;
+  color: #b5b5b5;
   padding: .5rem 0;
   border-bottom: 2px solid transparent;
   white-space: nowrap;
 }
 
 .cab__links a:hover {
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 .cab__links a[aria-current="page"] {
@@ -98,7 +98,7 @@ header.cab {
   padding: 0 4px;
   border-radius: 999px;
   background: var(--blood-2);
-  color: #f4fbf8;
+  color: #ffffff;
   font-family: var(--font-title);
   font-size: .62rem;
   font-weight: 700;
@@ -118,7 +118,7 @@ header.cab {
   height: 28px;
   border-radius: 50%;
   background: var(--muted);
-  border: 1px solid rgba(110, 242, 184, .35);
+  border: 1px solid rgba(240,208,96, .35);
   display: inline-block;
 }
 
@@ -128,7 +128,7 @@ header.cab {
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #f4fbf8;
+  color: #ffffff;
   white-space: nowrap;
 }
    /* ===== Banner superior con líneas cruzadas como en el wireframe ===== */
@@ -151,18 +151,18 @@ header.cab {
     linear-gradient(
       14deg,
       transparent 49.6%,
-      rgba(110, 242, 184, .12) 49.8%,
-      rgba(110, 242, 184, .12) 50.2%,
+      rgba(240,208,96, .12) 49.8%,
+      rgba(240,208,96, .12) 50.2%,
       transparent 50.4%
     ),
     linear-gradient(
       -14deg,
       transparent 49.6%,
-      rgba(110, 242, 184, .12) 49.8%,
-      rgba(110, 242, 184, .12) 50.2%,
+      rgba(240,208,96, .12) 49.8%,
+      rgba(240,208,96, .12) 50.2%,
       transparent 50.4%
     ),
-    linear-gradient(180deg, rgba(7, 11, 13, .35), rgba(7, 11, 13, .72));
+    linear-gradient(180deg, rgba(5,5,5, .35), rgba(5,5,5, .72));
   color: var(--text);
   border-bottom: 3px solid var(--blood);
   padding: 2.35rem 0 2.1rem;
@@ -205,13 +205,13 @@ header.cab {
   font-size: clamp(1.9rem, 4.2vw, 2.75rem);
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 /* ===== Barra inferior al banner (contador + botón crear) ===== */
 .pj-toolbar-wrap {
   background: var(--parchment);
-  border-bottom: 1px solid #26383e;
+  border-bottom: 1px solid #2e2e2e;
 }
 
 .pj-toolbar {
@@ -255,8 +255,8 @@ header.cab {
 .pj-aviso {
   margin-bottom: 1.25rem;
   padding: .75rem 1rem;
-  background: rgba(158, 25, 45, .16);
-  color: #ff9aa8;
+  background: rgba(143,111,26, .16);
+  color: #f5dc82;
   border-left: 4px solid var(--blood-2);
   border-radius: 3px;
 }
@@ -274,8 +274,8 @@ header.cab {
   flex-direction: column;
   background: var(--ink-2);
   color: var(--text);
-  border: 1px solid #26383e;
-  box-shadow: 0 4px 12px rgba(7, 11, 13, .45);
+  border: 1px solid #2e2e2e;
+  box-shadow: 0 4px 12px rgba(5,5,5, .45);
   overflow: hidden;
 }
 
@@ -286,9 +286,9 @@ header.cab {
   gap: .85rem;
   padding: 1.05rem 1rem;
   background:
-    linear-gradient(125deg, rgba(13, 21, 24, .96), rgba(20, 33, 38, .92)),
+    linear-gradient(125deg, rgba(11,11,11, .96), rgba(20,20,20, .92)),
     var(--ink);
-  color: #f4fbf8;
+  color: #ffffff;
   border-bottom: 2px solid var(--gold);
 }
 
@@ -320,7 +320,7 @@ header.cab {
   font-size: 1.05rem;
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: #f4fbf8;
+  color: #ffffff;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -360,7 +360,7 @@ header.cab {
   font-family: var(--font-body);
   font-size: 1.02rem;
   font-weight: 600;
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 .pj-card__campana--vacia {
@@ -373,14 +373,14 @@ header.cab {
 .pj-card__acciones {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid #26383e;
+  border-top: 1px solid #2e2e2e;
   background: var(--ink);
 }
 
 .pj-accion {
   padding: .65rem .35rem;
   border: 0;
-  border-right: 1px solid #26383e;
+  border-right: 1px solid #2e2e2e;
   background: var(--ink);
   color: var(--text);
   font-family: var(--font-title);
@@ -403,7 +403,7 @@ header.cab {
 
 .pj-accion--eliminar:hover {
   background: var(--blood);
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 /* ===== Tarjeta discontinua "+ CREAR PERSONAJE" ===== */
@@ -421,7 +421,7 @@ header.cab {
   padding: 2rem 1.25rem;
   background: var(--ink-2);
   color: var(--gold-2);
-  border: 2px dashed #2d434a;
+  border: 2px dashed #3a3a3a;
   box-shadow: none;
   text-align: center;
   transition: border-color .2s ease, background .2s ease, color .2s ease;
@@ -430,7 +430,7 @@ header.cab {
 .pj-card--crear:hover {
   border-color: var(--gold);
   background: var(--ink-3);
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 .pj-card__mas {
@@ -463,7 +463,7 @@ header.cab {
   background: var(--ink-2);
   color: var(--text);
   border: 2px solid var(--gold);
-  box-shadow: 0 8px 24px rgba(7, 11, 13, .65);
+  box-shadow: 0 8px 24px rgba(5,5,5, .65);
 }
 
 .pj-vacio__caja h2 {
@@ -472,7 +472,7 @@ header.cab {
   font-weight: 900;
   font-size: 1.5rem;
   text-transform: uppercase;
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 .pj-vacio__texto {
@@ -516,7 +516,7 @@ body.pj-modal-abierto {
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: rgba(7, 11, 13, 0.78);
+  background: rgba(5,5,5, 0.78);
 }
 
 .pj-modal-backdrop[hidden] {
@@ -543,8 +543,8 @@ body.pj-modal-abierto {
   gap: 1rem;
   padding: 0.85rem 1.15rem;
   background: var(--ink);
-  color: #f4fbf8;
-  border-bottom: 1px solid rgba(110, 242, 184, 0.16);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(240,208,96, 0.16);
 }
 
 .pj-modal__titulo {
@@ -554,7 +554,7 @@ body.pj-modal-abierto {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 .pj-modal__cerrar {
@@ -563,7 +563,7 @@ body.pj-modal-abierto {
   padding: 0;
   background: transparent;
   color: var(--text);
-  border: 1px solid rgba(110, 242, 184, 0.28);
+  border: 1px solid rgba(240,208,96, 0.28);
   border-radius: 2px;
   font-size: 1.15rem;
   line-height: 1;
@@ -601,14 +601,14 @@ body.pj-modal-abierto {
   gap: 0.65rem;
   padding: 0.85rem 1.15rem;
   background: var(--ink);
-  border-top: 1px solid #26383e;
+  border-top: 1px solid #2e2e2e;
 }
 
 .pj-modal__cancelar {
   padding: 0.55rem 1rem;
   background: var(--ink-2);
   color: var(--text);
-  border: 1px solid #2d434a;
+  border: 1px solid #3a3a3a;
   border-radius: 2px;
   font-family: var(--font-title);
   font-size: 0.7rem;
@@ -627,7 +627,7 @@ body.pj-modal-abierto {
 .pj-modal__confirmar {
   padding: 0.55rem 1rem;
   background: var(--blood);
-  color: #f4fbf8;
+  color: #ffffff;
   border: 1px solid var(--blood-2);
   border-radius: 2px;
   font-family: var(--font-title);

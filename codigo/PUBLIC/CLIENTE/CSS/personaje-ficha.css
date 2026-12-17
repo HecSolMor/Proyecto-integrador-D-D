@@ -17,11 +17,11 @@
 .ficha-aviso {
   margin-bottom: 1.25rem;
   padding: 0.85rem 1.1rem;
-  background: rgba(158, 25, 45, 0.16);
+  background: rgba(143,111,26, 0.16);
   border: 1px solid var(--blood-2);
   border-left: 4px solid var(--blood-2);
   border-radius: 2px;
-  color: #ff9aa8;
+  color: #f5dc82;
   font-family: var(--font-body);
   font-size: 1rem;
 }
@@ -35,9 +35,9 @@
   padding: 1.35rem 1.5rem;
   margin-bottom: 1.5rem;
   background: var(--ink-2);
-  border: 1px solid #26383e;
+  border: 1px solid #2e2e2e;
   border-radius: 3px;
-  box-shadow: 0 4px 14px rgba(7, 11, 13, 0.45);
+  box-shadow: 0 4px 14px rgba(5,5,5, 0.45);
 }
 
 .ficha-identidad {
@@ -78,7 +78,7 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #f4fbf8;
+  color: #ffffff;
   line-height: 1.15;
 }
 
@@ -138,7 +138,7 @@
 .ficha-btn--claro {
   background: var(--ink);
   color: var(--text);
-  border: 1px solid #2d434a;
+  border: 1px solid #3a3a3a;
 }
 
 .ficha-btn--claro:hover,
@@ -152,7 +152,7 @@
 .ficha-btn--eliminar:focus-visible {
   background: var(--blood);
   border-color: var(--blood-2);
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 /* Fila superior: características + vida/resistencia */
@@ -176,7 +176,7 @@
   justify-content: space-between;
   padding: 0.85rem 0.45rem 0.7rem;
   background: var(--ink-2);
-  border: 1px solid #2d434a;
+  border: 1px solid #3a3a3a;
   border-radius: 3px;
   text-align: center;
 }
@@ -197,7 +197,7 @@
   font-size: 1.65rem;
   font-weight: 800;
   line-height: 1;
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 .ficha-stat-base {
@@ -225,7 +225,7 @@
   flex-direction: column;
   justify-content: space-between;
   background: var(--ink-2);
-  border: 1px solid #2d434a;
+  border: 1px solid #3a3a3a;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -233,7 +233,7 @@
 .ficha-vital-cab {
   padding: 0.55rem 0.75rem;
   text-align: center;
-  border-bottom: 1px solid #26383e;
+  border-bottom: 1px solid #2e2e2e;
   background: var(--ink);
 }
 
@@ -275,7 +275,7 @@
   font-size: 1.55rem;
   font-weight: 800;
   line-height: 1;
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 .ficha-vital-sep {
@@ -293,7 +293,7 @@
 
 .ficha-panel {
   background: var(--ink-2);
-  border: 1px solid #26383e;
+  border: 1px solid #2e2e2e;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -326,7 +326,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem 1.15rem;
-  border-bottom: 1px solid #1e2e34;
+  border-bottom: 1px solid #242424;
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text);
@@ -376,7 +376,7 @@
 
 .ficha-tabla tbody td {
   padding: 0.9rem 1.15rem;
-  border-bottom: 1px solid #1e2e34;
+  border-bottom: 1px solid #242424;
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text);
@@ -409,7 +409,7 @@ body.pj-modal-abierto {
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
-  background: rgba(7, 11, 13, 0.78);
+  background: rgba(5,5,5, 0.78);
 }
 
 .pj-modal-backdrop[hidden] {
@@ -436,8 +436,8 @@ body.pj-modal-abierto {
   gap: 1rem;
   padding: 0.85rem 1.15rem;
   background: var(--ink);
-  color: #f4fbf8;
-  border-bottom: 1px solid rgba(110, 242, 184, 0.16);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(240,208,96, 0.16);
 }
 
 .pj-modal__titulo {
@@ -447,7 +447,7 @@ body.pj-modal-abierto {
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
 .pj-modal__cerrar {
@@ -456,7 +456,7 @@ body.pj-modal-abierto {
   padding: 0;
   background: transparent;
   color: var(--text);
-  border: 1px solid rgba(110, 242, 184, 0.28);
+  border: 1px solid rgba(240,208,96, 0.28);
   border-radius: 2px;
   font-size: 1.15rem;
   line-height: 1;
@@ -487,14 +487,14 @@ body.pj-modal-abierto {
   gap: 0.65rem;
   padding: 0.85rem 1.15rem;
   background: var(--ink);
-  border-top: 1px solid #26383e;
+  border-top: 1px solid #2e2e2e;
 }
 
 .pj-modal__cancelar {
   padding: 0.55rem 1rem;
   background: var(--ink-2);
   color: var(--text);
-  border: 1px solid #2d434a;
+  border: 1px solid #3a3a3a;
   border-radius: 2px;
   font-family: var(--font-title);
   font-size: 0.7rem;
@@ -507,7 +507,7 @@ body.pj-modal-abierto {
 .pj-modal__confirmar {
   padding: 0.55rem 1rem;
   background: var(--blood);
-  color: #f4fbf8;
+  color: #ffffff;
   border: 1px solid var(--blood-2);
   border-radius: 2px;
   font-family: var(--font-title);

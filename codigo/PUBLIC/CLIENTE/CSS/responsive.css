@@ -32,9 +32,9 @@ html.nav-bloqueado, html.nav-bloqueado body { overflow: hidden; }
     font-size: 1.15rem;
     letter-spacing: .1em;
     color: var(--parchment);
-    border-bottom: 1px solid rgba(241, 230, 205, .14);
+    border-bottom: 1px solid rgba(255,255,255, .14);
   }
-  .nav__links a:hover { border-color: rgba(241, 230, 205, .14); }
+  .nav__links a:hover { border-color: rgba(255,255,255, .14); }
 
   .nav__actions {
     flex-direction: column;

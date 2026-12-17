@@ -20,9 +20,9 @@
 .banner {
   background-color: var(--ink-3);
   background-image:
-    linear-gradient(14deg, transparent 49.6%, rgba(110, 242, 184, .12) 49.8%, rgba(110, 242, 184, .12) 50.2%, transparent 50.4%),
-    linear-gradient(-14deg, transparent 49.6%, rgba(110, 242, 184, .12) 49.8%, rgba(110, 242, 184, .12) 50.2%, transparent 50.4%),
-    linear-gradient(180deg, rgba(7, 11, 13, .35), rgba(7, 11, 13, .72));
+    linear-gradient(14deg, transparent 49.6%, rgba(240,208,96, .12) 49.8%, rgba(240,208,96, .12) 50.2%, transparent 50.4%),
+    linear-gradient(-14deg, transparent 49.6%, rgba(240,208,96, .12) 49.8%, rgba(240,208,96, .12) 50.2%, transparent 50.4%),
+    linear-gradient(180deg, rgba(5,5,5, .35), rgba(5,5,5, .72));
   color: var(--text);
   border-bottom: 3px solid var(--blood);
   padding: 2.2rem 0 2rem;
@@ -39,7 +39,7 @@
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   letter-spacing: .04em;
   text-transform: uppercase;
-  color: #f4fbf8;
+  color: #ffffff;
 }
 .banner__sub { margin: .45rem 0 0; color: var(--muted); }
 
@@ -77,12 +77,12 @@
   font-size: 1.15rem;
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: #f4fbf8;
+  color: #ffffff;
 }
 .barra-oscura__estado { margin-left: auto; font-size: .95rem; color: var(--muted); }
 
 /* ===== Pestañas de la campaña ===== */
-.pestanas { background: var(--parchment); border-bottom: 1px solid #26383e; }
+.pestanas { background: var(--parchment); border-bottom: 1px solid #2e2e2e; }
 .pestanas__lista { display: flex; gap: .25rem; overflow-x: auto; }
 .pestanas a {
   padding: 1rem;
@@ -109,7 +109,7 @@
 .lateral { display: grid; gap: 1rem; }
 
 /* Caja con cabecera oscura */
-.caja { background: var(--ink-2); border: 1px solid #26383e; }
+.caja { background: var(--ink-2); border: 1px solid #2e2e2e; }
 .caja__titulo {
   margin: 0;
   padding: .75rem 1rem;
@@ -126,7 +126,7 @@
 
 .datos { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; margin: 0; }
 .datos dt { color: var(--muted); }
-.datos dd { margin: 0; text-align: right; font-weight: 600; color: #f4fbf8; }
+.datos dd { margin: 0; text-align: right; font-weight: 600; color: #ffffff; }
 
 /* Título de sección con subrayado */
 .seccion-titulo {
@@ -135,7 +135,7 @@
   justify-content: space-between;
   gap: 1rem;
   margin: 0 0 .9rem;
-  border-bottom: 2px solid #26383e;
+  border-bottom: 2px solid #2e2e2e;
 }
 .seccion-titulo h2 {
   padding-bottom: .45rem;
@@ -143,13 +143,13 @@
   font-size: 1.15rem;
   letter-spacing: .05em;
   text-transform: uppercase;
-  color: #f4fbf8;
+  color: #ffffff;
   border-bottom: 3px solid var(--gold);
 }
 
 /* ===== Tablas ===== */
 .tabla-wrap { overflow-x: auto; margin-bottom: 1.75rem; }
-.tabla { width: 100%; border-collapse: collapse; background: var(--ink-2); border: 1px solid #26383e; }
+.tabla { width: 100%; border-collapse: collapse; background: var(--ink-2); border: 1px solid #2e2e2e; }
 .tabla th {
   padding: .7rem 1rem;
   font-family: var(--font-title);
@@ -160,11 +160,11 @@
   color: var(--gold-2);
   background: var(--ink);
 }
-.tabla td { padding: .75rem 1rem; border-top: 1px solid #1e2e34; color: var(--text); }
-.tabla tbody tr:nth-child(even) { background: rgba(38, 194, 129, .04); }
+.tabla td { padding: .75rem 1rem; border-top: 1px solid #242424; color: var(--text); }
+.tabla tbody tr:nth-child(even) { background: rgba(212,175,55, .04); }
 .tabla td:last-child { text-align: right; }
 .tabla--jugadas td { color: var(--muted); }
-.tabla__sesion { font-weight: 700; color: #f4fbf8; }
+.tabla__sesion { font-weight: 700; color: #ffffff; }
 
 .etiqueta {
   display: inline-block;
@@ -181,8 +181,8 @@
 
 /* ===== Botones extra (style.css tiene .btn, .btn--gold, .btn--ghost, .btn--sm) ===== */
 .btn--linea { color: var(--gold-2); background: transparent; border-color: var(--gold); }
-.btn--linea:hover { background: rgba(38, 194, 129, .14); }
-.btn--peligro { color: #f4fbf8; background: var(--blood); border-color: var(--blood); }
+.btn--linea:hover { background: rgba(212,175,55, .14); }
+.btn--peligro { color: #ffffff; background: var(--blood); border-color: var(--blood); }
 .btn--peligro:hover { background: var(--blood-2); border-color: var(--blood-2); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .btn--bloque { width: 100%; }
@@ -202,7 +202,7 @@
   padding: 1.25rem;
   color: var(--muted);
   background: var(--ink-2);
-  border: 1px dashed #2d434a;
+  border: 1px dashed #3a3a3a;
 }
 .aviso-vacio p { margin: 0 0 .75rem; }
 
@@ -225,7 +225,7 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-.stat__mod { display: block; font-family: var(--font-title); font-size: 1.8rem; font-weight: 900; line-height: 1.2; color: #f4fbf8; }
+.stat__mod { display: block; font-family: var(--font-title); font-size: 1.8rem; font-weight: 900; line-height: 1.2; color: #ffffff; }
 .stat__valor {
   position: absolute;
   bottom: -.8rem;
@@ -248,7 +248,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: .6rem 1rem;
-  border-top: 1px solid #1e2e34;
+  border-top: 1px solid #242424;
 }
 .lista-caja li:first-child { border-top: 0; }
 
@@ -260,7 +260,7 @@
   padding: .7rem .85rem;
   color: var(--text);
   background: var(--ink);
-  border: 2px solid #283c42;
+  border: 2px solid #333333;
   border-radius: 3px;
 }
 .campo textarea { resize: vertical; min-height: 8rem; }
@@ -278,13 +278,13 @@
   height: 2.9rem;
   margin-top: 1.55rem;
   font-size: 1.2rem;
-  color: #ff6b81;
+  color: #f0d060;
   background: transparent;
-  border: 2px solid #283c42;
+  border: 2px solid #333333;
   border-radius: 3px;
   cursor: pointer;
 }
-.boton-quitar:hover { border-color: var(--blood-2); color: #ff9aa8; }
+.boton-quitar:hover { border-color: var(--blood-2); color: #f5dc82; }
 
 /* Personaje deshabilitado: se queda en la lista, en gris */
 .pj-card--deshabilitado { filter: grayscale(1); opacity: .6; }
@@ -295,7 +295,7 @@
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #ff6b81;
+  color: #f0d060;
 }
 
 /* ===== Mis campañas: complementos de campanas.css ===== */
@@ -308,7 +308,7 @@
 /* Personaje dentro de una caja lateral */
 .mini-pj { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
 .mini-pj img { width: 56px; height: 56px; object-fit: cover; border: 1px solid var(--gold); }
-.mini-pj strong { display: block; color: #f4fbf8; }
+.mini-pj strong { display: block; color: #ffffff; }
 .mini-pj span { font-size: .95rem; color: var(--muted); }
 
 .texto-largo { white-space: pre-line; }
@@ -342,13 +342,13 @@
   display: block;
   padding: .9rem 2.4rem .9rem .9rem;
   background: var(--ink);
-  border: 2px solid #283c42;
+  border: 2px solid #333333;
   border-radius: 3px;
   cursor: pointer;
 }
 .rol:has(input:checked) { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
 .rol input { position: absolute; top: .9rem; right: .9rem; width: 1.1rem; height: 1.1rem; accent-color: var(--gold); }
-.rol__titulo { display: block; font-family: var(--font-title); font-size: .85rem; font-weight: 700; text-transform: uppercase; color: #f4fbf8; }
+.rol__titulo { display: block; font-family: var(--font-title); font-size: .85rem; font-weight: 700; text-transform: uppercase; color: #ffffff; }
 .rol__texto { display: block; font-size: .95rem; line-height: 1.35; color: var(--muted); }
 .campos-acceso { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .75rem; align-items: start; }
 

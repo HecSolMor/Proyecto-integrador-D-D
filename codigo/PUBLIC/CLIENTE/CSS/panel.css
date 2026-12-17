@@ -13,7 +13,7 @@
   margin: 0 0 1rem;
   padding: 0;
   background: var(--ink-2);
-  border: 1px solid #26383e;
+  border: 1px solid #2e2e2e;
 }
 .partidas-lista .aviso-vacio { border: 0; }
 
@@ -24,7 +24,7 @@
   gap: 1rem;
   padding: .75rem 1rem;
 }
-.partida-fila + .partida-fila { border-top: 1px solid #1e2e34; }
+.partida-fila + .partida-fila { border-top: 1px solid #242424; }
 
 .fecha-bloque {
   width: 3.6rem;
@@ -48,10 +48,10 @@
   font-family: var(--font-title);
   font-size: 1.5rem;
   line-height: 1.6;
-  color: #f4fbf8;
+  color: #ffffff;
 }
 
-.partida-fila__info strong { display: block; font-size: 1.1rem; color: #f4fbf8; }
+.partida-fila__info strong { display: block; font-size: 1.1rem; color: #ffffff; }
 .partida-fila__info span { color: var(--muted); }
 
 /* ===== Mis personajes: 3 tarjetas con «Ver» y «PDF» ===== */
@@ -65,7 +65,7 @@
 .panel-lista { list-style: none; margin: 0 0 1rem; padding: 0; }
 .panel-lista > li { padding: .75rem 0; }
 .panel-lista > li:first-child { padding-top: 0; }
-.panel-lista > li + li { border-top: 1px solid #1e2e34; }
+.panel-lista > li + li { border-top: 1px solid #242424; }
 .panel-lista__titulo { display: block; font-weight: 700; color: var(--text); }
 .panel-lista__titulo:hover { color: var(--gold-2); }
 .panel-lista__nota { display: block; font-size: .95rem; color: var(--muted); }
@@ -79,9 +79,9 @@
   padding: 2.5rem 2rem;
   text-align: center;
   background: var(--ink-2);
-  border: 2px dashed #2d434a;
+  border: 2px dashed #3a3a3a;
 }
-.primera-aventura h2 { font-size: 1.4rem; letter-spacing: .04em; text-transform: uppercase; color: #f4fbf8; }
+.primera-aventura h2 { font-size: 1.4rem; letter-spacing: .04em; text-transform: uppercase; color: #ffffff; }
 .primera-aventura > p { color: var(--muted); }
 
 .pasos-inicio {
@@ -100,7 +100,7 @@
   gap: 1rem;
   padding: .75rem 0;
 }
-.pasos-inicio li + li { border-top: 1px solid #1e2e34; }
+.pasos-inicio li + li { border-top: 1px solid #242424; }
 .pasos-inicio li::before {
   content: counter(paso);
   display: grid;
