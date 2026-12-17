@@ -9,7 +9,7 @@ function getDb(): PDO
     static $pdo = null;
 
     if ($pdo === null) {
-        $configFile = __DIR__ . '/config.php';
+        $configFile = __DIR__ . '/config.example.php';
         if (!is_file($configFile)) {
             throw new RuntimeException('Falta codigo/APP/config.php: copia config.example.php');
         }
