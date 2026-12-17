@@ -67,7 +67,7 @@
             <div class="paso1-campos">
               <div class="campo">
                 <label for="campo-nombre">NOMBRE *</label>
-                <input type="text" id="campo-nombre" name="name" required minlength="2" maxlength="40" placeholder="Aelar" data-label="El nombre">
+                <input type="text" id="campo-nombre" name="name" required minlength="2" maxlength="40" placeholder="Aelar" data-label="El nombre debe tener como maximo 20 caracteres y">
               </div>
 
               <div class="paso1-fila-2">
@@ -84,7 +84,7 @@
               <div class="paso1-fila-nivel">
                 <div class="campo campo--corto">
                   <label for="campo-nivel">NIVEL *</label>
-                  <input type="number" id="campo-nivel" name="level" required min="1" max="20" step="1" placeholder="1" data-label="El nivel">
+                  <input type="number" id="campo-nivel" name="level" required min="1" max="20" step="1" placeholder="1" data-label="El nivel debe ser un numero entero entre 1 y 20 y">
                 </div>
               </div>
             </div>
@@ -96,12 +96,12 @@
           <div class="paso1-vitales">
             <div class="campo">
               <label for="campo-vida-max">VIDA MÁXIMA *</label>
-              <input type="number" id="campo-vida-max" name="hp_max" required min="1" step="1" placeholder="40" data-label="La vida máxima">
+              <input type="number" id="campo-vida-max" name="hp_max" required min="1" step="1" placeholder="40" data-label="La vida máxima debe ser un numero entero >= 0 y">
             </div>
 
             <div class="campo">
               <label for="campo-resistencia-max">RESISTENCIA MÁXIMA *</label>
-              <input type="number" id="campo-resistencia-max" name="resistance" required min="0" step="1" placeholder="20" data-label="La resistencia máxima">
+              <input type="number" id="campo-resistencia-max" name="resistance" required min="0" step="1" placeholder="20" data-label="La resistencia máxima debe ser un numero entero >= 0 y">
             </div>
           </div>
         </fieldset>

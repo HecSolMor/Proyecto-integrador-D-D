@@ -102,8 +102,6 @@ function escaparHtml(texto) {
         var items = mensajes.map(function (msg) {
             return "<li>" + escaparHtml(msg) + "</li>";
         }).join("");
-        cajaError.innerHTML = "<strong>Corrige los siguientes puntos:</strong><ul>" + items + "</ul>";
-        cajaError.hidden = false;
     }
 
     function pintarAviso(texto) {
@@ -391,79 +389,6 @@ function escaparHtml(texto) {
         if (ETIQUETA_SIGUIENTE[pasoActivo]) {
             btnSiguiente.textContent = ETIQUETA_SIGUIENTE[pasoActivo];
         }
-    }
-
-    function validarPaso1(mostrarEnCampos) {
-        var fallos = [];
-        var inputsPaso1 = [inputNombre, inputRaza, inputClase, inputNivel, inputVidaMax, inputResistenciaMax, inputRetrato];
-
-        if (mostrarEnCampos) {
-            inputsPaso1.forEach(limpiarErrorInput);
-        }
-
-        var nombre = (inputNombre.value || "").trim();
-        if (nombre.length < 2 || nombre.length > 40) {
-            registrarFalloCampo(
-                fallos,
-                mostrarEnCampos,
-                inputNombre,
-                obtenerMensajeCampo(inputNombre, "El nombre debe tener entre 2 y 40 caracteres.", "debe tener entre 2 y 40 caracteres.")
-            );
-        }
-
-        if (!(inputRaza.value || "").trim()) {
-            registrarFalloCampo(
-                fallos,
-                mostrarEnCampos,
-                inputRaza,
-                obtenerMensajeCampo(inputRaza, "La raza es obligatoria.", "es obligatoria.")
-            );
-        }
-
-        if (!(inputClase.value || "").trim()) {
-            registrarFalloCampo(
-                fallos,
-                mostrarEnCampos,
-                inputClase,
-                obtenerMensajeCampo(inputClase, "La clase es obligatoria.", "es obligatoria.")
-            );
-        }
-
-        if (!esEnteroValido(inputNivel.value) || Number(inputNivel.value) < 1 || Number(inputNivel.value) > 20) {
-            registrarFalloCampo(
-                fallos,
-                mostrarEnCampos,
-                inputNivel,
-                obtenerMensajeCampo(inputNivel, "El nivel es obligatorio y debe ser un entero entre 1 y 20.", "debe ser un entero entre 1 y 20.")
-            );
-        }
-
-        if (!esEnteroValido(inputVidaMax.value) || Number(inputVidaMax.value) < 1) {
-            registrarFalloCampo(
-                fallos,
-                mostrarEnCampos,
-                inputVidaMax,
-                obtenerMensajeCampo(inputVidaMax, "La vida máxima es obligatoria y debe ser un número entero ≥ 0.", "debe ser un número entero ≥ 0.")
-            );
-        }
-
-        if (!esEnteroValido(inputResistenciaMax.value) || Number(inputResistenciaMax.value) < 1) {
-            registrarFalloCampo(
-                fallos,
-                mostrarEnCampos,
-                inputResistenciaMax,
-                obtenerMensajeCampo(inputResistenciaMax, "La resistencia máxima es obligatoria y debe ser un número entero ≥ 0.", "debe ser un número entero ≥ 0.")
-            );
-        }
-
-        if (inputRetrato.files && inputRetrato.files[0]) {
-            var errImg = comprobarImagen(inputRetrato.files[0]);
-            if (errImg) {
-                registrarFalloCampo(fallos, mostrarEnCampos, inputRetrato, errImg);
-            }
-        }
-
-        return fallos;
     }
 
     function validarPaso2(mostrarEnCampos) {
@@ -845,11 +770,59 @@ function escaparHtml(texto) {
         });
     }
 
+function validarCamposPasoConForms(numPaso) {
+        var panel = form ? form.querySelector('[data-step-panel="' + numPaso + '"]') : null;
+        if (!panel) {
+            return true;
+        }
+
+        if (typeof clearErrors === "function" && form) {
+            clearErrors(form);
+        }
+
+        var todoOk = true;
+        var primerInvalido = null;
+        var campos = Array.prototype.slice.call(panel.querySelectorAll("input, select, textarea"));
+
+        campos.forEach(function (campo) {
+            if (!campo.name || campo.disabled || campo.type === "file") {
+                return;
+            }
+            var ok = typeof validarCampo === "function"
+                ? validarCampo(form, campo)
+                : campo.checkValidity();
+
+            if (!ok) {
+                todoOk = false;
+                if (!primerInvalido) {
+                    primerInvalido = campo;
+                }
+            }
+        });
+
+        if (numPaso === 1 && inputRetrato && inputRetrato.files && inputRetrato.files[0]) {
+            var errImg = comprobarImagen(inputRetrato.files[0]);
+            if (errImg) {
+                todoOk = false;
+                pintarErrores([errImg]);
+                if (!primerInvalido) {
+                    primerInvalido = inputRetrato;
+                }
+            } else {
+                pintarErrores([]);
+            }
+        }
+
+        if (!todoOk && primerInvalido && typeof primerInvalido.focus === "function") {
+            primerInvalido.focus();
+        }
+
+        return todoOk;
+    }
+
     if (btnSiguiente) {
         btnSiguiente.addEventListener("click", function () {
-            var fallos = validarPasoPorNumero(pasoActivo, true);
-            if (fallos.length > 0) {
-                pintarErrores(fallos);
+            if (!validarCamposPasoConForms(pasoActivo)) {
                 return;
             }
             irAPaso(pasoActivo + 1);
