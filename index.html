@@ -19,17 +19,20 @@
   <header class="nav">
     <div class="nav__inner">
       <a class="brand" href="#">
-        <svg class="brand__icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <img class="brand__icon" src="codigo/PUBLIC/CLIENTE/IMG/favicon.png" width="32" height="32" alt="">
         <span>D&D WEB</span>
       </a>
-      <nav class="nav__links" aria-label="Principal">
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#dms">Para DMs</a>
-        <a href="#jugadores">Para jugadores</a>
-      </nav>
-      <div class="nav__actions">
-        <a class="btn btn--ghost btn--sm" href="codigo/PUBLIC/CLIENTE/HTML/login.html">Iniciar sesión</a>
-        <a class="btn btn--gold btn--sm" href="codigo/PUBLIC/CLIENTE/HTML/registro.html">Crear cuenta</a>
+      <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">&#9776;</button>
+      <div class="nav__menu" id="menu-principal">
+        <nav class="nav__links" aria-label="Principal">
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#dms">Para DMs</a>
+          <a href="#jugadores">Para jugadores</a>
+        </nav>
+        <div class="nav__actions">
+          <a class="btn btn--ghost btn--sm" href="codigo/PUBLIC/CLIENTE/HTML/login.html">Iniciar sesión</a>
+          <a class="btn btn--gold btn--sm" href="codigo/PUBLIC/CLIENTE/HTML/registro.html">Crear cuenta</a>
+        </div>
       </div>
     </div>
   </header>
@@ -130,7 +133,7 @@
   <footer class="footer">
     <div class="wrap footer__inner">
       <a class="brand" href="#">
-        <svg class="brand__icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <img class="brand__icon" src="codigo/PUBLIC/CLIENTE/IMG/favicon.png" width="32" height="32" alt="">
         <span>D&D WEB</span>
       </a>
       <nav class="footer__col" aria-label="RPG Manager">
@@ -156,5 +159,6 @@
 
  
   <script src="codigo/PUBLIC/CLIENTE/JS/hero-dragon.js"></script>
+  <script src="codigo/PUBLIC/CLIENTE/JS/nav.js"></script>
 </body>
 </html>

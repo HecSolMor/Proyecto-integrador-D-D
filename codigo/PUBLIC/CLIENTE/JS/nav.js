@@ -5,12 +5,10 @@
   var menu = document.getElementById('menu-principal');
   if (!header || !burger || !menu) return;
 
-  var root = document.documentElement;
   var MOBILE = window.matchMedia('(max-width: 900px)');
 
   function abrir(estado) {
     header.classList.toggle('nav--abierto', estado);
-    root.classList.toggle('nav-bloqueado', estado);
     burger.setAttribute('aria-expanded', String(estado));
     burger.setAttribute('aria-label', estado ? 'Cerrar menú' : 'Abrir menú');
     burger.innerHTML = estado ? '&#10005;' : '&#9776;';
@@ -23,6 +21,11 @@
   // Al pulsar un enlace del menú (ancla o página) se cierra
   menu.addEventListener('click', function (e) {
     if (e.target.closest('a')) abrir(false);
+  });
+
+  // Al tocar fuera de la cabecera se cierra
+  document.addEventListener('click', function (e) {
+    if (header.classList.contains('nav--abierto') && !header.contains(e.target)) abrir(false);
   });
 
   document.addEventListener('keydown', function (e) {

@@ -1,9 +1,6 @@
 /* Hasta comprobar la sesión no se enseña el contenido */
 .sesion-pendiente main { visibility: hidden; }
 
-/* Con el menú abierto no se desplaza la página de detrás */
-html.cab-bloqueado, html.cab-bloqueado body { overflow: hidden; }
-
 .cab {
   position: sticky; top: 0; z-index: 50;
   background: var(--ink);
@@ -108,38 +105,42 @@ html.cab-bloqueado, html.cab-bloqueado body { overflow: hidden; }
 }
 .cab__burger:hover { background: rgba(212,175,55, .14); }
 
-/* ===== Móvil y tablet: menú negro a pantalla completa ===== */
+/* ===== Móvil y tablet: menú desplegable bajo la cabecera ===== */
 @media (max-width: 1279px) {
   .cab__inner { gap: 1rem; padding: .75rem 1.25rem; }
-  .cab__inner .brand { position: relative; z-index: 2; }
   .cab__burger { display: inline-grid; place-items: center; }
 
   .cab__menu {
-    position: fixed; inset: 0;
-    z-index: 1;
+    position: absolute; top: 100%; left: 0; right: 0;
     flex: none;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 5.5rem 1.5rem 2rem;
-    background: #000000;
+    padding: .25rem 1.25rem 1.25rem;
+    background: var(--ink);
+    border-bottom: 3px solid var(--blood);
+    box-shadow: 0 18px 30px rgba(0,0,0,.65);
+    max-height: calc(100vh - 4.5rem);
+    max-height: calc(100dvh - 4.5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     /* Cerrado: fuera de la vista y del foco */
     opacity: 0;
     visibility: hidden;
-    transition: opacity .2s ease, visibility 0s linear .2s;
+    transform: translateY(-.5rem);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
   }
   .cab--abierto .cab__menu {
     opacity: 1;
     visibility: visible;
-    transition: opacity .2s ease;
+    transform: none;
+    transition: opacity .2s ease, transform .2s ease;
   }
 
   .cab__links { flex-direction: column; align-items: stretch; gap: 0; margin: 0; }
   .cab__links a {
-    padding: 1.1rem 0;
-    font-size: 1.15rem;
+    padding: 1rem .25rem;
+    font-size: 1rem;
     letter-spacing: .1em;
     color: var(--text);
     border-bottom: 1px solid rgba(240,208,96, .14);
@@ -150,26 +151,19 @@ html.cab-bloqueado, html.cab-bloqueado body { overflow: hidden; }
     border-bottom-color: var(--blood-2);
   }
 
-  /* Usuario al pie del menú */
+  /* Usuario al pie del menú: perfil arriba; campana y Salir debajo */
   .cab__usuario {
-    margin-top: auto;
-    padding-top: 2rem;
+    padding-top: 1.25rem;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: .75rem 1rem;
   }
-  /* Perfil en su propia fila; debajo, campana a la izquierda y Salir a la derecha */
   .cab__perfil { order: -1; flex: 1 1 100%; min-width: 0; gap: .75rem; }
   .cab__usuario .btn--sm { margin-left: auto; }
-  .cab__avatar { width: 40px; height: 40px; }
-  .cab__nombre-usuario { font-size: .9rem; max-width: none; }
-  .cab__rol {
-    display: block;
-    font-size: .95rem; letter-spacing: 0; text-transform: none;
-    color: var(--gold);
-  }
-  .cab__usuario .btn--sm { padding: .75rem 1.4rem; font-size: .8rem; }
+  .cab__avatar { width: 36px; height: 36px; }
+  .cab__nombre-usuario { font-size: .85rem; max-width: none; }
+  .cab__usuario .btn--sm { padding: .7rem 1.4rem; font-size: .8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cab__menu, .cab--abierto .cab__menu { transition: none; }
+  .cab__menu, .cab--abierto .cab__menu { transition: none; transform: none; }
 }
