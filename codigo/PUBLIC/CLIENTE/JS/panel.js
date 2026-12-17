@@ -117,7 +117,26 @@
 
             var cab = crearEl("div", "pj-card__cab");
             var avatar = crearEl("div", "pj-card__avatar-wrap");
-            avatar.appendChild(imagenPersonaje(pj, "pj-card__avatar"));
+            var img = imagenPersonaje(pj, "pj-card__avatar");
+            var rutaDefecto = "../IMG/personaje.png"; 
+
+            if (!img || img.tagName !== "IMG") {
+                img = crearEl("img", "pj-card__avatar");
+                img.src = rutaDefecto;
+                img.alt = "Avatar por defecto de " + pj.name;
+            } else {
+                if (!img.getAttribute("src")) {
+                    img.src = rutaDefecto;
+                }
+                img.alt = img.alt || ("Avatar de " + pj.name);
+                img.addEventListener("error", function () {
+                    if (img.dataset.fallbackAplicado) return;
+                    img.dataset.fallbackAplicado = "1";
+                    img.src = rutaDefecto;
+                });
+            }
+
+            avatar.appendChild(img);
             var identidad = crearEl("div", "pj-card__identidad");
             identidad.appendChild(crearEl("h3", "pj-card__nombre", pj.name));
             identidad.appendChild(crearEl("p", "pj-card__subtitulo",

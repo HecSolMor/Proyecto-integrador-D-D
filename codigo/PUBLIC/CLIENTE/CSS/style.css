@@ -10,6 +10,9 @@
   --gold-2: #f0d060;
   --text: #f2f2f2;
   --muted: #a8a8a8;
+  --error: #e5484d;
+  --error-text: #ff6b6b;
+  --error-bg: rgba(110, 18, 28, .28);
 
   --font-title: "Cinzel", "Trajan Pro", Georgia, serif;
   --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
@@ -476,14 +479,23 @@ h1, h2, h3, h4 {
   border-radius: 3px;
 }
 .campo input:focus-visible { outline-offset: 0; border-color: var(--gold); }
-.campo .campo-invalido { border-color: var(--blood-2); }
-.error-campo { color: #f0d060; font-size: .95rem; }
+.campo .campo-invalido {
+  border-color: var(--error);
+  color: var(--error-text);
+  background-color: var(--error-bg);
+}
+
+.error-campo {
+  color: var(--error-text);
+  font-size: .95rem;
+}
+
 .error-formulario {
   margin-bottom: 1.1rem;
   padding: .7rem .9rem;
-  color: #f5dc82;
-  background: rgba(143,111,26, .22);
-  border-left: 4px solid var(--blood-2);
+  color: var(--error-text);
+  background: var(--error-bg);  
+  border-left: 4px solid var(--error);
 }
 
 /* ===== Acceso (login) ===== */

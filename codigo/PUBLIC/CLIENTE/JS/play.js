@@ -187,7 +187,6 @@
             notes: form.elements.notes.value.trim(),
             status: "completed"
         };
-        showJSON(resultado);
 
         personaje.hp_current = resultado.hp_current;
         personaje.resistance = resultado.resistance;
@@ -200,11 +199,78 @@
         window.location.href = urlVolver;
     });
 
-    // ===== Salir sin guardar (con confirmación) =====
-    document.getElementById("btn-salir-sin-guardar").addEventListener("click", function () {
-        var seguro = confirm("¿Salir sin guardar? Se perderán los cambios de esta partida.");
-        if (seguro) {
-            window.location.href = urlVolver;
+    function crearModalConfirmacion() {
+        var existente = document.getElementById("modal-salir-partida");
+        if (existente) {
+            return existente;
         }
+
+        var overlay = document.createElement("div");
+        overlay.id = "modal-salir-partida";
+        overlay.className = "modal-confirmacion";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-labelledby", "modal-salir-titulo");
+
+        overlay.innerHTML =
+            '<div class="modal-confirmacion__caja">' +
+                '<div class="modal-confirmacion__cabecera">' +
+                    '<h2 id="modal-salir-titulo" class="modal-confirmacion__titulo">¿Salir sin guardar?</h2>' +
+                    '<button type="button" id="modal-salir-cerrar" class="modal-confirmacion__cerrar" aria-label="Cerrar ventana">×</button>' +
+                '</div>' +
+                '<div class="modal-confirmacion__cuerpo">' +
+                    'Se perderán los cambios realizados en la partida que no hayas guardado. ' +
+                    '<strong>Esta acción no se puede deshacer.</strong>' +
+                '</div>' +
+                '<div class="modal-confirmacion__acciones">' +
+                    '<button type="button" id="modal-salir-cancelar" class="modal-confirmacion__btn modal-confirmacion__btn--cancelar">Cancelar</button>' +
+                    '<button type="button" id="modal-salir-confirmar" class="modal-confirmacion__btn modal-confirmacion__btn--confirmar">Salir sin guardar</button>' +
+                '</div>' +
+            '</div>';
+
+        document.body.appendChild(overlay);
+        return overlay;
+    }
+
+    function abrirModalSalirSinGuardar(onConfirmar) {
+        var modal = crearModalConfirmacion();
+        var btnCerrar = document.getElementById("modal-salir-cerrar");
+        var btnCancelar = document.getElementById("modal-salir-cancelar");
+        var btnConfirmar = document.getElementById("modal-salir-confirmar");
+
+        function cerrar() {
+            modal.classList.remove("is-open");
+            document.removeEventListener("keydown", alPulsarTecla);
+        }
+
+        function alPulsarTecla(ev) {
+            if (ev.key === "Escape") {
+                cerrar();
+            }
+        }
+
+        btnCerrar.onclick = cerrar;
+        btnCancelar.onclick = cerrar;
+        btnConfirmar.onclick = function () {
+            cerrar();
+            if (typeof onConfirmar === "function") {
+                onConfirmar();
+            }
+        };
+        modal.onclick = function (ev) {
+            if (ev.target === modal) {
+                cerrar();
+            }
+        };
+
+        document.addEventListener("keydown", alPulsarTecla);
+        modal.classList.add("is-open");
+        btnCancelar.focus();
+    }
+
+    document.getElementById("btn-salir-sin-guardar").addEventListener("click", function () {
+        abrirModalSalirSinGuardar(function () {
+            window.location.href = urlVolver;
+        });
     });
 })();

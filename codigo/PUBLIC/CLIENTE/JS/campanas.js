@@ -177,7 +177,6 @@
 
     /* Aceptar: la campaña se queda en la lista. Rechazar: desaparece. */
     function responder(invitacion, estado) {
-        showJSON({ invitation_id: invitacion.id_invitation, status: estado });
 
         invitacion.status = estado;
         invitacion.responded_at = new Date().toISOString().slice(0, 19).replace("T", " ");

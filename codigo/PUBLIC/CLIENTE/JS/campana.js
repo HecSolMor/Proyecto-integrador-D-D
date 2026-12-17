@@ -131,13 +131,32 @@
     }
 
     // ===== Tu personaje =====
-    function pintarPersonaje(personaje) {
+function pintarPersonaje(personaje) {
         var caja = document.getElementById("tu-personaje");
         var mini = crearEl("div", "mini-pj");
         var texto = crearEl("div");
         texto.append(crearEl("strong", "", personaje.name),
             crearEl("span", "", "Nv " + personaje.level + " · " + personaje.race + " · " + personaje.class));
-        mini.append(imagenPersonaje(personaje), texto);
+
+        var img = imagenPersonaje(personaje);
+        var rutaDefecto = "../IMG/personaje.png";
+
+        if (!img || img.tagName !== "IMG") {
+            img = crearEl("img");
+            img.src = rutaDefecto;
+            img.alt = "Retrato";
+        } else {
+            if (!img.getAttribute("src")) {
+                img.src = rutaDefecto;
+            }
+            img.addEventListener("error", function () {
+                if (img.dataset.fallbackAplicado) return;
+                img.dataset.fallbackAplicado = "1";
+                img.src = rutaDefecto;
+            });
+        }
+
+        mini.append(img, texto);
 
         var ficha = crearEl("a", "enlace-flecha", "Ver ficha →");
         ficha.href = "personaje-ficha.html?id=" + personaje.id_character;

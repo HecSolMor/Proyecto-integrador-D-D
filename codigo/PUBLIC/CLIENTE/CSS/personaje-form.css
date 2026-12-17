@@ -247,9 +247,9 @@ header.cab {
 }
 
 .wizard-alerta--error {
-  color: #f5dc82;
-  border: 1px solid var(--blood-2);
-  border-left: 4px solid var(--blood-2);
+  color: var(--error-text);
+  border: 1px solid var(--error);
+  border-left: 4px solid var(--error);
 }
 
 .wizard-alerta--error ul {
@@ -671,9 +671,10 @@ header.cab {
 .stat-carta__num.is-error-campo,
 .fila-item input.is-error-campo,
 .drop-retrato.is-error-campo {
-  border-color: var(--blood-2);
-  background-color: rgba(143,111,26, .16);
-  outline: 1px solid var(--blood-2);
+  color: var(--error-text);
+  border-color: var(--error);
+  background-color: rgba(229, 72, 77, .14);
+  outline: 1px solid var(--error);
 }
 
 .campo-error-msg {
@@ -681,7 +682,7 @@ header.cab {
   font-family: var(--font-body);
   font-size: .88rem;
   font-weight: 600;
-  color: #f0d060;
+  color: var(--error-text);
 }
 
 .fila-error-msg {
@@ -690,7 +691,7 @@ header.cab {
   font-family: var(--font-body);
   font-size: .88rem;
   font-weight: 600;
-  color: #f0d060;
+  color: var(--error-text);
 }
 
 body.pj-modal-abierto {

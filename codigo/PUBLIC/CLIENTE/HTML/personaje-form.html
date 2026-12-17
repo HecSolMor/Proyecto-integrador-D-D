@@ -20,7 +20,6 @@
 
   <main id="contenido" class="wizard-pj__main">
 
-    <!-- Sub-barra superior del asistente (08.1 - 08.3) -->
     <div class="wizard-top">
       <div class="wizard-top__inner">
         <span id="wizard-modo-etiqueta" class="wizard-top__titulo">NUEVO PERSONAJE</span>
@@ -48,9 +47,9 @@
       <div id="wizard-mensajes-error" class="wizard-alerta wizard-alerta--error" role="alert" aria-live="assertive" hidden></div>
       <div id="wizard-mensajes-info" class="wizard-alerta wizard-alerta--info" role="status" aria-live="polite" hidden></div>
 
-      <form id="wizard-personaje-form" class="wizard-card" novalidate>
+      <form id="wizard-personaje-form" novalidate>
 
-        <!-- PASO 1 (08.1): DATOS BÁSICOS + VIDA Y RESISTENCIA -->
+        <!-- PASO 1: DATOS BÁSICOS + VIDA Y RESISTENCIA -->
         <fieldset class="wizard-step" data-step-panel="1">
           <legend class="sr-only">Paso 1: Datos básicos, vida y resistencia</legend>
 
@@ -59,7 +58,7 @@
 
           <div class="paso1-grid">
             <label class="drop-retrato" for="campo-retrato">
-              <input type="file" id="campo-retrato" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+              <input type="file" id="campo-retrato" name="portrait" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
               <span class="drop-retrato__cuadro" aria-hidden="true"></span>
               <span class="drop-retrato__accion">SUBIR IMAGEN</span>
               <span id="texto-archivo-retrato" class="drop-retrato__meta">JPG, PNG o WEBP · máx. 2 MB</span>
@@ -68,24 +67,24 @@
             <div class="paso1-campos">
               <div class="campo">
                 <label for="campo-nombre">NOMBRE *</label>
-                <input type="text" id="campo-nombre" maxlength="40" placeholder="Aelar">
+                <input type="text" id="campo-nombre" name="name" required minlength="2" maxlength="40" placeholder="Aelar" data-label="El nombre">
               </div>
 
               <div class="paso1-fila-2">
                 <div class="campo">
                   <label for="campo-raza">RAZA *</label>
-                  <input type="text" id="campo-raza" placeholder="Elfa">
+                  <input type="text" id="campo-raza" name="race" required placeholder="Elfa" data-label="La raza">
                 </div>
                 <div class="campo">
                   <label for="campo-clase">CLASE *</label>
-                  <input type="text" id="campo-clase" placeholder="Pícara">
+                  <input type="text" id="campo-clase" name="class" required placeholder="Pícara" data-label="La clase">
                 </div>
               </div>
 
               <div class="paso1-fila-nivel">
                 <div class="campo campo--corto">
                   <label for="campo-nivel">NIVEL *</label>
-                  <input type="number" id="campo-nivel" min="1" max="20" step="1" placeholder="1">
+                  <input type="number" id="campo-nivel" name="level" required min="1" max="20" step="1" placeholder="1" data-label="El nivel">
                 </div>
               </div>
             </div>
@@ -97,17 +96,17 @@
           <div class="paso1-vitales">
             <div class="campo">
               <label for="campo-vida-max">VIDA MÁXIMA *</label>
-              <input type="number" id="campo-vida-max" min="1" step="1" placeholder="40">
+              <input type="number" id="campo-vida-max" name="hp_max" required min="1" step="1" placeholder="40" data-label="La vida máxima">
             </div>
 
             <div class="campo">
               <label for="campo-resistencia-max">RESISTENCIA MÁXIMA *</label>
-              <input type="number" id="campo-resistencia-max" step="1" placeholder="20">
+              <input type="number" id="campo-resistencia-max" name="resistance" required min="0" step="1" placeholder="20" data-label="La resistencia máxima">
             </div>
           </div>
         </fieldset>
 
-        <!-- PASO 2 (08.2): CARACTERÍSTICAS -->
+        <!-- PASO 2: CARACTERÍSTICAS -->
         <fieldset class="wizard-step" data-step-panel="2" hidden>
           <legend class="sr-only">Paso 2: Características</legend>
 
@@ -123,7 +122,7 @@
           </div>
         </fieldset>
 
-        <!-- PASO 3 (08.3): HABILIDADES E INVENTARIO (+ MODIFICADORES) -->
+        <!-- PASO 3: HABILIDADES E INVENTARIO -->
         <fieldset class="wizard-step" data-step-panel="3" hidden>
           <legend class="sr-only">Paso 3: Habilidades e inventario</legend>
 
@@ -142,7 +141,6 @@
           </div>
         </fieldset>
 
-        <!-- Barra inferior compartida por los 3 pasos -->
         <footer class="wizard-pie">
           <div class="wizard-pie__izq">
             <a href="personajes.html" id="btn-cancelar-wizard" class="btn-wf btn-wf--claro">CANCELAR</a>
@@ -161,6 +159,7 @@
 
   <script src="../JS/api.js"></script>
   <script src="../JS/cabecera.js"></script>
+  <script src="../JS/forms.js"></script>
   <script src="../JS/character-form.js"></script>
 </body>
 </html>

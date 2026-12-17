@@ -1,9 +1,9 @@
 // ============================================================================
 // character-form.js - Asistente en 3 pasos (08.1 -> 08.2 -> 08.3) en un HTML
-// - Valida por paso al avanzar y valida todo al guardar -> showJSON
-// - Marca en rojo los inputs con error y muestra mensaje debajo de cada campo
+// - Valida por paso al avanzar y valida todo al guardar con forms.js -> modal
+// - Marca en rojo los inputs con error y muestra mensaje desde forms.js
 // - En el paso 3 oculta el botón "Siguiente" y muestra "Guardar personaje"
-// - Persiste en sessionStorage, muestra alert y redirige a personajes.html
+// - Persiste en sessionStorage y redirige a personajes.html
 // ============================================================================
 
 (function () {
@@ -66,13 +66,17 @@
     var personajePendienteGuardar = null;
     var refsModalGuardar = null;
 
-    function escaparHtml(texto) {
-        return String(texto)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
+    if (inputVidaMax && !inputVidaMax.name) {
+        inputVidaMax.name = "hp_max";
     }
+
+function escaparHtml(texto) {
+    return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
 
     function esEnteroValido(valor) {
         if (valor === "" || valor === null || valor === undefined) {
@@ -96,7 +100,7 @@
             return;
         }
         var items = mensajes.map(function (msg) {
-            return "<li>" + escaparTexto(msg) + "</li>";
+            return "<li>" + escaparHtml(msg) + "</li>";
         }).join("");
         cajaError.innerHTML = "<strong>Corrige los siguientes puntos:</strong><ul>" + items + "</ul>";
         cajaError.hidden = false;
@@ -117,7 +121,8 @@
         if (!input) {
             return;
         }
-        input.classList.remove("is-error-campo");
+        input.classList.remove("is-error-campo", "campo-invalido");
+        input.removeAttribute("aria-invalid");
         var contenedor = input.closest(".campo, .stat-carta, .bloque-lista") || input.parentElement;
         if (!contenedor) {
             return;
@@ -125,6 +130,12 @@
         var msgExistente = contenedor.querySelector('[data-error-para="' + input.id + '"]');
         if (msgExistente) {
             msgExistente.remove();
+        }
+        if (input.name && form) {
+            var msgForms = form.querySelector('.error-campo[data-campo="' + input.name + '"]');
+            if (msgForms) {
+                msgForms.remove();
+            }
         }
     }
 
@@ -152,7 +163,7 @@
             return;
         }
         Array.prototype.slice.call(fila.querySelectorAll("input")).forEach(function (inp) {
-            inp.classList.remove("is-error-campo");
+            limpiarErrorInput(inp);
         });
         var msgFila = fila.querySelector(".fila-error-msg");
         if (msgFila) {
@@ -178,24 +189,19 @@
         msgFila.textContent = mensaje;
     }
 
-    function limpiarTodosLosErroresCampos() {
-        [
-            inputNombre,
-            inputRaza,
-            inputClase,
-            inputNivel,
-            inputVidaMax,
-            inputResistenciaMax,
-            inputRetrato
-        ].forEach(limpiarErrorInput);
+    function obtenerMensajeCampo(campo, mensajeDefecto, sufijoSiHayLabel) {
+        var etiqueta = campo && campo.dataset && campo.dataset.label ? campo.dataset.label.trim() : "";
+        if (!etiqueta) {
+            return mensajeDefecto;
+        }
+        return sufijoSiHayLabel ? (etiqueta + " " + sufijoSiHayLabel).trim() : etiqueta;
+    }
 
-        CARACTERISTICAS_DEF.forEach(function (def) {
-            if (referenciasStats[def.clave]) {
-                limpiarErrorInput(referenciasStats[def.clave].input);
-            }
-        });
-
-        Array.prototype.slice.call(form.querySelectorAll(".fila-item")).forEach(limpiarErroresFila);
+    function registrarFalloCampo(fallos, mostrarEnCampos, input, mensaje) {
+        fallos.push(mensaje);
+        if (mostrarEnCampos) {
+            marcarErrorInput(input, mensaje);
+        }
     }
 
     function construirTarjetasCaracteristicas() {
@@ -220,7 +226,10 @@
 
             var inputNum = document.createElement("input");
             inputNum.type = "number";
+            inputNum.name = "stat_" + item.clave;
+            inputNum.dataset.label = item.etiqueta;
             inputNum.className = "stat-carta__num";
+            inputNum.required = true;
             inputNum.min = "1";
             inputNum.max = "20";
             inputNum.step = "1";
@@ -283,18 +292,27 @@
     }
 
     function agregarFilaNumerica(contenedor, placeholderNombre, placeholderNum, datos) {
+        var indice = contenedor.querySelectorAll(".fila-item").length + 1;
+        var prefijo = (contenedor === filasHabilidades) ? "habilidad" : "objeto";
+
         var fila = document.createElement("div");
         fila.className = "fila-item";
 
         var inpNom = document.createElement("input");
         inpNom.type = "text";
+        inpNom.name = prefijo + "_nombre_" + indice;
+        inpNom.dataset.label = (prefijo === "habilidad") ? "Habilidad " + indice : "Objeto " + indice;
         inpNom.className = "js-fila-nombre";
+        inpNom.required = true;
         inpNom.placeholder = placeholderNombre;
         inpNom.value = (datos && datos.name) ? datos.name : "";
 
         var inpCant = document.createElement("input");
         inpCant.type = "number";
+        inpCant.name = prefijo + "_cantidad_" + indice;
+        inpCant.dataset.label = "Cantidad (" + prefijo + " " + indice + ")";
         inpCant.className = "js-fila-cantidad";
+        inpCant.required = true;
         inpCant.min = "1";
         inpCant.step = "1";
         inpCant.placeholder = placeholderNum;
@@ -309,12 +327,12 @@
             fila.remove();
         });
 
-        inpNom.addEventListener("input", function () {
+        function limpiarFilaAlEditar() {
             limpiarErroresFila(fila);
-        });
-        inpCant.addEventListener("input", function () {
-            limpiarErroresFila(fila);
-        });
+        }
+
+        inpNom.addEventListener("input", limpiarFilaAlEditar);
+        inpCant.addEventListener("input", limpiarFilaAlEditar);
 
         fila.appendChild(inpNom);
         fila.appendChild(inpCant);
@@ -377,56 +395,71 @@
 
     function validarPaso1(mostrarEnCampos) {
         var fallos = [];
-        var nombre = (inputNombre.value || "").trim();
-        var raza = (inputRaza.value || "").trim();
-        var clase = (inputClase.value || "").trim();
+        var inputsPaso1 = [inputNombre, inputRaza, inputClase, inputNivel, inputVidaMax, inputResistenciaMax, inputRetrato];
 
         if (mostrarEnCampos) {
-            [inputNombre, inputRaza, inputClase, inputNivel, inputVidaMax, inputResistenciaMax, inputRetrato]
-                .forEach(limpiarErrorInput);
+            inputsPaso1.forEach(limpiarErrorInput);
         }
 
+        var nombre = (inputNombre.value || "").trim();
         if (nombre.length < 2 || nombre.length > 40) {
-            var msgNombre = "El nombre es obligatorio y debe tener entre 2 y 40 caracteres.";
-            fallos.push(msgNombre);
-            if (mostrarEnCampos) { marcarErrorInput(inputNombre, msgNombre); }
+            registrarFalloCampo(
+                fallos,
+                mostrarEnCampos,
+                inputNombre,
+                obtenerMensajeCampo(inputNombre, "El nombre debe tener entre 2 y 40 caracteres.", "debe tener entre 2 y 40 caracteres.")
+            );
         }
 
-        if (!raza) {
-            var msgRaza = "La raza es obligatoria.";
-            fallos.push(msgRaza);
-            if (mostrarEnCampos) { marcarErrorInput(inputRaza, msgRaza); }
+        if (!(inputRaza.value || "").trim()) {
+            registrarFalloCampo(
+                fallos,
+                mostrarEnCampos,
+                inputRaza,
+                obtenerMensajeCampo(inputRaza, "La raza es obligatoria.", "es obligatoria.")
+            );
         }
 
-        if (!clase) {
-            var msgClase = "La clase es obligatoria.";
-            fallos.push(msgClase);
-            if (mostrarEnCampos) { marcarErrorInput(inputClase, msgClase); }
+        if (!(inputClase.value || "").trim()) {
+            registrarFalloCampo(
+                fallos,
+                mostrarEnCampos,
+                inputClase,
+                obtenerMensajeCampo(inputClase, "La clase es obligatoria.", "es obligatoria.")
+            );
         }
 
         if (!esEnteroValido(inputNivel.value) || Number(inputNivel.value) < 1 || Number(inputNivel.value) > 20) {
-            var msgNivel = "El nivel es obligatorio y debe ser un entero entre 1 y 20.";
-            fallos.push(msgNivel);
-            if (mostrarEnCampos) { marcarErrorInput(inputNivel, msgNivel); }
+            registrarFalloCampo(
+                fallos,
+                mostrarEnCampos,
+                inputNivel,
+                obtenerMensajeCampo(inputNivel, "El nivel es obligatorio y debe ser un entero entre 1 y 20.", "debe ser un entero entre 1 y 20.")
+            );
         }
 
         if (!esEnteroValido(inputVidaMax.value) || Number(inputVidaMax.value) < 1) {
-            var msgVMax = "La vida máxima es obligatoria y debe ser un número entero ≥ 0.";
-            fallos.push(msgVMax);
-            if (mostrarEnCampos) { marcarErrorInput(inputVidaMax, msgVMax); }
+            registrarFalloCampo(
+                fallos,
+                mostrarEnCampos,
+                inputVidaMax,
+                obtenerMensajeCampo(inputVidaMax, "La vida máxima es obligatoria y debe ser un número entero ≥ 0.", "debe ser un número entero ≥ 0.")
+            );
         }
 
         if (!esEnteroValido(inputResistenciaMax.value) || Number(inputResistenciaMax.value) < 1) {
-            var msgRes = "La resistencia máxima es obligatoria y debe ser un número entero ≥ 0.";
-            fallos.push(msgRes);
-            if (mostrarEnCampos) { marcarErrorInput(inputResistenciaMax, msgRes); }
+            registrarFalloCampo(
+                fallos,
+                mostrarEnCampos,
+                inputResistenciaMax,
+                obtenerMensajeCampo(inputResistenciaMax, "La resistencia máxima es obligatoria y debe ser un número entero ≥ 0.", "debe ser un número entero ≥ 0.")
+            );
         }
 
         if (inputRetrato.files && inputRetrato.files[0]) {
             var errImg = comprobarImagen(inputRetrato.files[0]);
             if (errImg) {
-                fallos.push(errImg);
-                if (mostrarEnCampos) { marcarErrorInput(inputRetrato, errImg); }
+                registrarFalloCampo(fallos, mostrarEnCampos, inputRetrato, errImg);
             }
         }
 
@@ -442,8 +475,7 @@
                 limpiarErrorInput(ref.input);
             }
             if (!esEnteroValido(val) || Number(val) < 1 || Number(val) > 20) {
-                var msgStat = def.etiqueta + " es obligatoria y debe ser un entero entre 1 y 20.";
-                fallos.push(msgStat);
+                fallos.push(def.etiqueta + " es obligatoria y debe ser un entero entre 1 y 20.");
                 if (mostrarEnCampos) {
                     marcarErrorInput(ref.input, "Entero 1–20");
                 }
@@ -452,66 +484,41 @@
         return fallos;
     }
 
-    function validarPaso3(mostrarEnCampos) {
+    function validarFilasLista(contenedor, etiquetaItem, etiquetaLista, mostrarEnCampos) {
         var fallos = [];
-
-        Array.prototype.slice.call(filasHabilidades.querySelectorAll(".fila-item")).forEach(function (fila, i) {
+        Array.prototype.slice.call(contenedor.querySelectorAll(".fila-item")).forEach(function (fila, i) {
             var inpNom = fila.querySelector(".js-fila-nombre");
             var inpCant = fila.querySelector(".js-fila-cantidad");
             var nom = (inpNom.value || "").trim();
             var cant = inpCant.value;
+            var sinNombre = !nom;
+            var sinCantidad = !esEnteroValido(cant) || Number(cant) < 1;
             var malos = [];
 
             if (mostrarEnCampos) {
                 limpiarErroresFila(fila);
             }
-
-            if (!nom) {
+            if (sinNombre) {
                 malos.push(inpNom);
-                fallos.push("Habilidad " + (i + 1) + ": el nombre es obligatorio.");
+                fallos.push(etiquetaItem + " " + (i + 1) + ": el nombre es obligatorio.");
             }
-            if (!esEnteroValido(cant) || Number(cant) < 1) {
+            if (sinCantidad) {
                 malos.push(inpCant);
-                fallos.push("Habilidad " + (i + 1) + ": la cantidad es obligatoria y debe ser un entero ≥ 1.");
+                fallos.push(etiquetaLista + " " + (i + 1) + ": la cantidad es obligatoria y debe ser un entero ≥ 1.");
             }
-
             if (mostrarEnCampos && malos.length > 0) {
-                var txt = !nom && (!esEnteroValido(cant) || Number(cant) < 1)
+                var txtFila = sinNombre && sinCantidad
                     ? "Nombre obligatorio y cantidad entera ≥ 1."
-                    : (!nom ? "El nombre es obligatorio." : "La cantidad debe ser un entero ≥ 1.");
-                marcarErrorFila(fila, malos, txt);
+                    : (sinNombre ? "El nombre es obligatorio." : "La cantidad debe ser un entero ≥ 1.");
+                marcarErrorFila(fila, malos, txtFila);
             }
         });
-
-        Array.prototype.slice.call(filasInventario.querySelectorAll(".fila-item")).forEach(function (fila, i) {
-            var inpNom = fila.querySelector(".js-fila-nombre");
-            var inpCant = fila.querySelector(".js-fila-cantidad");
-            var nom = (inpNom.value || "").trim();
-            var cant = inpCant.value;
-            var malos = [];
-
-            if (mostrarEnCampos) {
-                limpiarErroresFila(fila);
-            }
-
-            if (!nom) {
-                malos.push(inpNom);
-                fallos.push("Objeto de inventario " + (i + 1) + ": el nombre es obligatorio.");
-            }
-            if (!esEnteroValido(cant) || Number(cant) < 1) {
-                malos.push(inpCant);
-                fallos.push("Objeto de inventario " + (i + 1) + ": la cantidad es obligatoria y debe ser un entero ≥ 1.");
-            }
-
-            if (mostrarEnCampos && malos.length > 0) {
-                var txtInv = !nom && (!esEnteroValido(cant) || Number(cant) < 1)
-                    ? "Nombre obligatorio y cantidad entera ≥ 1."
-                    : (!nom ? "El nombre es obligatorio." : "La cantidad debe ser un entero ≥ 1.");
-                marcarErrorFila(fila, malos, txtInv);
-            }
-        });
-
         return fallos;
+    }
+
+    function validarPaso3(mostrarEnCampos) {
+        return validarFilasLista(filasHabilidades, "Habilidad", "Habilidad", mostrarEnCampos)
+            .concat(validarFilasLista(filasInventario, "Objeto de inventario", "Objeto de inventario", mostrarEnCampos));
     }
 
     function validarPasoPorNumero(num, mostrarEnCampos) {
@@ -519,12 +526,6 @@
         if (num === 2) { return validarPaso2(Boolean(mostrarEnCampos)); }
         if (num === 3) { return validarPaso3(Boolean(mostrarEnCampos)); }
         return [];
-    }
-
-    function validarFormularioCompleto(mostrarEnCampos) {
-        return validarPaso1(mostrarEnCampos)
-            .concat(validarPaso2(mostrarEnCampos))
-            .concat(validarPaso3(mostrarEnCampos));
     }
 
     function construirModalGuardar() {
@@ -609,10 +610,6 @@
 
             cerrarModalGuardar();
 
-            if (typeof showJSON === "function") {
-                showJSON(datos);
-            }
-
             guardarEnSesion(datos, eraEdicion).then(function () {
                 window.location.href = PAGINA_LISTADO;
             });
@@ -651,24 +648,19 @@
         return refsModalGuardar;
     }
 
+    function leerFilasSerializadas(contenedor) {
+        return Array.prototype.slice.call(contenedor.querySelectorAll(".fila-item")).map(function (fila) {
+            return {
+                name: (fila.querySelector(".js-fila-nombre").value || "").trim(),
+                quantity: Number(fila.querySelector(".js-fila-cantidad").value)
+            };
+        });
+    }
+
     function serializarPersonaje() {
         var stats = {};
         CARACTERISTICAS_DEF.forEach(function (def) {
             stats[def.clave] = Number(referenciasStats[def.clave].input.value);
-        });
-
-        var skills = Array.prototype.slice.call(filasHabilidades.querySelectorAll(".fila-item")).map(function (fila) {
-            return {
-                name: (fila.querySelector(".js-fila-nombre").value || "").trim(),
-                quantity: Number(fila.querySelector(".js-fila-cantidad").value)
-            };
-        });
-
-        var inventory = Array.prototype.slice.call(filasInventario.querySelectorAll(".fila-item")).map(function (fila) {
-            return {
-                name: (fila.querySelector(".js-fila-nombre").value || "").trim(),
-                quantity: Number(fila.querySelector(".js-fila-cantidad").value)
-            };
         });
 
         return {
@@ -684,16 +676,41 @@
             hp_max: Number(inputVidaMax.value),
             resistance: inputResistenciaMax.value === "" ? 0 : Number(inputResistenciaMax.value),
             stats: stats,
-            skills: skills,
-            inventory: inventory,
+            skills: leerFilasSerializadas(filasHabilidades),
+            inventory: leerFilasSerializadas(filasInventario),
             modifiers: registroOriginal && Array.isArray(registroOriginal.modifiers) ? registroOriginal.modifiers : [],
             campaign: registroOriginal ? (registroOriginal.campaign || null) : null
         };
     }
 
+    function obtenerListaPersonajesBase() {
+        var guardadaRaw = sessionStorage.getItem(CLAVE_STORAGE_PERSONAJES);
+        if (guardadaRaw) {
+            try {
+                var parseada = JSON.parse(guardadaRaw);
+                if (Array.isArray(parseada)) {
+                    return Promise.resolve(parseada);
+                }
+            } catch (e) {
+                // Continuar al fetch del mock
+            }
+        }
+
+        return fetch(URL_MOCK_PERSONAJES)
+            .then(function (resp) {
+                return resp.ok ? resp.json() : [];
+            })
+            .then(function (listaMock) {
+                return Array.isArray(listaMock) ? listaMock : [];
+            })
+            .catch(function () {
+                return [];
+            });
+    }
+
     function guardarEnSesion(personajeGuardado, eraEdicion) {
-        var guardarLista = function (listaBase) {
-            var lista = Array.isArray(listaBase) ? listaBase.slice() : [];
+        return obtenerListaPersonajesBase().then(function (listaBase) {
+            var lista = listaBase.slice();
             if (eraEdicion && personajeGuardado.id_character !== null) {
                 var idx = lista.findIndex(function (item) {
                     return Number(item.id_character) === Number(personajeGuardado.id_character);
@@ -713,27 +730,16 @@
             }
             sessionStorage.setItem(CLAVE_STORAGE_PERSONAJES, JSON.stringify(lista));
             return personajeGuardado;
-        };
+        });
+    }
 
-        var guardadaRaw = sessionStorage.getItem(CLAVE_STORAGE_PERSONAJES);
-        if (guardadaRaw) {
-            try {
-                return Promise.resolve(guardarLista(JSON.parse(guardadaRaw)));
-            } catch (e) {
-                // Continuar al fetch del mock
-            }
-        }
-
-        return fetch(URL_MOCK_PERSONAJES)
-            .then(function (r) {
-                return r.ok ? r.json() : [];
-            })
-            .then(function (listaMock) {
-                return guardarLista(listaMock);
-            })
-            .catch(function () {
-                return guardarLista([]);
+    function poblarListaFilas(contenedor, items, placeholderNombre, placeholderNum) {
+        contenedor.innerHTML = "";
+        if (Array.isArray(items)) {
+            items.forEach(function (dato) {
+                agregarFilaNumerica(contenedor, placeholderNombre, placeholderNum, dato);
             });
+        }
     }
 
     function cargarDatosEdicion(pj) {
@@ -759,26 +765,15 @@
         if (pj.stats) {
             CARACTERISTICAS_DEF.forEach(function (def) {
                 var ref = referenciasStats[def.clave];
-                if (pj.stats[def.clave] !== undefined) {
+                if (ref && pj.stats[def.clave] !== undefined) {
                     ref.input.value = pj.stats[def.clave];
                     ref.refrescar();
                 }
             });
         }
 
-        filasHabilidades.innerHTML = "";
-        if (Array.isArray(pj.skills)) {
-            pj.skills.forEach(function (sk) {
-                agregarFilaNumerica(filasHabilidades, "Habilidad", "+0", sk);
-            });
-        }
-
-        filasInventario.innerHTML = "";
-        if (Array.isArray(pj.inventory)) {
-            pj.inventory.forEach(function (it) {
-                agregarFilaNumerica(filasInventario, "Objeto", "Cant.", it);
-            });
-        }
+        poblarListaFilas(filasHabilidades, pj.skills, "Habilidad", "+0");
+        poblarListaFilas(filasInventario, pj.inventory, "Objeto", "Cant.");
 
         pintarAviso("Cargado personaje \"" + (pj.name || ("#" + pj.id_character)) + "\" para edición.");
     }
@@ -791,104 +786,75 @@
         }
         var idNum = Number(idStr);
 
-        var guardadaRaw = sessionStorage.getItem(CLAVE_STORAGE_PERSONAJES);
-        if (guardadaRaw) {
-            try {
-                var listaGuardada = JSON.parse(guardadaRaw);
-                if (Array.isArray(listaGuardada)) {
-                    var pjGuardado = listaGuardada.find(function (item) {
-                        return Number(item.id_character) === idNum;
-                    });
-                    if (pjGuardado) {
-                        cargarDatosEdicion(pjGuardado);
-                        return;
-                    }
-                }
-            } catch (e) {
-                // Continuar al mock
-            }
-        }
-
-        fetch(URL_MOCK_PERSONAJES)
-            .then(function (resp) {
-                if (!resp.ok) {
-                    throw new Error("Error al leer mock");
-                }
-                return resp.json();
-            })
-            .then(function (lista) {
-                if (!Array.isArray(lista)) {
-                    return;
-                }
-                var pj = lista.find(function (item) {
-                    return Number(item.id_character) === idNum;
-                });
-                if (pj) {
-                    cargarDatosEdicion(pj);
-                } else {
-                    pintarErrores(["No existe ningún personaje con id=" + idStr + "."]);
-                }
-            })
-            .catch(function () {
-                pintarErrores(["No se pudieron cargar los datos del personaje a editar."]);
+        obtenerListaPersonajesBase().then(function (lista) {
+            var pj = lista.find(function (item) {
+                return Number(item.id_character) === idNum;
             });
+            if (pj) {
+                cargarDatosEdicion(pj);
+            } else {
+                pintarErrores(["No existe ningún personaje con id=" + idStr + "."]);
+            }
+        });
     }
 
-    [
-        { el: inputNombre, fn: function () { limpiarErrorInput(inputNombre); } },
-        { el: inputRaza, fn: function () { limpiarErrorInput(inputRaza); } },
-        { el: inputClase, fn: function () { limpiarErrorInput(inputClase); } },
-        { el: inputNivel, fn: function () { limpiarErrorInput(inputNivel); } },
-        { el: inputVidaMax, fn: function () { limpiarErrorInput(inputVidaMax);} },
-        { el: inputResistenciaMax, fn: function () { limpiarErrorInput(inputResistenciaMax); } },
-    ].forEach(function (item) {
-        if (item.el) {
-            item.el.addEventListener("input", item.fn);
+    [inputNombre, inputRaza, inputClase, inputNivel, inputVidaMax, inputResistenciaMax].forEach(function (campo) {
+        if (campo) {
+            campo.addEventListener("input", function () {
+                limpiarErrorInput(campo);
+            });
         }
     });
 
-    inputRetrato.addEventListener("change", function () {
-        var archivo = inputRetrato.files && inputRetrato.files[0];
-        if (!archivo) {
-            return;
-        }
-        limpiarErrorInput(inputRetrato);
-        var error = comprobarImagen(archivo);
-        if (error) {
-            inputRetrato.value = "";
-            marcarErrorInput(inputRetrato, error);
-            pintarErrores([error]);
-            return;
-        }
-        pintarErrores([]);
-        archivoRetratoNombre = archivo.name;
-        textoRetrato.textContent = archivo.name;
-    });
+    if (inputRetrato) {
+        inputRetrato.addEventListener("change", function () {
+            var archivo = inputRetrato.files && inputRetrato.files[0];
+            limpiarErrorInput(inputRetrato);
+            if (!archivo) {
+                archivoRetratoNombre = "default.png";
+                if (textoRetrato) { textoRetrato.textContent = "JPG, PNG o WEBP · máx. 2 MB"; }
+                return;
+            }
+            archivoRetratoNombre = archivo.name;
+            if (textoRetrato) { textoRetrato.textContent = archivo.name; }
+            var err = comprobarImagen(archivo);
+            pintarErrores(err ? [err] : []);
+            if (err) {
+                marcarErrorInput(inputRetrato, err);
+            }
+        });
+    }
 
-    btnAddHabilidad.addEventListener("click", function () {
-        agregarFilaNumerica(filasHabilidades, "Habilidad", "+0", { name: "", quantity: 1 });
-    });
+    if (btnAddHabilidad) {
+        btnAddHabilidad.addEventListener("click", function () {
+            agregarFilaNumerica(filasHabilidades, "Nombre de habilidad", "Cant.", null);
+        });
+    }
 
-    btnAddObjeto.addEventListener("click", function () {
-        agregarFilaNumerica(filasInventario, "Objeto", "Cant.", { name: "", quantity: 1 });
-    });
+    if (btnAddObjeto) {
+        btnAddObjeto.addEventListener("click", function () {
+            agregarFilaNumerica(filasInventario, "Nombre de objeto", "Cant.", null);
+        });
+    }
 
-    btnAnterior.addEventListener("click", function () {
-        if (pasoActivo > 1) {
-            irAPaso(pasoActivo - 1);
-        }
-    });
+    if (btnAnterior) {
+        btnAnterior.addEventListener("click", function () {
+            if (pasoActivo > 1) {
+                irAPaso(pasoActivo - 1);
+            }
+        });
+    }
 
-    btnSiguiente.addEventListener("click", function () {
-        var erroresPaso = validarPasoPorNumero(pasoActivo, true);
-        if (erroresPaso.length > 0) {
-            pintarErrores(erroresPaso);
-            return;
-        }
-        if (pasoActivo < 3) {
+    if (btnSiguiente) {
+        btnSiguiente.addEventListener("click", function () {
+            var fallos = validarPasoPorNumero(pasoActivo, true);
+            if (fallos.length > 0) {
+                pintarErrores(fallos);
+                return;
+            }
             irAPaso(pasoActivo + 1);
-        }
-    });
+        });
+    }
 
     pestanas.forEach(function (tab) {
         tab.addEventListener("click", function () {
@@ -897,51 +863,53 @@
                 irAPaso(destino);
                 return;
             }
-            var erroresPaso = validarPasoPorNumero(pasoActivo, true);
-            if (erroresPaso.length > 0) {
-                pintarErrores(erroresPaso);
-                return;
+            for (var p = pasoActivo; p < destino; p++) {
+                var fallos = validarPasoPorNumero(p, true);
+                if (fallos.length > 0) {
+                    irAPaso(p);
+                    pintarErrores(fallos);
+                    return;
+                }
             }
             irAPaso(destino);
         });
     });
 
-form.addEventListener("submit", function (evento) {
-        evento.preventDefault();
-        limpiarTodosLosErroresCampos();
+    if (form) {
+        form.addEventListener("submit", function (evento) {
+            evento.preventDefault();
 
-        var errores = validarFormularioCompleto(true);
-        if (errores.length > 0) {
-            pintarErrores(errores);
-
-            if (validarPaso1(false).length > 0) {
-                irAPaso(1);
-                validarPaso1(true);
-                pintarErrores(errores);
-            } else if (validarPaso2(false).length > 0) {
-                irAPaso(2);
-                validarPaso2(true);
-                pintarErrores(errores);
+            var errorImagen = null;
+            if (inputRetrato && inputRetrato.files && inputRetrato.files[0]) {
+                errorImagen = comprobarImagen(inputRetrato.files[0]);
             }
-            return;
-        }
 
-        pintarErrores([]);
-        var eraEdicion = idPersonajeEditar !== null;
-        var jsonFinal = serializarPersonaje();
+            var todoValido = typeof validateForm === "function" ? validateForm(form) : form.checkValidity();
 
-        construirModalGuardar().abrir(jsonFinal, eraEdicion);
-    });
+            if (!todoValido || errorImagen) {
+                if (!todoValido) {
+                    var primerInvalido = form.querySelector(".campo-invalido");
+                    var panelInvalido = primerInvalido ? primerInvalido.closest("[data-step-panel]") : null;
+                    if (panelInvalido) {
+                        irAPaso(Number(panelInvalido.dataset.stepPanel));
+                        if (primerInvalido && typeof primerInvalido.focus === "function") {
+                            primerInvalido.focus();
+                        }
+                    }
+                }
+                pintarErrores(errorImagen ? [errorImagen] : []);
+                return;
+            }
+
+            pintarErrores([]);
+            var datosPersonaje = serializarPersonaje();
+            var modal = construirModalGuardar();
+            modal.abrir(datosPersonaje, Boolean(idPersonajeEditar !== null));
+        });
+    }
 
     construirTarjetasCaracteristicas();
+    comprobarParametroId();
+    pintarAviso("");
     irAPaso(1);
-
-    if (window.sesionLista && typeof window.sesionLista.then === "function") {
-        window.sesionLista.then(function (user) {
-            sesionUsuario = user;
-            comprobarParametroId();
-        });
-    } else {
-        comprobarParametroId();
-    }
 })();
