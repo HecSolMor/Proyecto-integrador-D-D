@@ -353,12 +353,51 @@
 .campos-acceso { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .75rem; align-items: start; }
 
 /* ===== Responsive ===== */
+/* ===== Responsive ===== */
 @media (max-width: 900px) {
   .rejilla { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.4rem; }
+
+  #partidas,
+  .lateral,
+  .caja,
+  .caja__cuerpo {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .banner h1,
+  .seccion-titulo h2,
+  .caja__titulo {
+    overflow-wrap: break-word;
+  }
 }
 
 @media (max-width: 600px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .roles, .campos-acceso { grid-template-columns: 1fr; }
+
+  .app-wrap {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .tabla th,
+  .tabla td {
+    padding: .6rem .65rem;
+    font-size: .85rem;
+  }
+
+  .pestanas a {
+    padding: .85rem .7rem;
+    font-size: .7rem;
+  }
+
+  .tabla .btn,
+  .tabla a.btn {
+    white-space: nowrap;
+    padding: .4rem .7rem;
+    font-size: .72rem;
+  }
 }

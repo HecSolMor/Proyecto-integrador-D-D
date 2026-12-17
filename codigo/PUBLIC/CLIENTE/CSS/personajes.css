@@ -20,10 +20,6 @@ header.cab {
   border-bottom: 1px solid rgba(240,208,96, .14);
 }
 
-.cab__burger {
-  display: none;
-}
-
 .cab__inner {
   max-width: 1280px;
   margin: 0 auto;
