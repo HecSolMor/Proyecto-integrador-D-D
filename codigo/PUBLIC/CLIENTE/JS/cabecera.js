@@ -223,9 +223,6 @@
         nav.addEventListener("click", function (evento) {
             if (evento.target.closest("a")) { abrir(false); }
         });
-        document.addEventListener("click", function (evento) {
-            if (cab.classList.contains("cab--abierto") && !cab.contains(evento.target)) { abrir(false); }
-        });
         document.addEventListener("keydown", function (evento) {
             if (evento.key === "Escape" && cab.classList.contains("cab--abierto")) {
                 abrir(false);
