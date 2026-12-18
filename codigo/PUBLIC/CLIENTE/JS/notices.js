@@ -228,6 +228,7 @@ async function cargarAvisos() {
                     character_id: characterId,
                     status: "accepted"
                 };
+                showJSON(resultado);
 
                 // Guardar el cambio para que se vea en Mis campañas.
                 invitacion.status = "accepted";
@@ -247,6 +248,7 @@ async function cargarAvisos() {
                     invitation_id: invitacion.id_invitation,
                     status: "rejected"
                 };
+                showJSON(resultado);
 
                 invitacion.status = "rejected";
                 guardarMock("invitations", invitaciones);
