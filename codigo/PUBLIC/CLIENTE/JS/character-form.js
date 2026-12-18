@@ -534,11 +534,11 @@ function escaparHtml(texto) {
             var eraEdicion = personajePendienteGuardar.eraEdicion;
 
             cerrarModalGuardar();
-            showJSON(datos);
 
             guardarEnSesion(datos, eraEdicion).then(function () {
                 window.location.href = PAGINA_LISTADO;
             });
+            showJSON(datos);
         }
 
         btnCerrar.addEventListener("click", cerrarModalGuardar);
