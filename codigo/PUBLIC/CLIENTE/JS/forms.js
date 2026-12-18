@@ -171,7 +171,7 @@ function errorDeCampo(form, campo) {
             Number(campo.value) > Number(pvMaxCampo.value)) {
             return "Los PV actuales no pueden ser mayores que los PV máximos.";
         }
-    }
+    } 
 
     return "";
 }

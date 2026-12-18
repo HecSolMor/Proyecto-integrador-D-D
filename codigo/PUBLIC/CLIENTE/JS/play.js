@@ -246,6 +246,7 @@
     }
 
     function persistirPartida(resultado) {
+        showJSON(resultado);
         personaje.hp_current = resultado.hp_current;
         personaje.resistance = resultado.resistance;
         personaje.modifiers = modificadores;

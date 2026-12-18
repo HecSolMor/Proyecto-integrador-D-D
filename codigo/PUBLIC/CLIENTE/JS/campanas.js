@@ -31,22 +31,29 @@
 
     /* Relación del jugador con la campaña (null si no tiene ninguna) */
     function estadoDe(campana) {
-        const personaje = miPersonajeEn(datos.characters, usuario.id, campana.id_campaign);
+        const idCamp = Number(campana.id_campaign);
+        const idUser = Number(usuario.id);
+    
+        const personaje = miPersonajeEn(datos.characters, idUser, idCamp);
         if (personaje) {
             return { tipo: "juega", personaje: personaje };
         }
 
-        const haSalido = datos.characters.some(pj =>
-            pj.user_id === usuario.id &&
-            (pj.left_campaigns || []).some(c => c.id === campana.id_campaign)
+        const invitacion = (datos.invitations || []).find(inv =>
+            Number(inv.user_id) === idUser && Number(inv.campaign_id) === idCamp
+        );
+        if (invitacion && invitacion.status === "left") {
+            return { tipo: "salio" };
+        }
+
+        const haSalido = (datos.characters || []).some(pj =>
+            Number(pj.user_id) === idUser &&
+            (pj.left_campaigns || []).some(c => c && Number(c.id) === idCamp)
         );
         if (haSalido) {
             return { tipo: "salio" };
         }
 
-        const invitacion = datos.invitations.find(inv =>
-            inv.user_id === usuario.id && inv.campaign_id === campana.id_campaign
-        );
         if (invitacion && invitacion.status === "accepted") {
             return { tipo: "aceptada" };
         }
@@ -177,6 +184,7 @@
 
     /* Aceptar: la campaña se queda en la lista. Rechazar: desaparece. */
     function responder(invitacion, estado) {
+        showJSON({ invitation_id: invitacion.id_invitation, status: estado });
 
         invitacion.status = estado;
         invitacion.responded_at = new Date().toISOString().slice(0, 19).replace("T", " ");

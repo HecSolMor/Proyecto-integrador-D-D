@@ -59,7 +59,9 @@
     var pasoActivo = 1;
     var idPersonajeEditar = null;
     var registroOriginal = null;
-    var archivoRetratoNombre = "default.png";
+    var RETRATO_DEFECTO = "../IMG/personaje.png";
+    var archivoRetratoNombre = RETRATO_DEFECTO;
+    var retratoDataUrl = null;
     var sesionUsuario = null;
     var referenciasStats = {};
 
@@ -530,14 +532,24 @@ function escaparHtml(texto) {
                 cerrarModalGuardar();
                 return;
             }
+
             var datos = personajePendienteGuardar.datos;
             var eraEdicion = personajePendienteGuardar.eraEdicion;
 
-            cerrarModalGuardar();
-
-            guardarEnSesion(datos, eraEdicion).then(function () {
+        cerrarModalGuardar();
+        if (typeof showJSON === "function") {
+            showJSON(datos);
+        }
+        guardarEnSesion(datos, eraEdicion)
+            .then(function () {
                 window.location.href = PAGINA_LISTADO;
+            })
+            .catch(function (err) {
+                console.error("Error al guardar personaje:", err);
+                pintarErrores(["No se pudo guardar el personaje en la sesión."]);
             });
+
+            showJSON(datos);
         }
 
         btnCerrar.addEventListener("click", cerrarModalGuardar);
@@ -582,6 +594,37 @@ function escaparHtml(texto) {
         });
     }
 
+    function leerImagenComoDataUrl(archivo, maxLado, callback) {
+        var reader = new FileReader();
+        reader.onload = function () {
+            var img = new Image();
+            img.onload = function () {
+                var ancho = img.width;
+                var alto = img.height;
+                if (ancho > maxLado || alto > maxLado) {
+                    if (ancho >= alto) {
+                        alto = Math.round((alto * maxLado) / ancho);
+                        ancho = maxLado;
+                    } else {
+                        ancho = Math.round((ancho * maxLado) / alto);
+                        alto = maxLado;
+                    }
+                }
+                var canvas = document.createElement("canvas");
+                canvas.width = ancho;
+                canvas.height = alto;
+                var ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, ancho, alto);
+                callback(canvas.toDataURL("image/webp", 0.85));
+            };
+            img.onerror = function () {
+                callback(reader.result);
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(archivo);
+    }
+
     function serializarPersonaje() {
         var stats = {};
         CARACTERISTICAS_DEF.forEach(function (def) {
@@ -597,7 +640,9 @@ function escaparHtml(texto) {
             race: (inputRaza.value || "").trim(),
             class: (inputClase.value || "").trim(),
             level: Number(inputNivel.value),
-            image: archivoRetratoNombre,
+            image: retratoDataUrl
+                || (registroOriginal && registroOriginal.image)
+                || RETRATO_DEFECTO,
             hp_max: Number(inputVidaMax.value),
             resistance: inputResistenciaMax.value === "" ? 0 : Number(inputResistenciaMax.value),
             stats: stats,
@@ -681,9 +726,18 @@ function escaparHtml(texto) {
         inputVidaMax.value = pj.hp_max !== undefined ? pj.hp_max : 40;
         inputResistenciaMax.value = pj.resistance !== undefined ? pj.resistance : 20;
 
+        retratoDataUrl = null;
         if (pj.image) {
-            var trozos = String(pj.image).split("/");
-            archivoRetratoNombre = trozos[trozos.length - 1] || "default.png";
+            var imgStr = String(pj.image);
+            if (imgStr.indexOf("data:image/") === 0) {
+                retratoDataUrl = imgStr;
+                archivoRetratoNombre = "retrato-guardado.webp";
+            } else {
+                var trozos = imgStr.split("/");
+                archivoRetratoNombre = trozos[trozos.length - 1] || RETRATO_DEFECTO;
+            }
+        } else {
+            archivoRetratoNombre = RETRATO_DEFECTO;
         }
         textoRetrato.textContent = "Archivo: " + archivoRetratoNombre;
 
@@ -735,18 +789,29 @@ function escaparHtml(texto) {
         inputRetrato.addEventListener("change", function () {
             var archivo = inputRetrato.files && inputRetrato.files[0];
             limpiarErrorInput(inputRetrato);
+            pintarErrores([]);
+
             if (!archivo) {
-                archivoRetratoNombre = "default.png";
+                archivoRetratoNombre = RETRATO_DEFECTO;
+                retratoDataUrl = null;
                 if (textoRetrato) { textoRetrato.textContent = "JPG, PNG o WEBP · máx. 2 MB"; }
                 return;
             }
+
             archivoRetratoNombre = archivo.name;
             if (textoRetrato) { textoRetrato.textContent = archivo.name; }
+
             var err = comprobarImagen(archivo);
-            pintarErrores(err ? [err] : []);
             if (err) {
+                retratoDataUrl = null;
+                pintarErrores([err]);
                 marcarErrorInput(inputRetrato, err);
+                return;
             }
+
+            leerImagenComoDataUrl(archivo, 320, function (dataUrl) {
+                retratoDataUrl = dataUrl;
+            });
         });
     }
 
@@ -770,7 +835,7 @@ function escaparHtml(texto) {
         });
     }
 
-function validarCamposPasoConForms(numPaso) {
+    function validarCamposPasoConForms(numPaso) {
         var panel = form ? form.querySelector('[data-step-panel="' + numPaso + '"]') : null;
         if (!panel) {
             return true;
