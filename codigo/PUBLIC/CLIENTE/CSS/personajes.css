@@ -475,13 +475,28 @@ body.pj-modal-abierto {
 }
 
 .pj-modal__pie {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.85rem 1.15rem; 
+  box-sizing: border-box;
+}
+
+.pj-modal__pie > button {
+  display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 0.65rem;
-  padding: 0.85rem 1.15rem;
-  background: var(--ink);
-  border-top: 1px solid #2e2e2e;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  line-height: 1.15;
+  text-align: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0; 
+}
+
+.pj-modal__confirmar {
+  grid-column: 1 / -1;
 }
 
 .pj-modal__cancelar {
