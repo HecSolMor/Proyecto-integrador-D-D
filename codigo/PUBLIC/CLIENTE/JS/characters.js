@@ -355,12 +355,8 @@
     // ===== Carga de datos =====
     function aplicarLista(lista) {
         const seguro = Array.isArray(lista) ? lista : [];
-        if (usuarioActual && usuarioActual.id !== undefined) {
-            const propios = seguro.filter((pj) => pj.user_id === usuarioActual.id);
-            personajesActuales = propios.length > 0 ? propios : seguro;
-        } else {
-            personajesActuales = seguro;
-        }
+        const idUsuario = usuarioActual && usuarioActual.id;
+        personajesActuales = seguro.filter((pj) => Number(pj.user_id) === Number(idUsuario));
         renderizarListado();
     }
 

@@ -68,7 +68,7 @@
     let retratoDataUrl = null;
     let modalGuardar = null;
     let personajePendienteGuardar = null;
-    const sesionUsuario = null;
+    let sesionUsuario = null;
     const referenciasStats = {};
 
     if (!inputVidaMax.name) {
@@ -470,6 +470,9 @@
             }
 
             sessionStorage.setItem(CLAVE_STORAGE_PERSONAJES, JSON.stringify(lista));
+            if (typeof guardarMock === "function") {
+                guardarMock("characters", lista);
+            }
             return personaje;
         });
     }
@@ -599,6 +602,9 @@
     });
 
     // ===== Inicio =====
+    if (window.sesionLista && typeof window.sesionLista.then === "function") {
+        window.sesionLista.then((user) => { sesionUsuario = user; });
+    }
     construirTarjetasCaracteristicas();
     comprobarParametroId();
     pintarAviso();

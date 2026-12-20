@@ -7,6 +7,9 @@
 // ============================================================================
 
 (function () {
+    // Clave de sessionStorage de la que leen personajes.html y personaje-ficha.html
+    var CLAVE_STORAGE_PERSONAJES = "rpg_personajes_sesion_v1";
+
     var CARACTERISTICAS = [
         ["strength", "Fue"], ["dexterity", "Des"], ["constitution", "Con"],
         ["intelligence", "Int"], ["wisdom", "Sab"], ["charisma", "Car"]
@@ -245,6 +248,41 @@
         btnCancelar.focus();
     }
 
+    // Copia los cambios del personaje a la lista que leen el listado y la ficha.
+    // Si esa lista aún no existe en sessionStorage, la crea con todos los personajes.
+    function sincronizarConFicha() {
+        var lista = null;
+        try {
+            lista = JSON.parse(sessionStorage.getItem(CLAVE_STORAGE_PERSONAJES));
+        } catch (e) {
+            lista = null;
+        }
+
+        if (Array.isArray(lista)) {
+            var idx = lista.findIndex(function (p) {
+                return Number(p.id_character) === Number(personaje.id_character);
+            });
+            var cambios = {
+                hp_current: personaje.hp_current,
+                resistance: personaje.resistance,
+                modifiers: personaje.modifiers
+            };
+            if (idx === -1) {
+                lista.push(personaje);
+            } else {
+                lista[idx] = Object.assign({}, lista[idx], cambios);
+            }
+        } else {
+            lista = datos.characters;
+        }
+
+        try {
+            sessionStorage.setItem(CLAVE_STORAGE_PERSONAJES, JSON.stringify(lista));
+        } catch (e) {
+            // Ignorar error de storage
+        }
+    }
+
     function persistirPartida(resultado) {
         showJSON(resultado);
         personaje.hp_current = resultado.hp_current;
@@ -254,6 +292,7 @@
         partida.summary = resultado.notes;
         guardarMock("characters", datos.characters);
         guardarMock("sessions", datos.sessions);
+        sincronizarConFicha();
 
         window.location.href = urlVolver;
     }
