@@ -10,16 +10,16 @@
     var MENUS = {
         dm: [
             { texto: "Panel",      archivo: "panel.html",      listo: true  },
-            { texto: "Campañas",   archivo: "campanas.html",   listo: false },
+            { texto: "Campañas",   archivo: "campanas.html",   listo: true  },
             { texto: "PNJ",        archivo: "pnj.html",        listo: false },
-            { texto: "Calendario", archivo: "calendario.html", listo: false },
+            { texto: "Calendario", archivo: "calendario.html", listo: true  },
             { texto: "Avisos",     archivo: "avisos.html",     listo: false }
         ],
         player: [
             { texto: "Panel",            archivo: "panel.html",      listo: true  },
             { texto: "Mis personajes",   archivo: "personajes.html", listo: true  },
             { texto: "Mis campañas",     archivo: "campanas.html",   listo: true  },
-            { texto: "Calendario",       archivo: "calendario.html", listo: false },
+            { texto: "Calendario",       archivo: "calendario.html", listo: true  },
             { texto: "Buscar partidas",  archivo: "partidas.html",   listo: false },
             { texto: "Aprender a jugar", archivo: "guia.html",       listo: false }
         ]
