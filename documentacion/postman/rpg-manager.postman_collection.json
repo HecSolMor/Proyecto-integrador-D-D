@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "RPG Manager - API",
-    "description": "Pruebas de login, me y logout. Ejecutar en orden con Run collection (necesita Apache, MySQL y la base importada).",
+    "description": "Pruebas de login, me, logout, registro y cambio de modo (rol.php). Ejecutar en orden con Run collection (necesita Apache, MySQL y la base importada).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -198,6 +198,116 @@
     },
     {
       "name": "18 Logout (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));"
+      ] } }],
+      "request": { "method": "POST", "url": "{{baseUrl}}/logout.php" }
+    },
+    {
+      "name": "19 Cambiar modo con GET (405)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 405', () => pm.response.to.have.status(405));",
+        "pm.test('Cabecera Allow: POST', () => pm.expect(pm.response.headers.get('Allow')).to.eql('POST'));"
+      ] } }],
+      "request": { "method": "GET", "url": "{{baseUrl}}/rol.php" }
+    },
+    {
+      "name": "20 Cambiar modo sin sesión (401)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 401', () => pm.response.to.have.status(401));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"role\": \"dm\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/rol.php"
+      }
+    },
+    {
+      "name": "21 Login jugador (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Entra en modo jugador', () => pm.expect(pm.response.json().user.role).to.eql('player'));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\": \"jugador@rpg.test\", \"password\": \"rpg12345\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/login.php"
+      }
+    },
+    {
+      "name": "22 Cambiar a un modo no válido (422)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 422', () => pm.response.to.have.status(422));",
+        "pm.test('Trae mensaje de error', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"role\": \"admin\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/rol.php"
+      }
+    },
+    {
+      "name": "23 Cambiar a modo DM (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "const user = pm.response.json().user;",
+        "pm.test('Ahora es DM', () => pm.expect(user.role).to.eql('dm'));",
+        "pm.test('Mismo usuario', () => pm.expect(user.email).to.eql('jugador@rpg.test'));",
+        "pm.test('No devuelve el hash', () => pm.expect(user).to.not.have.property('password_hash'));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"role\": \"dm\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/rol.php"
+      }
+    },
+    {
+      "name": "24 Me en modo DM (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('La sesión está en modo DM', () => pm.expect(pm.response.json().user.role).to.eql('dm'));"
+      ] } }],
+      "request": { "method": "GET", "url": "{{baseUrl}}/me.php" }
+    },
+    {
+      "name": "25 Logout (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));"
+      ] } }],
+      "request": { "method": "POST", "url": "{{baseUrl}}/logout.php" }
+    },
+    {
+      "name": "26 Login recuerda el modo DM (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Entra con el último modo elegido', () => pm.expect(pm.response.json().user.role).to.eql('dm'));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\": \"jugador@rpg.test\", \"password\": \"rpg12345\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/login.php"
+      }
+    },
+    {
+      "name": "27 Volver a modo jugador (200)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Vuelve a jugador (deja la base como estaba)', () => pm.expect(pm.response.json().user.role).to.eql('player'));"
+      ] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"role\": \"player\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/rol.php"
+      }
+    },
+    {
+      "name": "28 Logout (200)",
       "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
         "pm.test('Status 200', () => pm.response.to.have.status(200));"
       ] } }],

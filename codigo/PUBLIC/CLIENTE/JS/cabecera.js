@@ -180,10 +180,31 @@
         var perfilWrap = crear("div", "cab__perfil");
         var avatar = crear("span", "cab__avatar");
         avatar.setAttribute("aria-hidden", "true");
-        var nombreUsuario = crear("span", "cab__nombre-usuario", (user && user.name ? user.name : "Javier"));
+        var quien = crear("span", "cab__quien");
+        quien.appendChild(crear("span", "cab__nombre-usuario", (user && user.name ? user.name : "Javier")));
+        quien.appendChild(crear("span", "cab__rol", NOMBRE_ROL[user.role]));
 
         perfilWrap.appendChild(avatar);
-        perfilWrap.appendChild(nombreUsuario);
+        perfilWrap.appendChild(quien);
+
+        // Una misma cuenta puede jugar o dirigir: el botón (bajo el nombre, para no ensanchar
+        // la cabecera) pasa al otro modo y vuelve al panel, porque cada modo tiene sus páginas.
+        // Sin servidor (me.json) no se muestra.
+        var otroRol = user.role === "dm" ? "player" : "dm";
+        var textoModo = otroRol === "dm" ? "Modo DM" : "Modo jugador";
+        var modo = crear("button", "cab__modo", textoModo);
+        modo.type = "button";
+        modo.setAttribute("aria-label", "Cambiar a " + textoModo.toLowerCase());
+        modo.addEventListener("click", function () {
+            modo.disabled = true;
+            cambiarRol(otroRol).then(
+                function () { irA(PAGINA_PANEL); },
+                function () {
+                    modo.disabled = false;
+                    alert("No se pudo cambiar de modo. Inténtalo de nuevo.");
+                }
+            );
+        });
 
         var salir = crear("button", "btn btn--ghost btn--sm", "Salir");
         salir.type = "button";
@@ -200,6 +221,7 @@
         });
 
         usuario.appendChild(notifBtn);
+        if (!esMock) { quien.appendChild(modo); }
         usuario.appendChild(perfilWrap);
         usuario.appendChild(salir);
         menu.appendChild(nav);

@@ -21,7 +21,7 @@ CREATE TABLE users (
   name          VARCHAR(100) NOT NULL,
   email         VARCHAR(150) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
-  role          ENUM('dm','player') NOT NULL
+  role          ENUM('dm','player') NOT NULL  -- último modo elegido: el login entra así; se cambia con rol.php
 );
 
 CREATE TABLE campaigns (
