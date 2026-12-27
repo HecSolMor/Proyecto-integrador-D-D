@@ -76,7 +76,25 @@ function registrarUsuario(datos) {
         });
     });
 }
-
+// Cambia el modo de la sesión ("player" o "dm") enviando POST en JSON a rol.php.
+// El servidor lo recuerda: el próximo login entra con el último modo elegido.
+function cambiarRol(role) {
+    return fetch(API_BASE + "/rol.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ role: role })
+    })
+    .then(function (respuesta) {
+        return respuesta.json().then(function (cuerpo) {
+            if (!respuesta.ok) {
+                return Promise.reject(cuerpo);
+            }
+            return cuerpo;
+        });
+    });
+}
 
 function leerMock(nombre) {
     var guardado = sessionStorage.getItem("mock:" + nombre);

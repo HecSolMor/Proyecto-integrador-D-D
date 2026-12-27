@@ -15,7 +15,7 @@ Desde una página de `codigo/PUBLIC/CLIENTE/HTML/`, la ruta relativa es `../../A
 |---|---|
 | 200 | Petición correcta |
 | 401 | No hay sesión, o el email o la contraseña del login son incorrectos |
-| 403 | Hay sesión, pero el rol no tiene permiso |
+| 403 | Hay sesión, pero el modo actual (jugador o DM) no tiene permiso |
 | 405 | Método HTTP no permitido (la cabecera `Allow` indica el correcto) |
 | 422 | Datos no válidos o JSON mal formado |
 | 500 | Error interno. El mensaje es genérico; el detalle queda en el log de Apache |
@@ -91,7 +91,7 @@ Entrada:
 { "name": "Ana", "email": "ana@rpg.test", "password": "rpg12345", "role": "player" }
 ```
 
-`role` es `player` o `dm`. La contraseña se guarda con `password_hash` y nunca se devuelve.
+`role` es `player` o `dm`: el modo con el que empieza, que después puede cambiar con `rol.php`. La contraseña se guarda con `password_hash` y nunca se devuelve.
 
 Salida `201`:
 
@@ -105,6 +105,29 @@ Salida `201`:
 | 422 | JSON mal formado | `{"error": "Los datos enviados no son un JSON válido"}` |
 | 422 | Nombre vacío o > 100, email no válido, contraseña fuera de 8–72 caracteres o rol desconocido | `{"error": "Revisa los datos del formulario", "errors": {"campo": "mensaje"}}` |
 | 422 | El email ya tiene cuenta | `{"error": "Ya existe una cuenta con ese correo.", "errors": {"email": "..."}}` |
+
+### POST `rol.php`
+
+Cambia el modo con el que el usuario usa la aplicación. Una misma cuenta puede ser jugador en unas campañas y Dungeon Master en otras; el `role` de la sesión indica el modo en el que está ahora y es el que comprueban los permisos (`requireRole`). El modo se guarda también en `users.role`, así que el siguiente login entra con el último modo elegido. Al cambiarlo se genera un id de sesión nuevo, porque cambian los permisos.
+
+Entrada:
+
+```json
+{ "role": "dm" }
+```
+
+Salida `200`:
+
+```json
+{ "user": { "id": 2, "name": "Jugador de prueba", "email": "jugador@rpg.test", "role": "dm" } }
+```
+
+| Código | Cuándo | Respuesta |
+|---|---|---|
+| 405 | El método no es POST | `{"error": "Método no permitido"}` |
+| 401 | No hay sesión | `{"error": "Debes iniciar sesión"}` |
+| 422 | JSON mal formado | `{"error": "Los datos enviados no son un JSON válido"}` |
+| 422 | `role` no es `player` ni `dm` | `{"error": "Elige un modo válido: jugador o Dungeon Master."}` |
 
 ## Ejemplo desde el cliente
 

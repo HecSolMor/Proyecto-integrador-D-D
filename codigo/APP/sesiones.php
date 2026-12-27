@@ -6,6 +6,10 @@ require_once __DIR__ . '/json.php';
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
 
+// Modos con los que se puede usar la aplicación. Una misma cuenta puede ser
+// jugador en unas campañas y Dungeon Master en otras: cambia de modo con rol.php.
+const ROLES = ['player', 'dm'];
+
 // Inicia la sesión del usuario después de comprobar su contraseña (lo usa login.php).
 // $user es una fila de la tabla users.
 function loginUser(array $user): void
@@ -17,6 +21,13 @@ function loginUser(array $user): void
         'email' => $user['email'],
         'role'  => $user['role'],
     ];
+}
+
+// Cambia el modo de la sesión (lo usa rol.php). Id de sesión nuevo porque cambian los permisos.
+function setSessionRole(string $role): void
+{
+    session_regenerate_id(true);
+    $_SESSION['user']['role'] = $role;
 }
 
 // Devuelve el usuario con sesión iniciada (id, name, email, role) o null si no hay sesión.
@@ -36,7 +47,7 @@ function requireLogin(): array
     return $user;
 }
 
-// Como requireLogin(), pero además responde 403 si el usuario no tiene ese rol.
+// Como requireLogin(), pero además responde 403 si el usuario no está usando ese modo.
 // Uso: requireRole('dm') o requireRole('player').
 function requireRole(string $role): array
 {

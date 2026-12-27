@@ -1,6 +1,7 @@
 <?php
 // POST /codigo/PUBLIC/API/register.php
 // Entrada: {"name": "...", "email": "...", "password": "...", "role": "player" | "dm"}
+// role es el modo con el que empieza; después lo puede cambiar con rol.php.
 // Salida 201: {"user": {"id", "name", "email", "role"}} y deja la sesión iniciada.
 // Salida 422: {"error": "...", "errors": {"campo": "mensaje"}} con los campos incorrectos.
 require_once __DIR__ . '/../../APP/conexion.php';
@@ -26,8 +27,8 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 150) {
 if (mb_strlen($password) < 8 || strlen($password) > 72) {
     $errors['password'] = 'La contraseña debe tener entre 8 y 72 caracteres.';
 }
-if (!in_array($role, ['player', 'dm'], true)) {
-    $errors['role'] = 'Elige si vas a jugar como jugador o como Dungeon Master.';
+if (!in_array($role, ROLES, true)) {
+    $errors['role'] = 'Elige cómo quieres empezar: como jugador o como Dungeon Master.';
 }
 if ($errors) {
     jsonResponse(['error' => 'Revisa los datos del formulario', 'errors' => $errors], 422);
